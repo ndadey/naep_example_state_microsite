@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State results on NAEP: for legislators (mock-up)</title>
+<meta name="description" content="Mock-up: a concept prototype for discussion, not an official publication. NAEP results for legislators and their staff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="legislators" data-title="{state} on NAEP: for legislators">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<div class="core" data-view="core" aria-label="The results, the same on every page"></div>
+<header class="hero">
+  <p class="eyebrow" data-fill="For legislators"></p>
+  <h1 data-fill="What can be said in a hearing, and when a law can be judged"></h1>
+  <p class="lede" data-fill="Where {state} stands, when a law can first show up in the results, how demanding the state’s own proficiency bar is, and which common claims the data supports."></p>
+  <p class="print-hint"><button type="button" class="btn-print" data-print>Print the one-page handout</button>On paper: the three sentences, the answer to each question and the claim check. The charts and tables stay on screen.</p>
+</header>
+</div>
+<div id="subnav"></div>
+<div class="wrap">
+  <section class="view" id="standing" data-view="standing" data-nav="Where we stand" data-q="Where does {state} stand?"></section>
+  <section class="view" id="law" data-view="law" data-nav="Did the law work" data-q="Did the law we passed work?" data-aud="legislators"></section>
+  <section class="view" id="bar" data-view="bar" data-nav="Our proficiency bar" data-q="Is our proficiency bar high or low?" data-aud="legislators"></section>
+  <section class="view" id="claims" data-view="claims" data-nav="Claim check" data-q="Can I say that?"></section>
+</div>
+<div class="wrap print-only"><p class="handout-foot" id="handout-foot"></p></div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><p class="wrap">This site is a mock-up: a concept prototype for discussion, not an official publication. It draws every number from its data files with JavaScript, so that no figure is typed by hand. Please turn JavaScript on to read it.</p></noscript>
+<script src="data/naep-data.js"></script>
+<script src="data/state-config.js"></script>
+<script src="data/four-test-extra.js"></script>
+<script src="assets/four-test.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/views2.js"></script>
+<script src="assets/views3.js"></script>
+<script>
+/* The button prints the page, which prints as a one-page handout (site.css). The foot of the printed page gives
+   the address of the full packet, read from the address bar, so that no address is typed here. */
+(function () {
+  document.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("[data-print]") : null; if (b) window.print(); });
+  var el = document.getElementById("handout-foot"); if (!el) return;
+  var u = /^https?:$/.test(location.protocol) ? location.href.replace(/[?#].*$/, "") : "";
+  el.textContent = "Every figure comes from NCES’s NAEP Data Service. The full packet, with charts, numbers and sources" + (u ? ": " + u : ", is on the Legislators page of this site") + ".";
+})();
+</script>
+</body>
+</html>

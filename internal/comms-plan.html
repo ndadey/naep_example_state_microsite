@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Internal: State NAEP communications plan (mock-up)</title>
+<meta name="claude:search" content="A mock-up communications plan a state education agency could use around a NAEP release, built as one shared core of sentences plus packets for nine audiences. Each part has a callout showing what it would look like for Montana, and five example documents open on click: a press release, talking points, a legislator memo, a technical note and an agency FAQ. A plain reading page with gold Montana callouts. Also called a release plan or comms plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column of numbered parts; every part ends in a gold "For Montana" callout;
+   example documents open as paper sheets in a dialog. */
+:root{
+  --bg:#f3f6f5; --surface:#ffffff; --ink:#15221e; --muted:#56655f; --line:#d5dedb;
+  --accent:#1c5a48; --accent-soft:#e3efeb;
+  --mt:#9a6400; --mt-bg:#fbf3dc; --mt-line:#e2c56f;
+  --warn:#8f2f1f; --warn-bg:#fbe9e5;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101815; --surface:#18231f; --ink:#e7efec; --muted:#9db0a9; --line:#2c3b36;
+    --accent:#7fd1b6; --accent-soft:#1d3029;
+    --mt:#f0c75a; --mt-bg:#2a2412; --mt-line:#6b5720;
+    --warn:#ff9c8a; --warn-bg:#35191a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101815; --surface:#18231f; --ink:#e7efec; --muted:#9db0a9; --line:#2c3b36;
+  --accent:#7fd1b6; --accent-soft:#1d3029;
+  --mt:#f0c75a; --mt-bg:#2a2412; --mt-line:#6b5720;
+  --warn:#ff9c8a; --warn-bg:#35191a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--mt);outline-offset:2px;border-radius:4px}
+.mock{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--line);padding:10px 20px;font-size:14.5px;position:sticky;top:0;z-index:5}
+.mock b{font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:44px 0 8px}
+.eyebrow{font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,5.4vw,46px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;font-weight:700;margin:28px 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:20px;color:var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+nav.toc a{font-size:14.5px;text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;color:var(--ink)}
+nav.toc a:hover{border-color:var(--accent)}
+section.part{margin-top:56px;scroll-margin-top:60px}
+.num{font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin:0 0 6px}
+/* Montana callout */
+.mt{background:var(--mt-bg);border:1px solid var(--mt-line);border-left:5px solid var(--mt);border-radius:8px;padding:16px 18px;margin:18px 0}
+.mt > .tag{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mt);margin:0 0 8px}
+.mt p:last-child,.mt ol:last-child,.mt ul:last-child{margin-bottom:0}
+.mt ol{padding-left:20px}
+.pattern{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.pattern p{margin:0 0 8px}.pattern p:last-child{margin:0}
+.blank{background:var(--accent-soft);border-radius:4px;padding:0 5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.layer{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.layer b{display:block;font-size:15.5px}
+.layer span{font-size:14.5px;color:var(--muted)}
+/* rules */
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 10px}
+.rule h4{margin:0 0 4px;font-size:16.5px}
+.rule p{margin:0 0 8px;font-size:16px}
+.rule .ex{background:var(--mt-bg);border-left:3px solid var(--mt);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:0}
+.rule .ex b{color:var(--mt);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.avoid{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.avoid li{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:6px 10px;font-size:15px;margin:0}
+/* audience picker */
+.aud{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-top:16px}
+.aud-list{display:flex;flex-direction:column;gap:6px}
+.aud-list button{font:inherit;font-size:15.5px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.aud-list button:hover{border-color:var(--accent)}
+.aud-list button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.aud-panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;min-width:0}
+.aud-panel + .aud-panel{margin-top:12px}
+.aud-panel h3{margin:0 0 4px;font-size:20px}
+.aud-panel .q{font-family:var(--display);font-size:20px;margin:0 0 12px;color:var(--accent)}
+.aud-panel .mt{margin-bottom:12px}
+.hinge{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.open{font:inherit;font-size:15px;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.open::after{content:"\2192"}
+.open:hover{filter:brightness(1.1)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.none{font-size:15px;color:var(--muted);margin:6px 0 0}
+/* timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;padding:0;list-style:none;max-width:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:0;font-size:15.5px}
+.steps li.day{border-top-color:var(--mt)}
+.steps b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.steps strong{display:block;font-size:17px;margin-bottom:6px}
+/* example cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
+.card{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent);box-shadow:0 2px 0 var(--accent)}
+.card .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mt)}
+.card .t{font-family:var(--display);font-size:21px;line-height:1.2}
+.card .d{font-size:15px;color:var(--muted)}
+.card .go{font-size:14.5px;font-weight:600;color:var(--accent);margin-top:auto;padding-top:6px}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+.small{font-size:14.5px;color:var(--muted)}
+/* dialog with a paper sheet */
+dialog{border:0;padding:0;background:transparent;max-width:min(820px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,15,.6)}
+.sheet{background:var(--surface);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar .ttl{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.bar button{font:inherit;font-size:14.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar button:hover{border-color:var(--accent)}
+.paper{padding:22px 26px 30px;overflow-y:auto}
+.paper h2{font-size:24px;margin-top:6px}
+.paper h3{font-size:17px;margin:20px 0 6px}
+.paper p,.paper ul,.paper ol{max-width:none;font-size:16px}
+.stamp{display:inline-block;border:2px solid var(--warn);color:var(--warn);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin:0 0 14px}
+.meta{font-size:15px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
+.fill{background:var(--accent-soft);border-radius:4px;padding:0 4px}
+.check{list-style:none;padding:0}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border:2px solid var(--muted);border-radius:3px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+footer p{max-width:none}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .aud{grid-template-columns:1fr}
+  .aud-list{flex-direction:row;flex-wrap:wrap}
+  .aud-list button{padding:7px 11px;font-size:14.5px}
+  .layers,.steps{grid-template-columns:1fr}
+  .paper{padding:18px 16px 24px}
+  .mock{font-size:13.5px;padding:8px 16px}
+}
+@media print{.mock{position:static} nav.toc,.open,.card .go{display:none}}
+</style>
+</head>
+<body>
+<div class="mock"><b>Mock-up</b>An illustrative draft for the Next Gen NAEP design sprint. Not an official plan of NCES, the Governing Board or any state agency. Montana is only an example.</div>
+<div role="note" aria-label="Internal notice" style="background:#fff;border-bottom:2px solid #8A1C1C;color:#15221e;font-size:13.5px;line-height:1.45;padding:8px 16px"><div style="max-width:820px;margin:0 auto"><strong style="display:inline-block;background:#8A1C1C;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:4px;margin-right:6px;vertical-align:1px">Internal</strong>For agency staff. A state would keep this plan off its public site. It is shown here, labelled, so that the model is complete. <a href="../index.html" style="color:#1c5a48;font-weight:600;white-space:nowrap">State microsite</a> · <a href="index.html" style="color:#1c5a48;font-weight:600;white-space:nowrap">The internal part</a></div></div>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Communications plan for a state agency</p>
+  <h1>Explaining a state's NAEP results on release day</h1>
+  <p class="lead">The 2026 NAEP results become public on February 25, 2027, at 12:01 AM ET. This plan helps a state agency explain its results in the same few true sentences to every audience, on the same day, in plain words.</p>
+  <p>Each part of the plan is followed by a gold box that shows what it would look like for Montana. Five example documents, written out for Montana, open when you select them.</p>
+  <nav class="toc" aria-label="Parts of the plan">
+    <a href="#purpose">1 Purpose</a>
+    <a href="#core">2 The shared core</a>
+    <a href="#packets">3 Audience packets</a>
+    <a href="#timeline">4 Timeline</a>
+    <a href="#examples">5 Montana examples</a>
+    <a href="#open">Open questions</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<!-- 1 -->
+<section class="part" id="purpose">
+  <p class="num">Part 1</p>
+  <h2>Why this release needs a plan</h2>
+  <p>Two things make this release harder than usual. It is the first under new NAEP frameworks, and NCES is running a study to confirm that score changes reflect what students know and can do. Many states have also changed their own test, so the usual "NAEP versus our test" story is easy to get wrong.</p>
+  <p>The plan is built as one shared core with audience packets. A packet changes the form for an audience. It never changes the message.</p>
+  <div class="mt">
+    <span class="tag">For Montana</span>
+    <p>Montana changed its own test. MAST became the statewide test in 2024-25, replacing Smarter Balanced. The 2026 NAEP is the first NAEP given since then, so February 2027 is the first time both tests can be talked about together.</p>
+    <p>The 2026 results do not exist yet. Every Montana example on this page uses the 2024 NAEP results as a stand-in.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="part" id="core">
+  <p class="num">Part 2</p>
+  <h2>The shared core</h2>
+  <p>The shared core is three sentences and one standing limit. They appear, word for word, in every packet. A state fills in the blanks from NCES's own significance results.</p>
+  <div class="pattern">
+    <p>1. In <span class="blank">year</span>, <span class="blank">state</span> scored higher than the nation in <span class="blank">tests</span>, and not significantly different from the nation in <span class="blank">tests</span>.</p>
+    <p>2. Compared with its own <span class="blank">last NAEP year</span> results, <span class="blank">state</span> was <span class="blank">higher, lower or not significantly different</span> in <span class="blank">tests</span>.</p>
+    <p>3. Compared with <span class="blank">an earlier year</span>, it was <span class="blank">higher, lower or not significantly different</span> in <span class="blank">tests</span>.</p>
+    <p>Limit: NAEP tests a sample of students. It gives no results for <span class="blank">state</span>'s schools, districts or individual students.</p>
+  </div>
+  <div class="mt">
+    <span class="tag">For Montana</span>
+    <ol>
+      <li>In 2024, Montana scored higher than the nation in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different from the nation in grade 4 math.</li>
+      <li>Compared with its own 2022 results, Montana was not significantly different in any of the four.</li>
+      <li>Compared with 2019, it was lower in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different in grade 4 math.</li>
+    </ol>
+    <p>Limit: NAEP tests a sample of students. It gives no results for Montana's schools, districts or individual students.</p>
+  </div>
+
+  <p>Behind the sentences sit two more layers, the same for everyone. A reader goes as deep as they need, and each layer agrees with the one above it.</p>
+  <div class="layers">
+    <div class="layer"><b>The sentences</b><span>What every audience hears first.</span></div>
+    <div class="layer"><b>Charts and numbers</b><span>Scores, percentages and state comparisons.</span></div>
+    <div class="layer"><b>Technical tables</b><span>Standard errors and significance results.</span></div>
+  </div>
+
+  <h3>Five rules behind the sentences</h3>
+  <div class="rule">
+    <h4>1. Say what NAEP is</h4>
+    <p>"NAEP tests a sample of students in every state on the same test, so it is the common yardstick across states. It gives no results for individual students or schools."</p>
+    <p class="ex"><b>Montana</b>NAEP reports district results only for large urban districts in a special program. No Montana district is in it.</p>
+  </div>
+  <div class="rule">
+    <h4>2. Lead with the sentence, then the number</h4>
+    <p>The worded result comes first. The score follows it.</p>
+    <p class="ex"><b>Montana</b>"Montana's grade 4 math average in 2024 was not significantly different from 2019 (238.5 and 241.1)."</p>
+  </div>
+  <div class="rule">
+    <h4>3. Say higher or lower only when NCES marks the difference as significant</h4>
+    <p>A result that is not significant is worded "not significantly different". It is never worded "no change" or "held steady".</p>
+    <p class="ex"><b>Montana</b>In grade 4 math the average was not significantly different from 2019. The share below NAEP Basic rose from 17.6 to 22.2 percent, and that change was significant. Both sentences are true, and both belong in the release.</p>
+  </div>
+  <div class="rule">
+    <h4>4. Keep the state test on its own scale</h4>
+    <p>"Our state test and NAEP are different tests with different scales. We compare the direction of change on each, not the levels."</p>
+    <p class="ex"><b>Montana</b>MAST is the current test. Smarter Balanced is closed history. No line and no sentence crosses the change of test.</p>
+  </div>
+  <div class="rule">
+    <h4>5. Be careful with the trend in 2026</h4>
+    <p>"The 2026 NAEP used new frameworks. We follow NCES's guidance on how 2026 compares with earlier years."</p>
+    <p class="ex"><b>Montana</b>Sentences 2 and 3 of the core wait on that guidance. NCES had not published it when this page was written.</p>
+  </div>
+
+  <h3>Safeguards on the state test</h3>
+  <p>A score means something only on its own scale.</p>
+  <ul>
+    <li>Never set a state-test proficiency rate beside a NAEP proficiency rate. "Proficient" means different things on each.</li>
+    <li>Never compare one state's test with another state's test. NAEP is the yardstick for that.</li>
+    <li>A change of test is a break. No line and no sentence crosses it.</li>
+    <li>No conversions and no forecasts.</li>
+  </ul>
+  <div class="mt">
+    <span class="tag">For Montana</span>
+    <p>The Montana Office of Public Instruction reported that 43.1 percent of students in grades 3 to 8 were proficient in English language arts on MAST in 2024-25, and 45.6 percent in 2025-26. In math the figures were 36.9 and 40.5 percent.</p>
+    <p>Those figures stay in their own paragraph. They never sit beside a NAEP percentage in a sentence, a table or a chart.</p>
+  </div>
+
+  <h3>Words to avoid</h3>
+  <ul class="avoid">
+    <li>"Honesty gap"</li>
+    <li>"Grade level" for NAEP Proficient</li>
+    <li>"Dropped" or "rose" without a significant result</li>
+    <li>"Ranked 14th"</li>
+    <li>"Held steady"</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="part" id="packets">
+  <p class="num">Part 3</p>
+  <h2>Audience packets</h2>
+  <p>A packet is the shared core plus the form one audience needs. Nine audiences matter on release day. Choose one to see its question, what goes in its packet, and what that looks like for Montana.</p>
+
+  <div class="aud" id="aud">
+    <div class="aud-list" role="tablist" aria-label="Audiences">
+      <button role="tab" id="tab-leg" aria-controls="p-leg" aria-selected="true">Legislators and governor's staff</button>
+      <button role="tab" id="tab-chief" aria-controls="p-chief" aria-selected="false">State chief and board</button>
+      <button role="tab" id="tab-assess" aria-controls="p-assess" aria-selected="false">State assessment staff</button>
+      <button role="tab" id="tab-comms" aria-controls="p-comms" aria-selected="false">Agency communications staff</button>
+      <button role="tab" id="tab-dist" aria-controls="p-dist" aria-selected="false">District and school leaders</button>
+      <button role="tab" id="tab-teach" aria-controls="p-teach" aria-selected="false">Teachers and their associations</button>
+      <button role="tab" id="tab-press" aria-controls="p-press" aria-selected="false">Press</button>
+      <button role="tab" id="tab-fam" aria-controls="p-fam" aria-selected="false">Families and the public</button>
+      <button role="tab" id="tab-adv" aria-controls="p-adv" aria-selected="false">Advocates and researchers</button>
+    </div>
+    <div class="aud-panels">
+      <div class="aud-panel" role="tabpanel" id="p-leg" aria-labelledby="tab-leg">
+        <h3>Legislators and governor's staff</h3>
+        <p class="q">"Is this good or bad news, and what should we do?"</p>
+        <p><b>In the packet:</b> a one-page memo, talking points, a half page on what NAEP can and cannot say, and a named contact.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>The memo says plainly that these results cannot judge the early literacy programs under HB 352. Those took effect on July 1, 2024, after the 2024 NAEP was given.</p></div>
+        <div class="btnrow"><button class="open" data-open="t3">Open the legislator memo</button><button class="open" data-open="t2">Open the talking points</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-chief" aria-labelledby="tab-chief">
+        <h3>State chief and board</h3>
+        <p class="q">"Are we up or down, and against whom?"</p>
+        <p><b>In the packet:</b> a briefing memo the day before release, talking points, and the agency FAQ.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>When asked about rank, the chief gives counts. In grade 8 math, Montana scored higher than 29 other states and jurisdictions, lower than 2, and not significantly different from 20.</p></div>
+        <div class="btnrow"><button class="open" data-open="t2">Open the talking points</button><button class="open" data-open="t5">Open the agency FAQ</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-assess" aria-labelledby="tab-assess">
+        <h3>State assessment staff <span class="hinge">The hinge</span></h3>
+        <p class="q">"Is every claim correct, and how does it sit beside our own test?"</p>
+        <p><b>In the packet:</b> a technical note with standard errors and NCES significance results, the rules for the state test beside NAEP, a checker for draft sentences, and the data file and scripts. This group includes the NAEP State Coordinator. Every other packet depends on their check.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>The note flags where a careless sentence goes wrong. In grade 8 reading the average was lower than in 2019, but the share at or above NAEP Proficient (31 percent, from 34) was not significantly different.</p></div>
+        <div class="btnrow"><button class="open" data-open="t4">Open the technical note</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-comms" aria-labelledby="tab-comms">
+        <h3>Agency communications staff</h3>
+        <p class="q">"What exactly do we say, and what do we avoid?"</p>
+        <p><b>In the packet:</b> the shared core, the words to avoid, the press release, and the agency FAQ.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>The headline is "Montana scores above the nation on three of four NAEP tests; not significantly different from 2022". It carries no rank and claims no cause.</p></div>
+        <div class="btnrow"><button class="open" data-open="t1">Open the press release</button><button class="open" data-open="t5">Open the agency FAQ</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-dist" aria-labelledby="tab-dist">
+        <h3>District and school leaders</h3>
+        <p class="q">"What does this say about my district or school?"</p>
+        <p><b>In the packet:</b> a note on what NAEP does and does not report for them, a short slide set they can reuse, and one webinar.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>NAEP has no results for any Montana district or school. For those, MAST is the source. The district note says so in its first line.</p></div>
+        <div class="btnrow"><button class="open" data-open="t5">See the answer in the agency FAQ</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-teach" aria-labelledby="tab-teach">
+        <h3>Teachers and educator associations</h3>
+        <p class="q">"Does this reflect on my classroom?"</p>
+        <p><b>In the packet:</b> a one-page explainer. NAEP is a sample, with no classroom or teacher results.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>The same limit sentence opens the explainer: NAEP tests a sample of students and gives no results for Montana's schools, districts or individual students.</p></div>
+        <p class="none">No example has been written for this audience yet.</p>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-press" aria-labelledby="tab-press">
+        <h3>Press</h3>
+        <p class="q">"What is the headline, and can I trust it?"</p>
+        <p><b>In the packet:</b> a press release with the worded result first, a fact sheet with margins of error, charts and data to download, and a named contact.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>The release gives the good and the hard news together. Montana scored above the nation on three tests, and on all four a larger share of students scored below NAEP Basic in 2024 than in 2019.</p></div>
+        <div class="btnrow"><button class="open" data-open="t1">Open the press release</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-fam" aria-labelledby="tab-fam">
+        <h3>Families and the public</h3>
+        <p class="q">"Is my child's school doing well?"</p>
+        <p><b>In the packet:</b> a short web page, a one-screen answer card, and a plain-word glossary.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>A parent who asks "Was my child tested, and can I see the score?" hears: "NAEP tests a sample of students and reports no individual scores."</p></div>
+        <div class="btnrow"><button class="open" data-open="t5">Open the agency FAQ</button></div>
+      </div>
+      <div class="aud-panel" role="tabpanel" id="p-adv" aria-labelledby="tab-adv">
+        <h3>Advocates, community groups and researchers</h3>
+        <p class="q">"How did specific groups of students do, and where are the data?"</p>
+        <p><b>In the packet:</b> group results with the cautions attached, and pointers to the data and methods.</p>
+        <div class="mt"><span class="tag">For Montana</span><p>Group results carry their margin of error. The grade 4 math average for American Indian and Alaska Native students has a margin of about 9 points. The statewide average has about 2.</p></div>
+        <div class="btnrow"><button class="open" data-open="t4">Open the technical note</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="part" id="timeline">
+  <p class="num">Part 4</p>
+  <h2>Timeline</h2>
+  <p>The work falls into four stretches around February 25, 2027. The dates before release day are proposals.</p>
+  <ol class="steps">
+    <li><b>January</b><strong>Get ready</strong>Name one spokesperson and one data lead. Draft every piece with blanks for the numbers. Brief the chief on the new frameworks and the state-test safeguards.</li>
+    <li><b>Embargo window</b><strong>Fill in and check</strong>Fill the blanks from the embargoed results. The data lead checks every number and every "higher" or "lower" against NCES. Brief the chief and board the day before.</li>
+    <li class="day"><b>February 25</b><strong>Release day</strong>Post the web page and send the press release and the district note in the morning. The spokesperson takes calls with the agency FAQ in hand.</li>
+    <li><b>Two weeks after</b><strong>Follow through</strong>Correct misreadings in coverage quickly and politely. Publish the state microsite refresh. Hold one webinar for district leaders.</li>
+  </ol>
+  <h3>What is known about the embargo</h3>
+  <ul>
+    <li>All results are embargoed until NCES releases the national data. Nobody may share them before then.</li>
+    <li>Before the release, NAEP State Coordinators receive selected data for review, and NCES works with them to understand the results.</li>
+    <li>A state may publish its own NAEP materials at the moment of the official release or after it, not before.</li>
+    <li>No dates for state access to embargoed 2026 results have been published.</li>
+  </ul>
+  <div class="mt">
+    <span class="tag">For Montana</span>
+    <p>The embargo dates come from Montana's NAEP State Coordinator. They are a blank in this plan until then.</p>
+    <p>One piece can be drafted in January without waiting. Montana's MAST results for 2025-26 are already public, so the MAST paragraph of the press release can be written now.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="part" id="examples">
+  <p class="num">Part 5</p>
+  <h2>Five examples, written out for Montana</h2>
+  <p>Select a document to open it. Each one carries the shared core word for word. Highlighted brackets mark what only the agency can supply.</p>
+  <div class="cards">
+    <button class="card" data-open="t1"><span class="k">Example 1</span><span class="t">Press release</span><span class="d">The worded result first, the numbers second. No rank and no cause.</span><span class="go">Open the example</span></button>
+    <button class="card" data-open="t2"><span class="k">Example 2</span><span class="t">Talking points</span><span class="d">Six points that fit on a card, with answers for four likely questions.</span><span class="go">Open the example</span></button>
+    <button class="card" data-open="t3"><span class="k">Example 3</span><span class="t">Legislator memo</span><span class="d">One page: how we did, and what the results cannot tell you.</span><span class="go">Open the example</span></button>
+    <button class="card" data-open="t4"><span class="k">Example 4</span><span class="t">Technical note</span><span class="d">For assessment staff: standard errors, significance results and a checklist.</span><span class="go">Open the example</span></button>
+    <button class="card" data-open="t5"><span class="k">Example 5</span><span class="t">Agency FAQ</span><span class="d">Eleven questions anyone answering the phone can handle.</span><span class="go">Open the example</span></button>
+  </div>
+
+  <h3>The Montana figures every example draws on</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Test</th><th>Montana 2024</th><th>Nation 2024</th><th>Against the nation</th><th>Against 2022</th><th>Against 2019</th><th>Below NAEP Basic, 2024 (2019)</th></tr></thead>
+      <tbody>
+        <tr><td>Grade 4 math</td><td>238</td><td>237</td><td>Not significantly different</td><td>Not significantly different</td><td>Not significantly different (241)</td><td>22% (18%)</td></tr>
+        <tr><td>Grade 8 math</td><td>279</td><td>272</td><td>Higher</td><td>Not significantly different</td><td>Lower (284)</td><td>32% (27%)</td></tr>
+        <tr><td>Grade 4 reading</td><td>217</td><td>214</td><td>Higher</td><td>Not significantly different</td><td>Lower (222)</td><td>38% (31%)</td></tr>
+        <tr><td>Grade 8 reading</td><td>261</td><td>257</td><td>Higher</td><td>Not significantly different</td><td>Lower (265)</td><td>30% (24%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Scores are averages on NAEP's 0 to 500 scale. The nation is public schools. Higher, lower and not significantly different are NCES's own test results, from the NAEP Data Service, pulled December 16, 2026. The share below NAEP Basic was significantly higher in 2024 than in 2019 on all four tests.</p>
+</section>
+
+<section class="part" id="open">
+  <h2>Open questions</h2>
+  <ul>
+    <li>When Montana receives embargoed 2026 results, and who in the agency may see them. No dates are published. The NAEP State Coordinator can supply them.</li>
+    <li>What NCES will say about comparing 2026 with earlier years under the new frameworks. Rule 5 and every trend sentence wait on that.</li>
+    <li>Whether anyone at the Montana Office of Public Instruction should see this. Nobody there has.</li>
+    <li>MAST results by grade are not confirmed, so the examples use statewide MAST figures only.</li>
+  </ul>
+</section>
+
+<section class="part" id="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>Release date and time: <a href="https://www.nagb.gov/news-and-events/news-releases/2026/the-2026-nation-s-report-card-to-be-released-on-february-25--202.html">Governing Board news release, December 15, 2026</a></li>
+    <li>New frameworks and the NCES study: <a href="https://nces.ed.gov/learn/blog/whats-horizon-2026-nations-report-card">NCES blog, January 21, 2026</a></li>
+    <li>Embargo and the State Coordinator's role: <a href="https://nces.ed.gov/nationsreportcard/subject/participating/pdfs/2026_naep_state_guide.pdf">2026 State Guide to NAEP Participation</a></li>
+    <li>Who sets embargo rules: <a href="https://www.nagb.gov/content/dam/nagb/en/documents/policies/reporting-release-dissemination-of-NAEP-results-policy-statement.pdf">Governing Board policy on reporting, release and dissemination, March 4, 2017</a></li>
+    <li>Montana's 2024 results, checked against the NCES 2024 State Snapshot Reports: <a href="https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219MT4.pdf">grade 4 math</a>, <a href="https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219MT8.pdf">grade 8 math</a>, <a href="https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220MT4.pdf">grade 4 reading</a>, <a href="https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220MT8.pdf">grade 8 reading</a></li>
+    <li>Statewide MAST figures: <a href="https://content.govdelivery.com/accounts/MTOPI/bulletins/432634e">Montana OPI news release, November 12, 2026</a></li>
+    <li>HB 352: <a href="https://mca.legmt.gov/bills/mca/title_0200/chapter_0070/part_0180/section_0030/0200-0070-0180-0030.html">Montana Code Annotated 20-7-1803</a></li>
+    <li>One core with audience forms: Zenisky, O'Donnell and Hambleton (2025), <a href="https://ncme.org/wp-content/uploads/2026/01/Educational-Measurement-Fifth-Edition-Chapter-13.pdf">Reporting Scores and Other Results</a>. The research supports changing the form for an audience. No study was found that tests separate audience versions against one shared report, so this design is a judgment.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Mock-up.</b> A concept prototype for discussion, made for the Next Gen NAEP design sprint on December 16, 2026. Not a publication of NCES, the National Assessment Governing Board or the Montana Office of Public Instruction. No example document here was written, reviewed or issued by the Montana Office of Public Instruction. Figures come from public NCES and Montana OPI sources.</p>
+</footer>
+</div>
+
+<!-- ============ Example documents ============ -->
+<dialog id="t1" aria-labelledby="t1-h">
+  <div class="sheet">
+    <div class="bar"><span class="ttl">Example 1: press release</span><button data-copy>Copy text</button><button data-close>Close</button></div>
+    <div class="paper">
+      <span class="stamp">Mock-up. Not issued by the Montana Office of Public Instruction.</span>
+      <p class="meta">FOR RELEASE: <span class="fill">[12:01 AM ET on release day, or later]</span><br>Contact: <span class="fill">[name, phone, email]</span></p>
+      <h2 id="t1-h">Montana scores above the nation on three of four NAEP tests; not significantly different from 2022</h2>
+      <p>HELENA. In 2024, Montana scored higher than the nation in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different from the nation in grade 4 math, according to the National Assessment of Educational Progress (NAEP) results released today.</p>
+      <p>Compared with its own 2022 results, Montana was not significantly different in any of the four. Compared with 2019, it was lower in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different in grade 4 math.</p>
+      <p>NAEP tests a sample of students. It gives no results for Montana's schools, districts or individual students.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Test</th><th>Montana</th><th>Nation</th></tr></thead>
+        <tbody><tr><td>Grade 4 math</td><td>238</td><td>237</td></tr><tr><td>Grade 8 math</td><td>279</td><td>272</td></tr><tr><td>Grade 4 reading</td><td>217</td><td>214</td></tr><tr><td>Grade 8 reading</td><td>261</td><td>257</td></tr></tbody>
+      </table></div>
+      <p>The results also show where more work is needed. On all four tests, a larger share of Montana students scored below NAEP Basic in 2024 than in 2019. In grade 4 reading, that share was 38 percent in 2024 and 31 percent in 2019.</p>
+      <p><span class="fill">"[Quote from the state superintendent. One or two sentences. It names what the agency will do next and claims no cause for the results.]"</span></p>
+      <p>NAEP is given to a sample of students in every state on the same test, so it is the common yardstick across states. NAEP Proficient is not the same as grade level. In NCES's words, it "does not signify meeting grade level expectations, which are set through state assessments."</p>
+      <p>Montana's own test, MAST, is a different test on a different scale, so its results cannot be set beside NAEP's. MAST became the statewide test in 2024-25, after the 2024 NAEP was given. <span class="fill">[For the 2026 release: one sentence on the direction of change on MAST, and one on the direction of change on NAEP, with no comparison of the two rates.]</span></p>
+      <p><span class="fill">[For the 2026 release: one sentence, in NCES's words, on how 2026 results compare with earlier years under the new frameworks.]</span></p>
+      <p>Full results, charts and data: <span class="fill">[link to the state page]</span>. National results: nationsreportcard.gov.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="t2" aria-labelledby="t2-h">
+  <div class="sheet">
+    <div class="bar"><span class="ttl">Example 2: talking points</span><button data-copy>Copy text</button><button data-close>Close</button></div>
+    <div class="paper">
+      <span class="stamp">Mock-up. Not issued by the Montana Office of Public Instruction.</span>
+      <h2 id="t2-h">Talking points: Montana's NAEP results</h2>
+      <p>Six points fit on a card. The first three are the shared core, and the fourth is the standing limit.</p>
+      <ol>
+        <li>In 2024, Montana scored higher than the nation in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different from the nation in grade 4 math.</li>
+        <li>Compared with its own 2022 results, Montana was not significantly different in any of the four.</li>
+        <li>Compared with 2019, it was lower in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different in grade 4 math.</li>
+        <li>NAEP tests a sample of students. It gives no results for Montana's schools, districts or individual students.</li>
+        <li>More students are at the low end than before. On all four tests, the share below NAEP Basic was higher in 2024 than in 2019.</li>
+        <li><span class="fill">[What the agency is doing next, in one sentence.]</span></li>
+      </ol>
+      <h3>If asked</h3>
+      <ul>
+        <li><b>About rank.</b> "A rank hides ties. In grade 8 math, Montana scored higher than 29 other states and jurisdictions, lower than 2, and not significantly different from 20."</li>
+        <li><b>About the state test.</b> "MAST and NAEP are different tests with different bars. We look at the direction of change on each one, never at the two rates side by side."</li>
+        <li><b>About a program or a law.</b> "One set of results cannot show what caused a change. We will not credit or blame a program on this basis."</li>
+        <li><b>About a school or district.</b> "NAEP has no results for Montana schools or districts. MAST is the source for those."</li>
+      </ul>
+      <h3>Do not say</h3>
+      <ul>
+        <li>"Montana ranks [number] in the nation."</li>
+        <li>"Only a third of students read at grade level." NAEP Proficient is not grade level.</li>
+        <li>"Scores fell since 2022" or "scores rose since 2022." No result was significantly different from 2022.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="t3" aria-labelledby="t3-h">
+  <div class="sheet">
+    <div class="bar"><span class="ttl">Example 3: legislator memo</span><button data-copy>Copy text</button><button data-close>Close</button></div>
+    <div class="paper">
+      <span class="stamp">Mock-up. Not issued by the Montana Office of Public Instruction.</span>
+      <p class="meta">TO: Members of the <span class="fill">[committee name]</span><br>FROM: <span class="fill">[agency office and contact]</span><br>DATE: <span class="fill">[release day]</span><br>RE: Montana's NAEP results</p>
+      <h2 id="t3-h">Montana's NAEP results</h2>
+      <h3>The results in three sentences</h3>
+      <p>In 2024, Montana scored higher than the nation in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different from the nation in grade 4 math. Compared with its own 2022 results, Montana was not significantly different in any of the four. Compared with 2019, it was lower in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different in grade 4 math.</p>
+      <p>NAEP tests a sample of students. It gives no results for Montana's schools, districts or individual students.</p>
+      <h3>The numbers</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Test</th><th>Montana</th><th>Nation</th><th>Against the nation</th><th>Against 2019</th></tr></thead>
+        <tbody>
+          <tr><td>Grade 4 math</td><td>238</td><td>237</td><td>Not significantly different</td><td>Not significantly different</td></tr>
+          <tr><td>Grade 8 math</td><td>279</td><td>272</td><td>Higher</td><td>Lower</td></tr>
+          <tr><td>Grade 4 reading</td><td>217</td><td>214</td><td>Higher</td><td>Lower</td></tr>
+          <tr><td>Grade 8 reading</td><td>261</td><td>257</td><td>Higher</td><td>Lower</td></tr>
+        </tbody>
+      </table></div>
+      <h3>What deserves attention</h3>
+      <p>On all four tests, a larger share of students scored below NAEP Basic in 2024 than in 2019. Grade 4 reading is the largest: 38 percent in 2024 and 31 percent in 2019.</p>
+      <p>In grade 8 math, Montana's average fell by about 5 points from 2019 to 2024 and the nation's fell by about 9. That difference is significant.</p>
+      <h3>What these results cannot tell you</h3>
+      <ul>
+        <li>How any district or school did. NAEP has no Montana district or school results.</li>
+        <li>Whether students are at grade level. NAEP Proficient does not mean grade level.</li>
+        <li>Whether a law worked. The early literacy programs under HB 352 took effect on July 1, 2024, after the 2024 NAEP was given, so these results say nothing about them.</li>
+        <li>How MAST and NAEP compare. They are different tests on different scales. Only the direction of change on each can be compared.</li>
+      </ul>
+      <h3>What comes next</h3>
+      <p><span class="fill">[One or two sentences on the agency's next steps and when the committee will hear more.]</span></p>
+      <p>Full results: <span class="fill">[link]</span>. Questions: <span class="fill">[name and phone]</span>.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="t4" aria-labelledby="t4-h">
+  <div class="sheet">
+    <div class="bar"><span class="ttl">Example 4: technical note</span><button data-copy>Copy text</button><button data-close>Close</button></div>
+    <div class="paper">
+      <span class="stamp">Mock-up. Not issued by the Montana Office of Public Instruction.</span>
+      <h2 id="t4-h">Technical note for assessment staff</h2>
+      <p>Assessment staff sign off on every claim before any packet leaves the building. This note gives them the numbers behind the sentences, the rules, and a checklist.</p>
+      <h3>Average scores and standard errors</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Test</th><th>Montana 2024</th><th>Nation 2024</th><th>Montana 2022</th><th>Montana 2019</th></tr></thead>
+        <tbody>
+          <tr><td>Grade 4 math</td><td>238.47 (1.24)</td><td>237.30 (0.29)</td><td>238.52 (0.93)</td><td>241.11 (0.82)</td></tr>
+          <tr><td>Grade 8 math</td><td>279.08 (1.29)</td><td>272.23 (0.38)</td><td>277.43 (1.19)</td><td>283.96 (0.80)</td></tr>
+          <tr><td>Grade 4 reading</td><td>217.21 (1.26)</td><td>214.27 (0.36)</td><td>218.73 (1.40)</td><td>221.68 (1.02)</td></tr>
+          <tr><td>Grade 8 reading</td><td>260.53 (1.16)</td><td>256.66 (0.36)</td><td>261.18 (1.14)</td><td>264.83 (0.76)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Standard errors are in parentheses. The nation is public schools. Source: NAEP Data Service, pulled December 16, 2026.</p>
+      <h3>NCES significance results behind the shared core</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Test</th><th>Against the nation, 2024</th><th>2024 against 2022</th><th>2024 against 2019</th><th>Other states: higher than, lower than, not significantly different from</th></tr></thead>
+        <tbody>
+          <tr><td>Grade 4 math</td><td>Not significant</td><td>Not significant</td><td>Not significant</td><td>14, 4, 33</td></tr>
+          <tr><td>Grade 8 math</td><td>Higher</td><td>Not significant</td><td>Lower</td><td>29, 2, 20</td></tr>
+          <tr><td>Grade 4 reading</td><td>Higher</td><td>Not significant</td><td>Lower</td><td>16, 4, 31</td></tr>
+          <tr><td>Grade 8 reading</td><td>Higher</td><td>Not significant</td><td>Lower</td><td>23, 3, 25</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">The state counts match the NCES 2024 State Snapshot Reports for Montana on all four tests.</p>
+      <h3>Places where a careless sentence goes wrong</h3>
+      <ul>
+        <li><b>The average and the percentage can disagree.</b> In grade 8 reading the average was lower than in 2019, but the share at or above NAEP Proficient (31 percent, from 34) was not significantly different. Say which measure a sentence is about.</li>
+        <li><b>The average can hide the low end.</b> In grade 4 math the average was not significantly different from 2019, but the share below NAEP Basic was higher (22 percent, from 18).</li>
+        <li><b>Small groups have wide margins.</b> The grade 4 math average for American Indian and Alaska Native students has a margin of error of about 9 points. The statewide average has about 2.</li>
+        <li><b>Some groups cannot be reported.</b> NCES publishes no Montana results for Black students or for Asian and Pacific Islander students in grade 4 math, because reporting standards were not met.</li>
+      </ul>
+      <h3>The state test beside NAEP</h3>
+      <p>A score means something only on its own scale.</p>
+      <ul>
+        <li>MAST is the current test, from 2024-25. Smarter Balanced is closed history. No line and no sentence crosses the change.</li>
+        <li>Never set a MAST rate beside a NAEP rate. Compare the direction of change on each test.</li>
+        <li>Statewide MAST, grades 3 to 8, 2024-25 and 2025-26: English language arts 43.1 and 45.6 percent proficient, math 36.9 and 40.5 percent. There is no margin of error for these, and one percent-proficient figure is the weakest basis for measuring change.</li>
+        <li>MAST figures by grade are not used here. They have not been confirmed against a primary source.</li>
+        <li>NCES's mapping study places a state's proficiency standard on the NAEP scale. It converts no scores. For 2024 it covers Montana's earlier test only, and it rests on schools with about 52 to 55 percent of students. MAST's standard has not been mapped.</li>
+      </ul>
+      <h3>Checklist before anything is released</h3>
+      <ul class="check">
+        <li>Every number matches the NCES source.</li>
+        <li>Every "higher" or "lower" rests on an NCES significance result, not on a calculation made in the agency.</li>
+        <li>A result that is not significant is worded "not significantly different". It is never worded "no change" or "held steady".</li>
+        <li>State comparisons are counts of higher, lower and not significantly different. No rank appears.</li>
+        <li>No MAST figure sits beside a NAEP figure, in a sentence, a table or a chart.</li>
+        <li>Group results show a margin of error, and suppressed groups stay suppressed.</li>
+        <li>No sentence names a cause.</li>
+        <li>For 2026: NCES's statement on comparing 2026 with earlier years has been read, and every trend sentence follows it.</li>
+        <li>The three shared sentences read the same in every packet.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="t5" aria-labelledby="t5-h">
+  <div class="sheet">
+    <div class="bar"><span class="ttl">Example 5: agency FAQ</span><button data-copy>Copy text</button><button data-close>Close</button></div>
+    <div class="paper">
+      <span class="stamp">Mock-up. Not issued by the Montana Office of Public Instruction.</span>
+      <h2 id="t5-h">Agency FAQ for release day</h2>
+      <p>Anyone in the agency who picks up the phone on release day answers from this sheet. Each answer is one to three sentences.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+        <tbody>
+          <tr><td>How did Montana do?</td><td>In 2024, Montana scored higher than the nation in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different from the nation in grade 4 math.</td></tr>
+          <tr><td>Did we get better or worse?</td><td>Compared with its own 2022 results, Montana was not significantly different in any of the four. Compared with 2019, it was lower in grade 8 math, grade 4 reading and grade 8 reading, and not significantly different in grade 4 math.</td></tr>
+          <tr><td>How did my school or district do?</td><td>NAEP tests a sample of students. It gives no results for Montana's schools, districts or individual students. For a school or district, MAST is the source.</td></tr>
+          <tr><td>Where does Montana rank?</td><td>A rank hides ties, so we report counts. In grade 8 math, Montana scored higher than 29 other states and jurisdictions, lower than 2, and not significantly different from 20.</td></tr>
+          <tr><td>MAST shows a different share of students proficient than NAEP does. Which is right?</td><td>They are different tests with different bars, so the two rates cannot be set side by side. What can be compared is the direction of change on each.</td></tr>
+          <tr><td>Does NAEP Proficient mean grade level?</td><td>No. NCES says NAEP Proficient "does not signify meeting grade level expectations, which are set through state assessments."</td></tr>
+          <tr><td>How does this compare with the old state test?</td><td>It does not. MAST replaced Smarter Balanced statewide in 2024-25, and results on the two tests are not comparable.</td></tr>
+          <tr><td>Did <span class="fill">[a program or law]</span> cause this?</td><td>One set of results cannot show what caused a change. NAEP was not designed to evaluate a single program.</td></tr>
+          <tr><td>Was my child tested, and can I see the score?</td><td>NAEP tests a sample of students and reports no individual scores.</td></tr>
+          <tr><td>Can 2026 be compared with earlier years?</td><td><span class="fill">[For the 2026 release: NCES's own statement on the new frameworks, in its words.]</span></td></tr>
+          <tr><td>Where can I see everything?</td><td><span class="fill">[Link to the state page.]</span> National results are at nationsreportcard.gov.</td></tr>
+        </tbody>
+      </table></div>
+      <p>A question that is not on this sheet goes to <span class="fill">[the data lead]</span>, not to a guess.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // Audience picker: all panels are visible without script; with script, one at a time.
+  var tabs=[].slice.call(document.querySelectorAll('#aud [role=tab]'));
+  function show(tab){
+    tabs.forEach(function(t){
+      var on=t===tab;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){
+      var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
+      if(!d)return; e.preventDefault();
+      var n=tabs[(i+d+tabs.length)%tabs.length]; show(n); n.focus();
+    });
+  });
+  if(tabs.length)show(tabs[0]);
+
+  // Example documents
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');
+    if(o){var d=document.getElementById(o.getAttribute('data-open'));
+      if(d){ if(d.showModal){d.showModal()}else{d.setAttribute('open','')} d.querySelector('.paper').scrollTop=0; }
+      return;}
+    var c=e.target.closest('[data-close]');
+    if(c){var dl=c.closest('dialog'); if(dl.close){dl.close()}else{dl.removeAttribute('open')} return;}
+    var cp=e.target.closest('[data-copy]');
+    if(cp){var txt=cp.closest('dialog').querySelector('.paper').innerText;
+      var done=function(m){cp.textContent=m;setTimeout(function(){cp.textContent='Copy text'},1800)};
+      try{navigator.clipboard.writeText(txt).then(function(){done('Copied')},function(){done('Copy not allowed here')})}
+      catch(err){done('Copy not allowed here')}
+      return;}
+    if(e.target.tagName==='DIALOG'){ if(e.target.close)e.target.close(); }
+  });
+})();
+</script>
+</body>
+</html>

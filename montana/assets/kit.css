@@ -1,0 +1,52 @@
+/* Styles for the views in views4.js, moved here from the State NAEP Microsite Kit.
+   Every rule sits under a class that starts with "k-", apart from the one rule for the page's own
+   .follow block. Colours and fonts are the variables site.css defines. None is added here. */
+
+/* The block that follows a view without a heading of its own (the method under the state-test check). */
+.follow { margin: -6px 0 26px; }
+
+/* The label every calculation of this mock-up carries. It has to be seen, so it is a block, not a footnote. */
+.k-own { display: block; width: fit-content; max-width: 72ch; margin: 12px 0 2px; padding: 7px 12px; font-size: 13.5px; line-height: 1.4; font-weight: 600; color: var(--ink); background: var(--nd-bg); border-left: 3px solid var(--ink); border-radius: 0 6px 6px 0; }
+
+/* Chart keys that site.css has no shape for. */
+.legend i.k-sw { width: 18px; height: 10px; border-top: 0; border-radius: 3px; box-sizing: border-box; }
+.legend i.k-dot-s { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--state); }
+
+/* The method block under the state-test check. */
+.k-method { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 30px 18px; }
+.k-method > h3 { font-size: clamp(19px, 2.3vw, 23px); margin-bottom: 6px; }
+.k-method .frame-tag { margin-bottom: 10px; }
+.k-method .cards2 { margin: 14px 0 12px; }
+.k-method .mini { background: var(--paper); }
+.k-method .mini ul.plain { font-size: 14.5px; color: var(--ink2); }
+.k-steps { margin: 12px 0 6px; padding-left: 22px; max-width: 72ch; color: var(--ink2); }
+.k-steps li { margin-bottom: 8px; padding-left: 2px; }
+.k-steps li b { color: var(--ink); }
+.k-pre { margin: 0 0 10px; padding: 10px 12px; font: 400 12.5px/1.55 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The draft checker. */
+.k-ex { margin: 14px 0 0; font-size: 13.5px; color: var(--ink2); max-width: 84ch; }
+.k-ex b { color: var(--ink); }
+.k-draft { display: block; width: 100%; max-width: 84ch; min-height: 132px; box-sizing: border-box; margin: 8px 0 0; padding: 12px 14px; font: 400 16px/1.5 var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--axis); border-radius: 8px; resize: vertical; }
+.k-draft:hover { border-color: var(--ink); }
+/* Its two buttons look like the site's copy buttons. They copy nothing, so they carry a class of their own. */
+.k-btn { font: 500 13px/1.2 var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+.k-btn:hover { border-color: var(--ink); }
+.k-flags { margin: 2px 0 12px; max-width: 84ch; }
+.k-count { margin: 4px 0 2px; font: 600 14px/1.35 var(--body); color: var(--ink); }
+.k-flag { margin: 8px 0; padding: 10px 14px 8px; background: var(--paper); border-left: 3px solid var(--ink); border-radius: 0 8px 8px 0; }
+.k-flag > b { display: block; margin-bottom: 3px; color: var(--ink); }
+.k-flag p { margin: 0 0 5px; font-size: 14.5px; color: var(--ink2); }
+.k-flag p.k-say { color: var(--ink); }
+.k-say span { display: block; margin: 6px 0 3px; font: 600 11.5px/1.2 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.k-pass { margin: 8px 0; padding: 10px 14px; font-size: 14.5px; color: var(--ink2); background: var(--paper); border-radius: 8px; }
+.k-pass b { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .k-method { padding: 20px 18px 14px; }
+}
+@media print {
+  .k-method { border: 0; padding: 0; break-inside: avoid; }
+  .k-own { background: none; border: 1pt solid #000; border-radius: 0; }
+  .k-flag, .k-pass { background: none; }
+}

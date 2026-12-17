@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montana board report (mock-up)</title>
+<meta name="claude:search" content="Mock-up of a state board report on Montana’s NAEP 2024 results, told as a scrolling story.">
+<meta name="description" content="Mock-up. A concept prototype for discussion, not an official NCES, NAGB or Montana OPI product.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16213A">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#16213A;--deep:#0C1426;--mid:#1F2E52;--gold:#DBA02B;--paper:#F5F6F8;--ink:#16213A;--muted:#566180;--line:#DDE2EA;--blue:#257de0;--blue-ink:#1D5FB0;--red-ink:#B3262A;--white:#fff;--on-dark:#C9D1E0;
+--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--head:56px;--mockh:38px;--ease:cubic-bezier(.2,.7,.2,1);--pad:max(24px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink)}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:3px}
+.top a:focus-visible,.top summary:focus-visible,.cover a:focus-visible,.part a:focus-visible,.dark a:focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:none}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.015em}
+h3{font:600 1.04rem/1.3 var(--body);margin:1.6rem 0 .5rem}h4{font:600 .92rem/1.3 var(--body);margin:1rem 0 .3rem}
+p{margin:.7rem 0}ul,ol{margin:.7rem 0;padding-left:1.2rem}li{margin:.3rem 0}
+.small{font-size:.9rem;color:var(--muted)}.mono{font-family:var(--mono);font-size:.94em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the mock-up notice: first on the page, always */
+.mock{position:relative;z-index:31;background:var(--gold);color:var(--navy);padding:9px 24px;font-size:.86rem;line-height:1.4;display:flex;gap:10px;align-items:baseline;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pill{background:var(--navy);color:#fff;border-radius:999px;padding:2px 10px;font:700 .72rem/1.5 var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* header: clear over the cover, navy below it; one chapters menu; a reading-progress line */
+.top{--pad:max(24px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:30;height:var(--head);background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 24px;transition:background-color .45s,box-shadow .45s}
+.js .top.over{background:transparent}
+.top:not(.over){box-shadow:0 14px 30px -24px rgba(8,14,30,.9)}
+.top .brand{color:#fff;text-decoration:none;font:600 1.02rem/1 var(--display);white-space:nowrap}.top .brand span{font:500 .86rem/1 var(--body);opacity:.82}
+.top .tag{border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:3px 7px;font:700 .66rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.top .chap{margin-left:auto;align-self:stretch;display:flex;align-items:center}
+.top .chap summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 15px;font:600 .8rem/1 var(--body);letter-spacing:.03em;white-space:nowrap;-webkit-user-select:none;user-select:none;transition:background-color .2s,color .2s}
+.top .chap summary::-webkit-details-marker{display:none}
+.top .chap summary:hover{background:rgba(255,255,255,.12)}
+.top .chap[open] summary{background:#fff;color:var(--navy);border-color:#fff}
+.top .burger{position:relative;display:block;width:16px;height:12px}
+.top .burger::before,.top .burger::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:1px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
+.top .burger::before{top:2px}.top .burger::after{top:8px}
+.top .chap[open] .burger::before{top:5px;transform:rotate(45deg)}.top .chap[open] .burger::after{top:5px;transform:rotate(-45deg)}
+.top .chap-list{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - var(--head));overflow:auto;overscroll-behavior:contain;background:var(--deep);color:#fff;padding:30px var(--pad) 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:26px 40px;box-shadow:0 40px 60px -30px rgba(0,0,0,.7);border-top:1px solid rgba(255,255,255,.08)}
+.top .chap:not([open]) .chap-list{display:none}.chap[open] .chap-list{animation:menuIn .4s var(--ease)}
+@keyframes menuIn{from{opacity:0}to{opacity:1}}
+.chap-list .grp{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chap-list .grp-h{font:600 .72rem/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark);margin:0 0 .5rem;padding-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.16)}
+.chap-list a{display:flex;gap:12px;align-items:baseline;color:#fff;text-decoration:none;font:500 1.04rem/1.3 var(--display);padding:8px 10px;margin:0 -10px;border-radius:8px}
+.chap-list a .n{flex:0 0 1.7em;font:600 .74rem/1 var(--mono);color:var(--on-dark)}
+.chap-list a:hover{background:rgba(255,255,255,.08)}.chap-list a[aria-current="true"]{background:rgba(255,255,255,.15)}
+
+/* cover: full screen, big type, a slow contour texture behind */
+main{display:block}
+.cover{position:relative;isolation:isolate;overflow:hidden;margin-top:calc(-1 * var(--head));min-height:calc(100vh - var(--mockh));min-height:calc(100svh - var(--mockh));display:flex;flex-direction:column;justify-content:center;padding:calc(var(--head) + 4vh) var(--pad) 112px;color:#fff;background:radial-gradient(110% 80% at 78% 16%,var(--mid) 0%,var(--navy) 46%,var(--deep) 100%)}
+.cover-in{position:relative;max-width:1120px}
+.cover .kicker{color:var(--on-dark);letter-spacing:.14em}
+.cover h1{font-size:clamp(2.6rem,min(8vw,11.5vh),7.2rem);line-height:.98;letter-spacing:-.03em;max-width:12ch;margin:.18em 0 .28em}
+.cover .dek{margin:0;font:italic 500 clamp(1.4rem,2.7vw,2.25rem)/1.22 var(--display)}
+.cover .dek2{font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.55;max-width:38rem;color:#E3E8F1;margin:1rem 0 0}
+.cover .blanks{font-size:.84rem;color:var(--on-dark);margin:1.6rem 0 0;max-width:46rem}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 .7rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;opacity:.86;white-space:nowrap}
+.cue:hover{opacity:1}
+.cue i{position:relative;width:22px;height:34px;border:2px solid rgba(255,255,255,.75);border-radius:12px}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.9s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}25%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.topo{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.topo svg{position:absolute;left:-6%;top:-20%;width:112%;height:140%;display:block;animation:drift 80s ease-in-out infinite alternate}
+.topo:not(.vis) svg{animation-play-state:paused}
+.topo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(12,20,38,.6) 100%)}
+@keyframes drift{from{transform:translate3d(-1.6%,-1.2%,0) scale(1.02)}to{transform:translate3d(1.6%,1.4%,0) scale(1.08)}}
+
+/* chapters */
+.ch{position:relative;padding:clamp(80px,13vh,150px) var(--pad)}
+.ch.plain+.ch.plain{border-top:1px solid var(--line)}
+.ch.dark{background:var(--navy);color:#fff}.ch.dark .small,.ch.dark .kicker{color:var(--on-dark)}
+.kicker{font:600 .76rem/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
+.part-k{font:600 .78rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark);margin:0 0 1.6rem}
+.ch-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(18px,3vw,44px);align-items:start;margin:0 0 clamp(30px,6vh,64px)}
+.ch-n{margin:0;font:600 clamp(3.4rem,7.4vw,6.8rem)/.82 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+.dark .ch-n{-webkit-text-stroke-color:rgba(255,255,255,.62)}
+.ch-t .kicker{margin:.3rem 0 .55rem}
+.ch-head h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.04;max-width:20ch}
+.ch-head .lead,.lead{font-size:clamp(1.08rem,1.5vw,1.3rem);line-height:1.55;max-width:46rem;margin-top:1rem}
+
+/* the three sentences: one to a screen, lit as each reaches the middle */
+.ch.core{background:linear-gradient(var(--deep),var(--navy) 26rem);padding-bottom:clamp(40px,8vh,90px)}
+.stmts{list-style:none;margin:0;padding:0;counter-reset:s}
+.stmt{counter-increment:s;min-height:70vh;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,3.4vw,52px);align-items:center;margin:0}
+.js .stmt{opacity:.22;transition:opacity .8s var(--ease)}.js .stmt.on{opacity:1}
+.stmt::before,.qs li::before{min-width:1ch;font:600 clamp(3.2rem,8vw,7rem)/1 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.62)}
+.stmt p{margin:0;font:500 clamp(1.5rem,3.4vw,2.9rem)/1.22 var(--display);letter-spacing:-.012em;max-width:28ch}
+.stmt strong{font-weight:600;background:linear-gradient(var(--gold),var(--gold)) 0 94%/100% .08em no-repeat}
+.glance-sec{padding-top:clamp(64px,10vh,110px)}
+.duo{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:48px}
+.duo h3{margin-top:0;font:600 .76rem/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.naep-is{font:500 clamp(1.15rem,1.7vw,1.38rem)/1.42 var(--display);margin-top:.2rem}
+.duo>*,.split>*,.trio>*,.claims>*,.stretches>*,.qs>*,.srcs>*,.steps,.step{min-width:0}
+
+/* part openers: full screen, the part's name and its chapters */
+.part{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:16vh var(--pad);color:#fff;background:radial-gradient(110% 85% at 22% 84%,var(--mid) 0%,var(--navy) 48%,var(--deep) 100%)}
+.part-in{position:relative;width:100%;max-width:1000px}
+.part-h{font-size:clamp(2.8rem,7.8vw,7rem);line-height:.98;letter-spacing:-.03em;max-width:13ch}
+.part-list{list-style:none;padding:0;margin:clamp(32px,7vh,64px) 0 0;max-width:46rem}
+.part-list li{margin:0}
+.part-list a{display:flex;gap:18px;align-items:baseline;color:#fff;text-decoration:none;padding:14px 6px;border-top:1px solid rgba(255,255,255,.2);font:500 clamp(1.08rem,1.8vw,1.42rem)/1.3 var(--display);transition:padding .3s var(--ease),background-color .3s}
+.part-list li:last-child a{border-bottom:1px solid rgba(255,255,255,.2)}
+.part-list a .n{flex:0 0 2.2em;font:600 .8rem/1 var(--mono);color:var(--on-dark)}
+.part-list a:hover{padding-left:14px;background:rgba(255,255,255,.05)}
+
+/* step text and charts */
+.big{font:500 clamp(1.16rem,1.6vw,1.42rem)/1.4 var(--display);letter-spacing:-.005em}.big strong{font-weight:600}
+.step-k{font:600 .76rem/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.since{font:400 .86rem var(--mono);color:var(--muted);margin-left:.3rem}
+.nums{padding-left:1.1rem}.nums li{font-size:.98rem}
+.pull{position:relative;margin:.4rem 0 1rem;padding-top:2.3rem}
+.pull::before{content:"\201C";position:absolute;top:-.2rem;left:-.04em;font:600 4.4rem/1 var(--display);color:var(--blue)}
+.pull p{margin:0;font:500 clamp(1.16rem,1.7vw,1.45rem)/1.38 var(--display)}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font:600 .8rem/1.6 var(--body);white-space:nowrap}
+.chip.H{background:#E6F0FC;color:var(--blue-ink)}.chip.L{background:#FDEBEB;color:var(--red-ink)}.chip.E{background:#ECEEF2;color:var(--ink)}
+.sym.H{color:var(--blue-ink)}.sym.L{color:var(--red-ink)}.sym.E{color:var(--muted)}
+.verdict{display:inline-block;border-radius:6px;padding:2px 9px;font:700 .78rem/1.6 var(--body);letter-spacing:.02em}
+.v-yes{background:#E3F3EA;color:#17603A}.v-part{background:#E6F0FC;color:var(--blue-ink)}.v-no{background:#FDEBEB;color:var(--red-ink)}.v-cant{background:#ECEEF2;color:var(--ink)}.v-nc{background:#FCF1D6;color:#6B4A00}
+/* scrolly: a plain article by default, a sticky stage when the script turns it on */
+.scrolly{display:block}.stage{display:none}.step{padding:0 0 28px;max-width:46rem}.pane-home{margin-top:16px}
+.card{background:var(--paper);border-radius:16px;padding:22px 24px}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+figure{margin:0}
+.fig-title{font:600 1rem/1.3 var(--body);margin-bottom:.45rem}
+.fig{width:100%;min-height:40px}.fig svg{display:block;max-width:100%;height:auto;overflow:visible}.fig svg [data-g]{transition:opacity .45s}
+.cap{font-size:.84rem;color:var(--muted);margin:.6rem 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--ink);margin:.2rem 0 .6rem}.legend .k{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;flex:none}.legend .dotf{width:11px;height:11px;border-radius:50%;background:var(--navy)}.legend .doth{width:11px;height:11px;border-radius:50%;border:2px solid var(--navy);background:#fff}
+.legend .bar{width:20px;height:2px;background:#4B556B}.legend .ln{width:20px;height:3px;border-radius:2px}.legend .ln.st{background:#257de0}.legend .ln.np{background:#4B556B}
+.legend .sw{width:14px;height:11px;border-radius:3px}.legend .sw.hi{background:#257de0}.legend .sw.nd{background:#8791A5}.legend .sw.lo{background:#ec4647}
+.legend .dia{width:10px;height:10px;background:#f2a600;border:1.5px solid var(--navy);transform:rotate(45deg);margin:0 2px}
+details{margin-top:.8rem}summary{cursor:pointer;font:600 .88rem/1.4 var(--body);color:var(--blue-ink)}
+details.notes{border-top:1px solid var(--line);padding-top:.7rem;margin-top:1.1rem;font-size:.92rem}details.notes ul{padding-left:1.1rem}
+.say{font-family:var(--display);font-size:1.05rem}.usefor{font-size:.92rem;background:var(--paper);border-radius:10px;padding:.7rem .9rem}
+.card .usefor{background:var(--white)}
+.src{font-size:.8rem;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;margin-top:.6rem;position:relative}table{border-collapse:collapse;width:100%;font-size:.88rem}
+caption{text-align:left;font-size:.82rem;color:var(--muted);padding-bottom:.4rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-weight:600;font-size:.8rem;color:var(--muted);vertical-align:bottom}tbody th{font-weight:600}
+.t-tests tbody th{white-space:nowrap}.t-nums td{white-space:nowrap}
+.iv{display:block;font:400 .76rem/1.35 var(--mono);color:var(--muted)}.tkey{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+/* Two tables turn into one block per row where their frame is too narrow for the columns:
+   At a glance (three word chips need about 780 px) and the student group flags (about 600 px). */
+.glance-wrap,.flags-wrap{container-type:inline-size}
+@container (max-width:779px){
+.glance,.glance tbody,.glance tr,.glance tbody th,.glance td,.glance caption{display:block}
+.glance thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.glance tr{padding:.5rem 0;border-bottom:1px solid var(--line)}.glance tbody th,.glance td{border:0;padding:.14rem 0}
+.glance tbody th{font-size:.95rem}
+.glance td{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem}
+.glance td::before{content:attr(data-col);flex:0 0 8.6rem;color:var(--muted);font-size:.84rem}
+}
+@container (max-width:599px){
+.flags,.flags tbody,.flags tr,.flags tbody th,.flags td,.flags caption{display:block}
+.flags thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.flags tr{padding:.5rem 0;border-bottom:1px solid var(--line)}.flags tbody th,.flags td{border:0;padding:.14rem 0}
+.flags tbody th{font-size:.95rem}
+.flags td{display:flex;align-items:baseline;gap:.15rem .7rem}
+.flags td::before{content:attr(data-col);flex:0 0 8.6rem;color:var(--muted);font-size:.84rem}
+}
+.na{color:var(--muted);font-size:.8rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.trio p{margin:0;font-size:.95rem}.layers h4{font:600 1.2rem/1.2 var(--display);margin:.1rem 0 .3rem}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start;margin-top:1.4rem}.stack p{margin:0 0 .8rem}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:8.5rem 1fr;gap:2px 14px;border-radius:12px;padding:13px 16px;margin:0;border:1.5px solid var(--navy)}
+.ladder li:nth-child(2){margin-left:20px}.ladder li:nth-child(3){margin-left:40px}.ladder li:nth-child(4){margin-left:60px}.ladder li:nth-child(5){margin-left:80px}
+.ladder .rung{font:600 1.12rem/1.25 var(--display)}.ladder .tag{font:700 .72rem/1.9 var(--body);letter-spacing:.07em;text-transform:uppercase}.ladder .what{grid-column:1/-1;font-size:.9rem}
+.ladder .go{background:var(--navy);color:#fff}.ladder .stop{background:var(--paper);border:1.5px dashed #8791A5;color:var(--ink)}.ladder .stop .tag{color:var(--muted)}
+.claims{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:1.2rem 0}
+.claim{background:var(--paper);border-radius:16px;padding:20px 22px}.claim p{margin:.45rem 0}.heard{font:600 .72rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.claim .q{font:500 1.24rem/1.35 var(--display)}.safe{background:#fff;border-radius:10px;padding:.6rem .8rem;font-size:.95rem}.safe span{font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.stretches{list-style:none;padding:0;margin:1.4rem 0 .4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stretches li{background:var(--paper);border-radius:16px;padding:18px 18px 20px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.stretches .when{font:600 .74rem/1.3 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.stretches strong{font:600 1.18rem/1.25 var(--display)}
+.stretches li:nth-child(3){background:var(--navy);color:#fff}.stretches li:nth-child(3) .when{color:var(--on-dark)}
+.callout{background:#FCF1D6;border-radius:14px;padding:18px 22px;margin:1.2rem 0;max-width:52rem}.callout h3{margin:0 0 .3rem}.callout p{margin:0}
+
+/* the closing questions: dark, one to a screen */
+.qs-ch{overflow:hidden;isolation:isolate;background:radial-gradient(110% 85% at 80% 8%,var(--mid) 0%,var(--navy) 50%,var(--deep) 100%)}
+.qnote{max-width:40rem}
+.qs{list-style:none;padding:0;margin:clamp(12px,3vh,32px) 0 0;counter-reset:q}
+.stmt::before{content:counter(s)}.qs li::before{content:counter(q)}
+.qs li{counter-increment:q;min-height:64vh;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,3.4vw,52px);align-items:center;margin:0}
+.js .qs li{opacity:.25;transition:opacity .8s var(--ease)}.js .qs li.on{opacity:1}
+.qs .q{font:500 clamp(1.4rem,3vw,2.5rem)/1.24 var(--display);letter-spacing:-.01em;margin:0 0 1rem;max-width:30ch}
+.qs .use{font-size:.95rem;color:#DCE2EE;margin:.45rem 0 0;max-width:46rem}
+.srcs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px}.srcs li{margin:0;font-size:.9rem}.srcs span{display:block;color:var(--muted);font-size:.84rem}
+footer{--pad:max(24px,calc((100vw - 1240px)/2));background:var(--paper);padding:30px var(--pad);font-size:.84rem;color:var(--ink)}footer p{margin:0}
+#tip{position:fixed;z-index:40;pointer-events:none;background:var(--navy);color:#fff;border-radius:8px;padding:8px 11px;font-size:.8rem;line-height:1.4;max-width:300px;box-shadow:0 6px 20px rgba(22,33,58,.25)}
+#tip b{display:block;font-weight:600;margin-bottom:2px}#tip span{display:block}
+
+/* blocks rise into place as they enter the window (set by the script) */
+.js .rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* scrollytelling on: the chart holds still beside the text on a wide window */
+body.enh .scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
+body.enh .stage{display:flex;flex-direction:column;justify-content:center;position:sticky;top:calc(var(--head) + 14px);height:calc(100vh - var(--head) - 28px);overflow:auto;order:2}
+body.enh .steps{order:1}
+body.enh .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:0 0 6vh;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+body.enh .step:not(.on){opacity:.32;transform:translateY(14px) scale(.985)}
+body.enh .step:first-child{min-height:62vh;justify-content:flex-start;padding-top:8vh}body.enh .step:last-child{min-height:86vh}
+body.enh .pane-home{display:none}body.enh .pane{display:none}body.enh .pane.on{display:block;animation:paneIn .6s var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* mid-width windows: the chart is pinned under the header and the text scrolls beneath it */
+body.enh-top .scrolly{display:flex;flex-direction:column}
+body.enh-top .stage{display:block;order:-1;position:sticky;top:var(--head);z-index:5;background:#fff;padding:14px 0 10px;border-bottom:1px solid var(--line);box-shadow:0 10px 14px -14px rgba(22,33,58,.45);max-height:calc(100vh - var(--head) - 150px);overflow:auto}
+body.enh-top .pane-home,body.enh-top .pane,body.enh-top .stage .cap{display:none}body.enh-top .pane.on{display:block;animation:paneIn .5s var(--ease)}
+body.enh-top .stage details{margin-top:.3rem}
+body.enh-top .step{min-height:52vh;padding:6vh 0 4vh;transition:opacity .4s}body.enh-top .step:not(.on){opacity:.4}body.enh-top .step:last-child{min-height:60vh}
+
+@media (max-width:1249px){.duo{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media (max-width:899px){:root,.top,footer{--pad:18px}.split{grid-template-columns:minmax(0,1fr);gap:20px}.trio{grid-template-columns:1fr}.claims,.srcs{grid-template-columns:1fr}.stretches{grid-template-columns:1fr 1fr}.ch{padding:clamp(64px,10vh,96px) var(--pad)}.mock{padding:9px 18px}.top{padding:0 18px}.ladder li:nth-child(n){margin-left:0}}
+@media (max-width:699px){.top .brand span{display:none}}
+@media (max-width:640px){.ch-head{grid-template-columns:minmax(0,1fr)}.ch-n{font-size:3rem;margin-bottom:.5rem}.stmt,.qs li{grid-template-columns:minmax(0,1fr);align-content:center}.stmt::before,.qs li::before{font-size:2.6rem;margin-bottom:.5rem}.cover{padding-bottom:112px}}
+@media (max-width:520px){th,td{padding:6px 6px}table{font-size:.84rem}body{font-size:16px}.stretches{grid-template-columns:1fr}.mock{flex-direction:column;gap:5px;align-items:flex-start}.ladder li{grid-template-columns:1fr}.card{padding:18px 18px}}
+@media (max-width:400px){.top{padding:0 14px;gap:10px}.top .chap-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.top .chap summary{padding:9px 11px}}
+@media (max-width:340px){.top{padding:0 12px;gap:8px}.top .tag{padding:3px 5px;letter-spacing:.04em}.top .chap summary{padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}body.enh .step:not(.on){transform:none}}
+@media print{
+*,*::before,*::after{transition:none!important;animation:none!important}
+.top,.cue,.topo,#tip,.prog{display:none!important}
+body{font-size:12pt}
+.cover,.part,.ch.dark,.ch.core,.qs-ch{background:#fff!important;color:var(--ink)!important;min-height:0!important;margin:0!important;padding:20px 0!important;display:block}
+.cover .kicker,.cover .dek2,.cover .blanks,.part-k,.ch.dark .small,.ch.dark .kicker,.qs .use{color:var(--ink)!important}
+.cover h1{font-size:30pt;max-width:none}.part-h{font-size:22pt;max-width:none}.part-list a{color:var(--ink);border-color:var(--line);padding:6px 0}.part-list a .n{color:var(--muted)}
+.part{break-before:page;break-after:avoid;padding:0 0 4px!important}.part-list{display:none}
+.stmt,.qs li{min-height:0!important;opacity:1!important;padding:8px 0}
+.ch-n,.stmt::before,.qs li::before{color:var(--muted)!important;-webkit-text-stroke:0!important}
+.stmt p,.qs .q{font-size:15pt;max-width:46ch}.stmt::before,.qs li::before{font-size:30pt}
+.js .rv,body.enh .step,body.enh-top .step{opacity:1!important;transform:none!important}
+.ch{padding:22px 0}.ch-head,.part-k,.kicker,h2,h3{break-after:avoid}
+.card{background:#fff;border:1px solid var(--line)}
+.card,.claim,.stretches>li,.ladder>li,.callout,.pull,figure,.fig{break-inside:avoid}
+details>*{display:block}
+.fig svg *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="mock" role="note"><span class="pill">Mock-up</span> <span>A concept prototype for discussion. Not an official publication of NCES, the National Assessment Governing Board or the Montana Office of Public Instruction. Figures come from public NCES and Montana OPI sources. Not written, reviewed or issued by the Montana Office of Public Instruction or any state board.</span></div>
+<header class="top over"><a class="brand" href="#top">Montana on NAEP <span>· Report to the state board</span></a><span class="tag">Mock-up</span>
+<details class="chap"><summary><span class="chap-t">Chapters</span><i class="burger" aria-hidden="true"></i></summary><nav class="chap-list" aria-label="Chapters"><div class="grp"><p class="grp-h">Part 1 · The results</p><a href="#sentences"><span class="n" aria-hidden="true">01</span><span class="t">The results in three sentences</span></a><a href="#numbers"><span class="n" aria-hidden="true">02</span><span class="t">The numbers behind each sentence</span></a><a href="#long-run"><span class="n" aria-hidden="true">03</span><span class="t">Over the long run</span></a></div><div class="grp"><p class="grp-h">Part 2 · Where to look</p><a href="#attention"><span class="n" aria-hidden="true">04</span><span class="t">Where is attention most needed?</span></a><a href="#groups"><span class="n" aria-hidden="true">05</span><span class="t">Which students need attention most?</span></a><a href="#states"><span class="n" aria-hidden="true">06</span><span class="t">Where do we rank?</span></a></div><div class="grp"><p class="grp-h">Part 3 · What NAEP can and cannot say</p><a href="#own-test"><span class="n" aria-hidden="true">07</span><span class="t">Can MAST results be lined up with NAEP’s?</span></a><a href="#programs"><span class="n" aria-hidden="true">08</span><span class="t">When can a program first show up on NAEP?</span></a><a href="#limits"><span class="n" aria-hidden="true">09</span><span class="t">What can this not tell us?</span></a><a href="#claims"><span class="n" aria-hidden="true">10</span><span class="t">Can I say that?</span></a></div><div class="grp"><p class="grp-h">Part 4 · What comes next</p><a href="#next"><span class="n" aria-hidden="true">11</span><span class="t">What comes next?</span></a><a href="#questions"><span class="n" aria-hidden="true">12</span><span class="t">Three questions the board could ask</span></a></div><div class="grp"><p class="grp-h">Sources</p><a href="#sources"><span class="n" aria-hidden="true">13</span><span class="t">Sources and how to check a number</span></a></div></nav></details>
+<div class="prog" aria-hidden="true"><i></i></div></header>
+<main>
+<section class="cover" id="top"><div class="topo" data-seed="3" aria-hidden="true"></div>
+<div class="cover-in"><p class="kicker">Report to the state board · NAEP 2024 · reading and math, grades 4 and 8</p>
+<h1>Montana on the Nation’s Report Card</h1>
+<p class="dek"><em>Are we up or down, and against whom?</em></p><p class="dek2">Three sentences, the numbers behind them, and what they can and cannot tell a board.</p>
+<p class="blanks">Prepared for [Board name] · [Meeting date] · Presented by [Name, title] · Shown on the 2024 results as a worked example.</p></div>
+<a class="cue" href="#sentences"><span>Scroll to begin</span><i aria-hidden="true"></i></a></section>
+<section class="ch dark core" id="sentences"><p class="part-k">Part 1 · The results</p><header class="ch-head"><p class="ch-n" aria-hidden="true">01</p><div class="ch-t"><p class="kicker">Sentences</p><h2>The results in three sentences</h2></div></header>
+<ol class="stmts"><li class="stmt"><p>In 2024, Montana scored <strong>higher than the nation</strong> in grade 8 math, grade 4 reading and grade 8 reading, and <strong>not significantly different from the nation</strong> in grade 4 math.</p></li><li class="stmt"><p>Compared with its own 2022 results, Montana was <strong>not significantly different</strong> in any of the four.</p></li><li class="stmt"><p>Compared with 2019, it was <strong>lower</strong> in grade 8 math, grade 4 reading and grade 8 reading, and <strong>not significantly different</strong> in grade 4 math.</p></li></ol></section>
+<section class="ch glance-sec" aria-label="At a glance"><div class="duo"><div><h3>What NAEP is</h3><p class="naep-is">NAEP tests a sample of students in every state on the same test, so it is the common yardstick across states. It gives no results for individual students or schools.</p><p class="small">“The nation” means public school students nationwide. Because NAEP tests a sample, small differences can be due to chance. “Not significantly different” means the difference is too small to be sure it is real.</p></div>
+<div><h3>At a glance</h3><div class="tbl-wrap glance-wrap"><table class="glance t-tests" role="table"><caption>NCES’s test for each of the four tests</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th><th scope="col" role="columnheader">Against the nation</th><th scope="col" role="columnheader">Against 2022</th><th scope="col" role="columnheader">Against 2019</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Grade 4 math</th><td role="cell" data-col="Against the nation"><span class="chip E"><span aria-hidden="true">○</span> Not significantly different</span></td><td role="cell" data-col="Against 2022"><span class="chip E"><span aria-hidden="true">○</span> Not significantly different</span></td><td role="cell" data-col="Against 2019"><span class="chip E"><span aria-hidden="true">○</span> Not significantly different</span></td></tr><tr role="row"><th scope="row" role="rowheader">Grade 8 math</th><td role="cell" data-col="Against the nation"><span class="chip H"><span aria-hidden="true">▲</span> Higher</span></td><td role="cell" data-col="Against 2022"><span class="chip E"><span aria-hidden="true">○</span> Not significantly different</span></td><td role="cell" data-col="Against 2019"><span class="chip L"><span aria-hidden="true">▼</span> Lower</span></td></tr><tr role="row"><th scope="row" role="rowheader">Grade 4 reading</th><td role="cell" data-col="Against the nation"><span class="chip H"><span aria-hidden="true">▲</span> Higher</span></td><td role="cell" data-col="Against 2022"><span class="chip E"><span aria-hidden="true">○</span> Not significantly different</span></td><td role="cell" data-col="Against 2019"><span class="chip L"><span aria-hidden="true">▼</span> Lower</span></td></tr><tr role="row"><th scope="row" role="rowheader">Grade 8 reading</th><td role="cell" data-col="Against the nation"><span class="chip H"><span aria-hidden="true">▲</span> Higher</span></td><td role="cell" data-col="Against 2022"><span class="chip E"><span aria-hidden="true">○</span> Not significantly different</span></td><td role="cell" data-col="Against 2019"><span class="chip L"><span aria-hidden="true">▼</span> Lower</span></td></tr></tbody></table></div></div></div>
+</section>
+<section class="ch scr" id="numbers"><header class="ch-head"><p class="ch-n" aria-hidden="true">02</p><div class="ch-t"><p class="kicker">Numbers</p><h2>The numbers behind each sentence</h2></div></header><div class="scrolly"><div class="steps"><article class="step" data-pane="forest" data-focus="nation"><div class="card"><p class="step-k">Against the nation</p><p class="big">In 2024, Montana scored <strong>higher than the nation</strong> in grade 8 math, grade 4 reading and grade 8 reading, and <strong>not significantly different from the nation</strong> in grade 4 math.</p><ul class="nums"><li>Grade 4 math: 238 for Montana and 237 for the nation.</li><li>Grade 8 math: 279 for Montana and 272 for the nation.</li><li>Grade 4 reading: 217 for Montana and 214 for the nation.</li><li>Grade 8 reading: 261 for Montana and 257 for the nation.</li></ul></div><div class="pane-home"><div class="pane" data-pane="forest"><figure><figcaption class="fig-title">Difference in average score, in points</figcaption><p class="legend"><span class="k"><i class="dotf" aria-hidden="true"></i>NCES finds a significant difference</span><span class="k"><i class="doth" aria-hidden="true"></i>Not significantly different</span><span class="k"><i class="bar" aria-hidden="true"></i>Approximate 95% interval</span></p><div class="fig" data-fig="forest"></div><p class="cap">Each bar is the difference in score points with an approximate 95% interval. The dashed tick is zero. A filled dot means NCES found a difference.</p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="t-tests t-nums"><caption>Average scores and differences, with approximate 95% intervals in points</caption><thead><tr><th scope="col"></th><th scope="col">Montana 2024</th><th scope="col">Nation</th><th scope="col">Against the nation</th><th scope="col">Against 2022</th><th scope="col">Against 2019</th></tr></thead><tbody><tr><th scope="row">Grade 4 math</th><td><span class="mono">238</span><span class="iv">±2.4</span></td><td><span class="mono">237</span></td><td><span class="mono">+1</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−1 to 4</span></td><td><span class="mono">0</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−3 to 3</span></td><td><span class="mono">−3</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−6 to 0</span></td></tr><tr><th scope="row">Grade 8 math</th><td><span class="mono">279</span><span class="iv">±2.5</span></td><td><span class="mono">272</span></td><td><span class="mono">+7</span> <span class="sym H" title="Higher">▲</span><span class="vh"> Higher</span><span class="iv">4 to 9</span></td><td><span class="mono">+2</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−2 to 5</span></td><td><span class="mono">−5</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−8 to −2</span></td></tr><tr><th scope="row">Grade 4 reading</th><td><span class="mono">217</span><span class="iv">±2.5</span></td><td><span class="mono">214</span></td><td><span class="mono">+3</span> <span class="sym H" title="Higher">▲</span><span class="vh"> Higher</span><span class="iv">0 to 6</span></td><td><span class="mono">−2</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−5 to 2</span></td><td><span class="mono">−4</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−8 to −1</span></td></tr><tr><th scope="row">Grade 8 reading</th><td><span class="mono">261</span><span class="iv">±2.3</span></td><td><span class="mono">257</span></td><td><span class="mono">+4</span> <span class="sym H" title="Higher">▲</span><span class="vh"> Higher</span><span class="iv">1 to 6</span></td><td><span class="mono">−1</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−4 to 3</span></td><td><span class="mono">−4</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−7 to −2</span></td></tr></tbody></table><p class="tkey">▲ Higher · ▼ Lower · ○ Not significantly different</p></div></details></figure></div></div></article><article class="step" data-pane="forest" data-focus="prior"><div class="card"><p class="step-k">Against 2022</p><p class="big">Compared with its own 2022 results, Montana was <strong>not significantly different</strong> in any of the four.</p><p>Because NAEP tests a sample, small differences can be due to chance. “Not significantly different” means the difference is too small to be sure it is real.</p></div></article><article class="step" data-pane="forest" data-focus="pre"><div class="card"><p class="step-k">Against 2019</p><p class="big">Compared with 2019, it was <strong>lower</strong> in grade 8 math, grade 4 reading and grade 8 reading, and <strong>not significantly different</strong> in grade 4 math.</p><p>The last test before the pandemic.</p><p>Each average has a margin of error of between 2.3 and 2.5 points.</p><details class="notes"><summary>What this cannot tell you, and how to say it</summary><h4>Say it this way</h4><p class="say">Grade 4 math: 238 for Montana and 237 for the nation. Grade 8 math: 279 for Montana and 272 for the nation. Grade 4 reading: 217 for Montana and 214 for the nation. Grade 8 reading: 261 for Montana and 257 for the nation. Each average has a margin of error of between 2.3 and 2.5 points.</p><h4>Avoid</h4><ul><li>“Flat”, “unchanged” or “held steady” for a difference that is not significant. NAEP could not detect a change. That is not proof there was none.</li><li>A rank among states. Many states’ scores are too close to tell apart.</li></ul><p class="src">Sources: <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a></p></details></div></article></div><div class="stage" aria-live="off"></div></div></section>
+<section class="ch scr" id="long-run"><header class="ch-head"><p class="ch-n" aria-hidden="true">03</p><div class="ch-t"><p class="kicker">Long run</p><h2>Over the long run</h2><p class="lead">Since the first year with comparable results.</p></div></header><div class="scrolly"><div class="steps"><article class="step" data-pane="trend" data-focus="G4M"><div class="card"><p class="step-k">Grade 4 math</p><p><span class="chip H"><span aria-hidden="true">▲</span> Higher</span> <span class="since">+10 since 2000</span></p><p>In 2024, Montana’s grade 4 math average was <strong>238</strong>, <strong>not significantly different from the nation’s</strong> (237). Against Montana’s own past it was <strong>not significantly different from 2022 or 2019</strong>; <strong>higher than in 2000</strong>, the first comparable year, by about 10 points.</p><p class="small">40% of Montana’s grade 4 students scored at or above NAEP Proficient (not significantly different from the nation’s 39%) and 22% scored below NAEP Basic.</p></div><div class="pane-home"><div class="pane" data-pane="trend"><figure><figcaption class="fig-title">Average score in every year tested</figcaption><p class="legend"><span class="k"><i class="ln st" aria-hidden="true"></i>Montana</span><span class="k"><i class="ln np" aria-hidden="true"></i>Nation</span></p><div class="fig" data-fig="trend"></div><p class="cap">Scores are on the NAEP scale of 0 to 500. NAEP tests a sample of students, so every score has a margin of error. Every panel spans the same number of score points.</p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table><caption>Average scores in every year tested: Montana, then the nation</caption><thead><tr><th scope="col">Year</th><th scope="col">Grade 4 math</th><th scope="col">Grade 8 math</th><th scope="col">Grade 4 reading</th><th scope="col">Grade 8 reading</th></tr></thead><tbody><tr><th scope="row">1998</th><td><span class="na">not tested</span></td><td><span class="na">not tested</span></td><td>225 · 213</td><td>271 · 261</td></tr><tr><th scope="row">2000</th><td>228 · 224</td><td>285 · 272</td><td><span class="na">not tested</span></td><td><span class="na">not tested</span></td></tr><tr><th scope="row">2002</th><td><span class="na">not tested</span></td><td><span class="na">not tested</span></td><td>224 · 217</td><td>270 · 263</td></tr><tr><th scope="row">2003</th><td>236 · 234</td><td>286 · 276</td><td>223 · 216</td><td>270 · 261</td></tr><tr><th scope="row">2005</th><td>241 · 237</td><td>286 · 278</td><td>225 · 217</td><td>269 · 260</td></tr><tr><th scope="row">2007</th><td>244 · 239</td><td>287 · 280</td><td>227 · 220</td><td>271 · 261</td></tr><tr><th scope="row">2009</th><td>244 · 239</td><td>292 · 282</td><td>225 · 220</td><td>270 · 262</td></tr><tr><th scope="row">2011</th><td>244 · 240</td><td>293 · 283</td><td>225 · 220</td><td>273 · 264</td></tr><tr><th scope="row">2013</th><td>244 · 241</td><td>289 · 284</td><td>223 · 221</td><td>272 · 266</td></tr><tr><th scope="row">2015</th><td>241 · 240</td><td>287 · 281</td><td>225 · 221</td><td>270 · 264</td></tr><tr><th scope="row">2017</th><td>241 · 239</td><td>286 · 282</td><td>222 · 221</td><td>267 · 265</td></tr><tr><th scope="row">2019</th><td>241 · 240</td><td>284 · 281</td><td>222 · 219</td><td>265 · 262</td></tr><tr><th scope="row">2022</th><td>239 · 235</td><td>277 · 273</td><td>219 · 216</td><td>261 · 259</td></tr><tr><th scope="row">2024</th><td>238 · 237</td><td>279 · 272</td><td>217 · 214</td><td>261 · 257</td></tr></tbody></table></div></details></figure></div></div></article><article class="step" data-pane="trend" data-focus="G8M"><div class="card"><p class="step-k">Grade 8 math</p><p><span class="chip L"><span aria-hidden="true">▼</span> Lower</span> <span class="since">−6 since 2000</span></p><p>In 2024, Montana’s grade 8 math average was <strong>279</strong>, <strong>higher than the nation’s</strong> (272). Against Montana’s own past it was <strong>not significantly different from 2022</strong>; <strong>lower than in 2019</strong>, by about 5 points; <strong>lower than in 2000</strong>, the first comparable year, by about 6 points.</p><p class="small">Since 2019, Montana’s change (−5) was more favorable than the nation’s (−9), and NCES finds that difference significant. 32% of Montana’s grade 8 students scored at or above NAEP Proficient (higher than the nation’s 27%) and 32% scored below NAEP Basic.</p></div></article><article class="step" data-pane="trend" data-focus="G4R"><div class="card"><p class="step-k">Grade 4 reading</p><p><span class="chip L"><span aria-hidden="true">▼</span> Lower</span> <span class="since">−8 since 1998</span></p><p>In 2024, Montana’s grade 4 reading average was <strong>217</strong>, <strong>higher than the nation’s</strong> (214). Against Montana’s own past it was <strong>not significantly different from 2022</strong>; <strong>lower than in 2019</strong>, by about 4 points; <strong>lower than in 1998</strong>, the first comparable year, by about 8 points.</p><p class="small">32% of Montana’s grade 4 students scored at or above NAEP Proficient (not significantly different from the nation’s 30%) and 38% scored below NAEP Basic.</p></div></article><article class="step" data-pane="trend" data-focus="G8R"><div class="card"><p class="step-k">Grade 8 reading</p><p><span class="chip L"><span aria-hidden="true">▼</span> Lower</span> <span class="since">−10 since 1998</span></p><p>In 2024, Montana’s grade 8 reading average was <strong>261</strong>, <strong>higher than the nation’s</strong> (257). Against Montana’s own past it was <strong>not significantly different from 2022</strong>; <strong>lower than in 2019</strong>, by about 4 points; <strong>lower than in 1998</strong>, the first comparable year, by about 10 points.</p><p class="small">31% of Montana’s grade 8 students scored at or above NAEP Proficient (not significantly different from the nation’s 29%) and 30% scored below NAEP Basic.</p><details class="notes"><summary>What this cannot tell you, and how to say it</summary><h4>What this cannot tell you</h4><ul><li>Why scores moved. NAEP measures what students know and can do. It does not measure causes.</li><li>How any district, school or student did. For Montana, NAEP reports the state as a whole and nothing smaller.</li><li>Whether students are at grade level. NAEP’s achievement levels are not grade-level standards.</li></ul><h4>Say it this way</h4><p class="say">Montana’s grade 4 math score in 2024 was not significantly different from the nation’s, or from Montana’s own scores in 2022 and 2019. Montana’s grade 8 math score in 2024 was higher than the nation’s, not significantly different from 2022, and lower than in 2019. Montana’s grade 4 reading score in 2024 was higher than the nation’s, not significantly different from 2022, and lower than in 2019. Montana’s grade 8 reading score in 2024 was higher than the nation’s, not significantly different from 2022, and lower than in 2019.</p><h4>Avoid</h4><ul><li>“Flat”, “unchanged” or “held steady” for a difference that is not significant. NAEP could not detect a change. That is not proof there was none.</li><li>A rank among states. Many states’ scores are too close to tell apart.</li></ul><p class="usefor">Use this for a shared, defensible statement of where Montana stands and which way it has moved. Not for judging a program, a district or a school year.</p><p class="src">Sources: <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a></p></details></div></article></div><div class="stage" aria-live="off"></div></div></section>
+<section class="part" id="part-2" aria-labelledby="part-2-h"><div class="topo" data-seed="5" aria-hidden="true"></div><div class="part-in"><p class="part-k">Part 2</p><h2 class="part-h" id="part-2-h">Where to look</h2><ol class="part-list"><li><a href="#attention"><span class="n" aria-hidden="true">04</span><span>Where is attention most needed?</span></a></li><li><a href="#groups"><span class="n" aria-hidden="true">05</span><span>Which students need attention most?</span></a></li><li><a href="#states"><span class="n" aria-hidden="true">06</span><span>Where do we rank?</span></a></li></ol></div></section>
+<section class="ch scr" id="attention"><header class="ch-head"><p class="ch-n" aria-hidden="true">04</p><div class="ch-t"><p class="kicker">Attention</p><h2>Where is attention most needed?</h2></div></header><div class="scrolly"><div class="steps"><article class="step" data-pane="pctl"><div class="card"><p class="big"><strong>Lower-scoring students lost the most ground since 2019.</strong> Scores at the 25th percentile were lower in all four grade and subject combinations, and scores at the 90th percentile were lower in none.</p></div><div class="pane-home"><div class="pane" data-pane="pctl"><figure><figcaption class="fig-title">Change in score since 2019, by percentile</figcaption><p class="legend"><span class="k"><i class="dotf" aria-hidden="true"></i>NCES finds a significant change</span><span class="k"><i class="doth" aria-hidden="true"></i>No significant change</span><span class="k"><i class="bar" aria-hidden="true"></i>Approximate 95% interval</span></p><div class="fig" data-fig="pctl"></div><p class="cap">The 10th percentile is the score that 10% of students score below, so the left of each panel is lower-scoring students and the right is higher-scoring students.</p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="t-tests t-nums"><caption>Change in score since 2019, in points, with approximate 95% intervals</caption><thead><tr><th scope="col"></th><th scope="col">10th percentile</th><th scope="col">25th percentile</th><th scope="col">50th percentile</th><th scope="col">75th percentile</th><th scope="col">90th percentile</th></tr></thead><tbody><tr><th scope="row">Grade 4 math</th><td><span class="mono">−8</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−18 to 3</span></td><td><span class="mono">−5</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−8 to −2</span></td><td><span class="mono">−2</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−5 to 1</span></td><td><span class="mono">0</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−4 to 4</span></td><td><span class="mono">+2</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−3 to 7</span></td></tr><tr><th scope="row">Grade 8 math</th><td><span class="mono">−9</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−18 to 1</span></td><td><span class="mono">−6</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−9 to −2</span></td><td><span class="mono">−4</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−7 to −1</span></td><td><span class="mono">−3</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−7 to 1</span></td><td><span class="mono">−3</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−10 to 3</span></td></tr><tr><th scope="row">Grade 4 reading</th><td><span class="mono">−4</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−13 to 4</span></td><td><span class="mono">−7</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−13 to −2</span></td><td><span class="mono">−7</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−11 to −2</span></td><td><span class="mono">−3</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−9 to 3</span></td><td><span class="mono">−1</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−5 to 2</span></td></tr><tr><th scope="row">Grade 8 reading</th><td><span class="mono">−7</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−15 to 0</span></td><td><span class="mono">−7</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−12 to −3</span></td><td><span class="mono">−5</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Lower</span><span class="iv">−8 to −1</span></td><td><span class="mono">−2</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−5 to 0</span></td><td><span class="mono">−1</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Not significantly different</span><span class="iv">−6 to 5</span></td></tr></tbody></table><p class="tkey">▲ Higher · ▼ Lower · ○ Not significantly different</p></div></details></figure></div></div></article><article class="step" data-pane="pctl" data-focus="G4M"><div class="card"><p class="step-k">What the averages do not show</p><p>In grade 4 math, the average score in 2024 was not significantly different from 2019 (238.5 and 241.1). The share of students below NAEP Basic was higher (22.2 percent and 17.6 percent), and NCES finds that difference significant.</p><details class="notes"><summary>What this cannot tell you, and how to say it</summary><h4>What this cannot tell you</h4><ul><li>Which schools or districts these students are in. NAEP reports Montana as a whole.</li><li>Anything about small groups. A wide margin of error means a large drop can still fail the test, and a group NAEP cannot report at all is invisible here.</li><li>Why a group moved. A flag says where to look, not what happened.</li></ul><h4>Say it this way</h4><p class="say">Lower-scoring students lost the most ground since 2019: scores at the 25th percentile were lower than in 2019 in all four tested grade and subject combinations.</p><h4>Avoid</h4><ul><li>Naming a group as “failing”. The flag is a statistical signal about a statewide sample.</li><li>Treating an unflagged group as fine. Not significant is not the same as no change.</li></ul><p class="usefor">Use this for deciding where to look first in the state’s own data, which covers every student. Not for allocating resources on NAEP alone.</p><p class="src">Sources: <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a></p></details></div></article></div><div class="stage" aria-live="off"></div></div></section>
+<section class="ch plain" id="groups"><header class="ch-head"><p class="ch-n" aria-hidden="true">05</p><div class="ch-t"><p class="kicker">Groups</p><h2>Which students need attention most?</h2><p class="lead">NCES’s tests flag 13 results for student groups: lower than 2019, or below the same group nationally.</p></div></header>
+<div class="tbl-wrap open flags-wrap"><table class="flags" role="table"><caption>The six largest flagged results for student groups. Groups too small for NAEP to report cannot appear here.</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Student group</th><th scope="col" role="columnheader">Test</th><th scope="col" role="columnheader">Average</th><th scope="col" role="columnheader">Share of students</th><th scope="col" role="columnheader">What NCES’s test found</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">English learners</th><td role="cell" data-col="Test">Grade 4 math</td><td role="cell" data-col="Average"><span class="mono">196 (±11.5)</span></td><td role="cell" data-col="Share of students"><span class="mono">4%</span></td><td role="cell" data-col="What NCES’s test found">Below the same group nationally (−19)</td></tr><tr role="row"><th scope="row" role="rowheader">Hispanic students</th><td role="cell" data-col="Test">Grade 8 math</td><td role="cell" data-col="Average"><span class="mono">267 (±7.9)</span></td><td role="cell" data-col="Share of students"><span class="mono">6%</span></td><td role="cell" data-col="What NCES’s test found">Lower than 2019 (−14)</td></tr><tr role="row"><th scope="row" role="rowheader">American Indian/Alaska Native students</th><td role="cell" data-col="Test">Grade 4 math</td><td role="cell" data-col="Average"><span class="mono">207 (±8.7)</span></td><td role="cell" data-col="Share of students"><span class="mono">11%</span></td><td role="cell" data-col="What NCES’s test found">Below the same group nationally (−13)</td></tr><tr role="row"><th scope="row" role="rowheader">Girls</th><td role="cell" data-col="Test">Grade 8 math</td><td role="cell" data-col="Average"><span class="mono">275 (±3.2)</span></td><td role="cell" data-col="Share of students"><span class="mono">49%</span></td><td role="cell" data-col="What NCES’s test found">Lower than 2019 (−9)</td></tr><tr role="row"><th scope="row" role="rowheader">Students who are not economically disadvantaged</th><td role="cell" data-col="Test">Grade 4 reading</td><td role="cell" data-col="Average"><span class="mono">227 (±3.0)</span></td><td role="cell" data-col="Share of students"><span class="mono">53%</span></td><td role="cell" data-col="What NCES’s test found">Lower than 2019 (−7)</td></tr><tr role="row"><th scope="row" role="rowheader">Students who are not economically disadvantaged</th><td role="cell" data-col="Test">Grade 8 math</td><td role="cell" data-col="Average"><span class="mono">288 (±2.6)</span></td><td role="cell" data-col="Share of students"><span class="mono">60%</span></td><td role="cell" data-col="What NCES’s test found">Lower than 2019 (−6)</td></tr></tbody></table></div>
+<p>Among gaps between groups, one changed significantly: the grade 8 math gap between boys and girls (7 points now, 1 in 2019).</p>
+<h3>What this cannot tell you</h3><div class="trio"><p><strong>Which schools or districts these students are in.</strong> NAEP reports Montana as a whole.</p><p><strong>Anything about small groups.</strong> A wide margin of error means a large drop can still fail the test, and a group NAEP cannot report at all is invisible here.</p><p><strong>Why a group moved.</strong> A flag says where to look, not what happened.</p></div>
+<p class="usefor"><strong>Use this for</strong> deciding where to look first in the state’s own data, which covers every student. <strong>Not for</strong> allocating resources on NAEP alone.</p><p class="src">Sources: <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a></p></section>
+<section class="ch scr" id="states"><header class="ch-head"><p class="ch-n" aria-hidden="true">06</p><div class="ch-t"><p class="kicker">States</p><h2>Where do we rank?</h2></div></header><div class="scrolly"><div class="steps"><article class="step" data-pane="counts"><div class="card"><p class="big"><strong>A rank hides ties.</strong></p><ul class="nums"><li>In grade 4 math, Montana scored <strong>higher than 14</strong> states and jurisdictions, <strong>lower than 4</strong>, and <strong>not significantly different from 33</strong>.</li><li>In grade 8 math, Montana scored <strong>higher than 29</strong> states and jurisdictions, <strong>lower than 2</strong>, and <strong>not significantly different from 20</strong>.</li><li>In grade 4 reading, Montana scored <strong>higher than 16</strong> states and jurisdictions, <strong>lower than 4</strong>, and <strong>not significantly different from 31</strong>.</li><li>In grade 8 reading, Montana scored <strong>higher than 23</strong> states and jurisdictions, <strong>lower than 3</strong>, and <strong>not significantly different from 25</strong>.</li></ul></div><div class="pane-home"><div class="pane" data-pane="counts"><figure><figcaption class="fig-title">Number of states and jurisdictions Montana scored…</figcaption><p class="legend"><span class="k"><i class="sw hi" aria-hidden="true"></i>Higher than</span><span class="k"><i class="sw nd" aria-hidden="true"></i>Not significantly different from</span><span class="k"><i class="sw lo" aria-hidden="true"></i>Lower than</span></p><div class="fig" data-fig="counts"></div><p class="cap">Which lane a state falls in comes from NCES’s significance test, which accounts for each state’s margin of error and for making many comparisons at once.</p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="t-tests"><caption>Number of states and jurisdictions Montana scored…</caption><thead><tr><th scope="col"></th><th scope="col">Higher than</th><th scope="col">Not significantly different from</th><th scope="col">Lower than</th></tr></thead><tbody><tr><th scope="row">Grade 4 math</th><td>14</td><td>33</td><td>4</td></tr><tr><th scope="row">Grade 8 math</th><td>29</td><td>20</td><td>2</td></tr><tr><th scope="row">Grade 4 reading</th><td>16</td><td>31</td><td>4</td></tr><tr><th scope="row">Grade 8 reading</th><td>23</td><td>25</td><td>3</td></tr></tbody></table></div></details></figure></div></div></article><article class="step" data-pane="neighbors"><div class="card"><p class="step-k">Neighboring states</p><ul class="nums"><li><strong>Grade 4 math.</strong> Among its neighbors, it scored lower than Wyoming, and not significantly different from Idaho, North Dakota and South Dakota.</li><li><strong>Grade 8 math.</strong> Among its neighbors, it scored not significantly different from Idaho, Wyoming, North Dakota and South Dakota.</li><li><strong>Grade 4 reading.</strong> Among its neighbors, it scored lower than Wyoming, and not significantly different from Idaho, North Dakota and South Dakota.</li><li><strong>Grade 8 reading.</strong> Among its neighbors, it scored not significantly different from Idaho, Wyoming, North Dakota and South Dakota.</li></ul><p>These are neighbors by geography, nothing more.</p><p class="small"><strong>Size matters for any target.</strong> With margins of error like 2024’s, NAEP needs a change of roughly 3 to 4 points in grade 4 math before it can call the change significant. A smaller target could be met without NAEP being able to confirm it. This is a rule of thumb from the standard errors. NCES’s own test decides.</p><details class="notes"><summary>What this cannot tell you, and how to say it</summary><h4>What this cannot tell you</h4><ul><li>Which states are fair comparisons. States differ in who their students are. NAEP does not adjust for that.</li><li>What a realistic gain is. NAEP shows what has happened, not what is achievable.</li></ul><h4>Say it this way</h4><p class="say">Montana’s grade 4 math score was higher than 14 states and jurisdictions, lower than 4, and not significantly different from 33. Montana’s grade 8 math score was higher than 29 states and jurisdictions, lower than 2, and not significantly different from 20. Montana’s grade 4 reading score was higher than 16 states and jurisdictions, lower than 4, and not significantly different from 31. Montana’s grade 8 reading score was higher than 23 states and jurisdictions, lower than 3, and not significantly different from 25.</p><h4>Avoid</h4><ul><li>Any single rank number. States next to each other in a ranking are usually within the margin of error.</li><li>A one-cycle target smaller than NAEP can detect.</li></ul><p class="usefor">Use this for choosing which comparison a target should be written against, and how large it must be to be confirmable. Not for setting the number itself.</p><p class="src">Sources: <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a></p></details></div><div class="pane-home"><div class="pane" data-pane="neighbors"><figure><figcaption class="fig-title">Neighboring states’ average scores</figcaption><div class="tbl-wrap open"><table><caption>▲ Montana higher · ▼ Montana lower · ○ Not significantly different</caption><thead><tr><th scope="col"></th><th scope="col">Grade 4 math</th><th scope="col">Grade 8 math</th><th scope="col">Grade 4 reading</th><th scope="col">Grade 8 reading</th></tr></thead><tbody><tr><th scope="row">Montana</th><td><span class="mono"><b>238</b></span></td><td><span class="mono"><b>279</b></span></td><td><span class="mono"><b>217</b></span></td><td><span class="mono"><b>261</b></span></td></tr><tr><th scope="row">Idaho</th><td><span class="mono">238</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">278</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">216</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">261</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td></tr><tr><th scope="row">Wyoming</th><td><span class="mono">243</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Montana lower</span></td><td><span class="mono">278</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">222</span> <span class="sym L" title="Lower">▼</span><span class="vh"> Montana lower</span></td><td><span class="mono">260</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td></tr><tr><th scope="row">North Dakota</th><td><span class="mono">241</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">280</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">216</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">257</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td></tr><tr><th scope="row">South Dakota</th><td><span class="mono">240</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">281</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">214</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td><td><span class="mono">260</span> <span class="sym E" title="Not significantly different">○</span><span class="vh"> Montana not significantly different</span></td></tr></tbody></table></div></figure></div></div></article></div><div class="stage" aria-live="off"></div></div></section>
+<section class="part" id="part-3" aria-labelledby="part-3-h"><div class="topo" data-seed="8" aria-hidden="true"></div><div class="part-in"><p class="part-k">Part 3</p><h2 class="part-h" id="part-3-h">What NAEP can and cannot say</h2><ol class="part-list"><li><a href="#own-test"><span class="n" aria-hidden="true">07</span><span>Can MAST results be lined up with NAEP’s?</span></a></li><li><a href="#programs"><span class="n" aria-hidden="true">08</span><span>When can a program first show up on NAEP?</span></a></li><li><a href="#limits"><span class="n" aria-hidden="true">09</span><span>What can this not tell us?</span></a></li><li><a href="#claims"><span class="n" aria-hidden="true">10</span><span>Can I say that?</span></a></li></ol></div></section>
+<section class="ch scr" id="own-test"><header class="ch-head"><p class="ch-n" aria-hidden="true">07</p><div class="ch-t"><p class="kicker">MAST</p><h2>Can MAST results be lined up with NAEP’s?</h2></div></header><div class="scrolly"><div class="steps"><article class="step" data-pane="calendar"><div class="card"><p class="big"><strong>Not yet, and never by their levels.</strong> MAST, Montana’s own test since 2024-25, has two years of statewide results. NAEP last tested Montana in 2024, before MAST began. The first NAEP results that overlap it are the 2026 results, expected on February 25, 2027.</p></div><div class="pane-home"><div class="pane" data-pane="calendar"><figure><figcaption class="fig-title">When each test has a result</figcaption><p class="legend"><span class="k"><i class="dotf" aria-hidden="true"></i>NAEP results</span><span class="k"><i class="doth" aria-hidden="true"></i>NAEP results due</span><span class="k"><i class="dia" aria-hidden="true"></i>MAST statewide result</span></p><div class="fig" data-fig="calendar"></div><p class="cap">Each test has its own line because each has its own scale. The numbers are labels. Nothing here places a NAEP score and a MAST percentage on one axis. Smarter Balanced results are not shown, because a change of test is a break that no line crosses.</p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table><caption>Percent of students at or above proficient, grades 3 to 8 combined</caption><thead><tr><th scope="col">School year</th><th scope="col">MAST, math</th><th scope="col">MAST, English language arts</th></tr></thead><tbody><tr><th scope="row">2024-25</th><td>36.9%</td><td>43.1%</td></tr><tr><th scope="row">2025-26</th><td>40.5%</td><td>45.6%</td></tr></tbody></table></div></details></figure></div></div></article><article class="step" data-pane="calendar" data-focus="own"><div class="card"><p class="step-k">MAST on its own scale</p><p>On MAST, 40.5% of students in grades 3 to 8 were at or above proficient in math in 2025-26, compared with 36.9% the year before.</p><p>On MAST, 45.6% of students in grades 3 to 8 were at or above proficient in English language arts in 2025-26, compared with 43.1% the year before.</p><p class="small">Percent proficient counts the students above one line, so it is the weakest way to measure change. 2025-26 is the first year MAST results can be compared with a prior year. MAST percentages here combine grades 3 to 8. NAEP reports grades 4 and 8 separately.</p></div></article><article class="step" data-pane="calendar"><div class="card"><p class="step-k">How the two are kept apart</p><blockquote class="pull"><p>When they do overlap, the fair reading is whether each test moved up or down on its own scale. A MAST percentage and a NAEP score or percentage sit on different scales and are not comparable.</p></blockquote><ul class="rules"><li><strong>Two tests, two yardsticks.</strong> A MAST result and a NAEP result are never set side by side as levels.</li><li><strong>One scale at a time.</strong> No chart shares an axis between the two tests.</li><li><strong>A change of test is a break.</strong> No line and no sentence crosses it.</li><li><strong>Strongest basis first.</strong> Sizes of change are given in standard deviation units, or not at all.</li><li><strong>No conversions, no forecasts.</strong> Nothing turns a state test result into a NAEP result, or predicts one from the other.</li></ul><details class="notes"><summary>What this cannot tell you, and how to say it</summary><h4>What this cannot tell you</h4><ul><li>Whether MAST is harder or easier than NAEP. MAST, the state test since 2024-25, has not been placed on the NAEP scale. NCES’s newest mapping (2024) rests on 2023-24 results, from the schools that still gave the earlier test, Smarter Balanced.</li><li>Anything across the change of tests. MAST and Smarter Balanced are different tests with different proficiency standards. A MAST percentage cannot be compared with a Smarter Balanced percentage.</li><li>A grade-by-grade match. MAST percentages here combine grades 3 to 8. NAEP reports grades 4 and 8 separately.</li><li>How MAST compares with other states’ tests. Every state test has its own scale. NAEP is the common yardstick across states.</li></ul><h4>Say it this way</h4><p class="say">MAST and NAEP set proficient differently, so their percentages are not comparable. NCES has not yet placed MAST’s standard on the NAEP scale.</p><h4>Avoid</h4><ul><li>Setting a MAST percentage beside a NAEP percentage. They are on different scales and are not comparable.</li><li>A trend line that runs from Smarter Balanced into MAST.</li><li>Ranking MAST results against another state’s test results.</li></ul><p class="usefor">Use this for explaining why the two tests are reported separately, before someone lines them up for you. Not for predicting NAEP from MAST, or the reverse.</p><p class="src">Sources: <a href="https://archive.legmt.gov/content/Committees/Interim/2025-2026/EDIC/Nov-2026/OPI-assessment-overview.pdf" target="_blank" rel="noopener">OPI assessment overview, 2024-25</a> · <a href="https://content.govdelivery.com/accounts/MTOPI/bulletins/432634e" target="_blank" rel="noopener">OPI release, Nov. 12, 2026</a> · <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a> · <a href="https://www.nagb.gov/naep/assessment-schedule.html" target="_blank" rel="noopener">NAEP Assessment Schedule (NAGB)</a></p></details></div></article></div><div class="stage" aria-live="off"></div></div></section>
+<section class="ch scr" id="programs"><header class="ch-head"><p class="ch-n" aria-hidden="true">08</p><div class="ch-t"><p class="kicker">Programs</p><h2>When can a program first show up on NAEP?</h2></div></header><div class="scrolly"><div class="steps"><article class="step" data-pane="programs"><div class="card"><p class="big">Of the three programs listed here, two cannot be judged yet, because no grade 4 student NAEP has tested could have been reached, and one can be examined, with limits.</p><p>A program can show up on NAEP only after the children it reached are old enough to be tested. The chart places each program against the NAEP calendar. The dates are arithmetic from when a program started and which grades it serves, not a finding about whether it worked.</p></div><div class="pane-home"><div class="pane" data-pane="programs"><figure><figcaption class="fig-title">When each program can first show up in NAEP grade 4 results</figcaption><p class="legend"><span class="k"><i class="doth" aria-hidden="true"></i>First tested class with some exposure</span><span class="k"><i class="dotf" aria-hidden="true"></i>First tested class with full exposure</span></p><div class="fig" data-fig="programs"></div><p class="cap">Bars start in the fall a program reached schools. NAEP is given early in the calendar year.</p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table><caption>When each program can first show up in NAEP grade 4 results</caption><thead><tr><th scope="col">Program</th><th scope="col">Reached schools</th><th scope="col">First tested class with some exposure</th><th scope="col">First tested class with full exposure</th><th scope="col">Reading</th></tr></thead><tbody><tr><th scope="row">Dyslexia screening and intervention<br><span class="small">SB 140 (2019), MCA 20-7-469</span></th><td>fall 2019 (start year assumed)</td><td>NAEP 2022</td><td>NAEP 2024</td><td>Can be examined, with limits</td></tr><tr><th scope="row">Early literacy targeted interventions<br><span class="small">HB 352 (2023), MCA 20-7-1803</span></th><td>fall 2024</td><td>NAEP 2026</td><td>NAEP 2030</td><td>Cannot be judged yet</td></tr><tr><th scope="row">Early numeracy targeted interventions<br><span class="small">HB 338 (2025), Ch. 439, L. 2025</span></th><td>fall 2025 (start year assumed)</td><td>NAEP 2028</td><td>NAEP 2032</td><td>Cannot be judged yet</td></tr></tbody></table></div></details></figure></div></div></article><article class="step" data-pane="programs" data-focus="sb140"><div class="card"><p class="step-k">Dyslexia screening and intervention</p><p><span class="verdict v-part">Can be examined, with limits</span> <span class="since">SB 140 (2019), MCA 20-7-469</span></p><p>On NAEP grade 4: some exposure first in NAEP 2022; full exposure first in NAEP 2024. It targets reading, so reading is the result to watch.</p><p class="small">It is aimed at students with dyslexia, a small share of all students, so a statewide average is a blunt instrument for it. The first fully exposed grade 4 class (tested in 2024) was in kindergarten when schools closed in spring 2020.</p></div></article><article class="step" data-pane="programs" data-focus="hb352"><div class="card"><p class="step-k">Early literacy targeted interventions</p><p><span class="verdict v-cant">Cannot be judged yet</span> <span class="since">HB 352 (2023), MCA 20-7-1803</span></p><p>On NAEP grade 4: some exposure first in NAEP 2026 (results expected on February 25, 2027); full exposure first in NAEP 2030. It targets reading, so reading is the result to watch.</p><p class="small">Only eligible children in participating districts take part, so even a program that works would move a statewide average very little at first.</p></div></article><article class="step" data-pane="programs" data-focus="hb338"><div class="card"><p class="step-k">Early numeracy targeted interventions</p><p><span class="verdict v-cant">Cannot be judged yet</span> <span class="since">HB 338 (2025), Ch. 439, L. 2025</span></p><p>On NAEP grade 4: some exposure first in NAEP 2028; full exposure first in NAEP 2032. It targets math, so math is the result to watch.</p><p class="small">Only eligible children in participating districts take part.</p><p class="usefor"><strong>Use this for</strong> deciding when to look, and what to collect before then: participation counts, screening results and the state’s own results for the children served. <strong>Not for</strong> a verdict on any program.</p><details class="notes"><summary>What this cannot tell you, and how to say it</summary><h4>What this cannot tell you</h4><ul><li>Whether a program worked. NAEP does not follow students over time and does not record who took part in a program.</li><li>The effect on the children who took part. When only some students are served, a statewide average moves very little even if the program works.</li><li>Exact timing where a start year is marked assumed. Every date after it moves with it.</li></ul><h4>Say it this way</h4><p class="say">The first NAEP results that could include students reached by early literacy targeted interventions are from 2026. A full test comes with NAEP 2030.</p><h4>Avoid</h4><ul><li>Crediting or blaming a program for a NAEP change before any exposed class has been tested.</li><li>Reading a statewide average as a program evaluation.</li></ul><p class="usefor">Use this for deciding when to look, and what to collect before then: participation counts, screening results and the state’s own results for the children served. Not for a verdict on any program.</p><p class="src">Sources: <a href="https://mca.legmt.gov/bills/mca/title_0200/chapter_0070/part_0040/section_0690/0200-0070-0040-0690.html" target="_blank" rel="noopener">MCA 20-7-469</a> · <a href="https://mca.legmt.gov/bills/mca/title_0200/chapter_0070/part_0180/section_0030/0200-0070-0180-0030.html" target="_blank" rel="noopener">MCA 20-7-1803</a> · <a href="https://opi.mt.gov/Academic-Outcomes/Early-Learning/Early-Targeted-Interventions" target="_blank" rel="noopener">OPI, Early Targeted Interventions</a> · <a href="https://www.nagb.gov/naep/assessment-schedule.html" target="_blank" rel="noopener">NAEP Assessment Schedule (NAGB)</a></p></details></div></article></div><div class="stage" aria-live="off"></div></div></section>
+<section class="ch plain" id="limits"><header class="ch-head"><p class="ch-n" aria-hidden="true">09</p><div class="ch-t"><p class="kicker">Limits</p><h2>What can this not tell us?</h2><p class="lead">NAEP reports Montana as a whole and nothing smaller.</p></div></header>
+<div class="split"><ol class="ladder"><li class="go"><span class="rung">The nation</span><span class="tag">NAEP reports it</span><span class="what">Scores, achievement levels and trends for public schools nationwide.</span></li><li class="go"><span class="rung">Montana</span><span class="tag">NAEP reports it</span><span class="what">The same, for the state as a whole and for student groups large enough to report.</span></li><li class="stop"><span class="rung">A district</span><span class="tag">NAEP stops here</span><span class="what">No NAEP result exists.</span></li><li class="stop"><span class="rung">A school</span><span class="tag">Not reported</span><span class="what">Only some schools are sampled, and none gets a result.</span></li><li class="stop"><span class="rung">A student</span><span class="tag">Not reported</span><span class="what">No student takes the whole test, and none gets a score.</span></li></ol>
+<div><div class="stack"><p><strong>Why scores moved.</strong> NAEP measures what students know and can do. It does not measure causes.</p><p><strong>How any district, school or student did.</strong> For Montana, NAEP reports the state as a whole and nothing smaller.</p><p><strong>Whether students are at grade level.</strong> NAEP’s achievement levels are not grade-level standards.</p></div><p>NAEP reports Montana as a whole. District and school results come from the state’s own test, MAST.</p><p class="small"><strong>What statewide NAEP is still good for locally.</strong> It is the outside check on whether the state as a whole is moving, and a source of questions to put to your own data. It is never the answer about a district.</p><p class="src">Sources: <a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service (NCES)</a> · <a href="https://nces.ed.gov/nationsreportcard/about/achieve.aspx" target="_blank" rel="noopener">NAEP achievement levels (NCES)</a></p></div></div></section>
+<section class="ch plain" id="claims"><header class="ch-head"><p class="ch-n" aria-hidden="true">10</p><div class="ch-t"><p class="kicker">Claims</p><h2>Can I say that?</h2><p class="lead">Of 10 claims you may hear about Montana’s results, one is supported, one is partly supported, three are not supported, three are questions NAEP cannot answer, and two set results from two different tests side by side.</p></div></header>
+<div class="claims"><article class="claim"><p class="heard">You may hear</p><p class="q">“Montana’s grade 8 math scores fell less than the nation’s since 2019.”</p><p><span class="verdict v-yes">Supported</span></p><p class="small">Montana: −5 points since 2019. Nation: −9 points. NCES finds the two changes significantly different.</p><p class="safe"><span>Safe to say</span> Since 2019, Montana’s grade 8 math score fell by less than the nation’s.</p></article><article class="claim"><p class="heard">You may hear</p><p class="q">“Montana’s scores are back to where they were before the pandemic.”</p><p><span class="verdict v-no">Not supported</span></p><p class="small">Still lower than 2019 in grade 8 math, grade 4 reading and grade 8 reading. Not significantly different from 2019 in grade 4 math.</p><p class="safe"><span>Safe to say</span> Montana’s 2024 scores remain lower than in 2019 in grade 8 math, grade 4 reading and grade 8 reading.</p></article><article class="claim"><p class="heard">You may hear</p><p class="q">“Most Montana students are not reading at grade level.”</p><p><span class="verdict v-cant">NAEP cannot say</span></p><p class="small">NAEP has no grade-level measure. Its achievement levels are set by the National Assessment Governing Board, and NCES states that NAEP Proficient “does not signify meeting grade level expectations”. Grade-level expectations are set through the state’s own test.</p><p class="safe"><span>Safe to say</span> 32% of Montana’s grade 4 students scored at or above NAEP Proficient in reading in 2024.</p></article><article class="claim"><p class="heard">You may hear</p><p class="q">“Montana’s own test shows more students proficient than NAEP does, so the state test is too easy.”</p><p><span class="verdict v-nc">Not comparable</span></p><p class="small">A MAST percentage and a NAEP percentage come from different tests, with different scales, grades and standards. A score means something only on its own scale. MAST, the state test since 2024-25, has not been placed on the NAEP scale. NCES’s newest mapping (2024) rests on 2023-24 results, from the schools that still gave the earlier test, Smarter Balanced.</p><p class="safe"><span>Safe to say</span> MAST and NAEP set proficient differently, so their percentages are not comparable. NCES has not yet placed MAST’s standard on the NAEP scale.</p></article></div>
+<details class="tbl"><summary>All the claims checked</summary><div class="tbl-wrap"><table><caption>Ten claims, each with its verdict and a sentence that is safe to say</caption><thead><tr><th scope="col">Claim</th><th scope="col">Verdict</th><th scope="col">Safe to say</th></tr></thead><tbody><tr><th scope="row">Montana scores above the national average in every tested grade and subject.</th><td><span class="verdict v-part">Partly supported</span></td><td>Montana scored higher than the nation in three of four NAEP grade and subject combinations in 2024.</td></tr><tr><th scope="row">Montana’s scores are back to where they were before the pandemic.</th><td><span class="verdict v-no">Not supported</span></td><td>Montana’s 2024 scores remain lower than in 2019 in grade 8 math, grade 4 reading and grade 8 reading.</td></tr><tr><th scope="row">Montana’s scores fell again in 2024.</th><td><span class="verdict v-no">Not supported</span></td><td>Montana’s 2024 scores were not significantly different from 2022 in any of the four grade and subject combinations.</td></tr><tr><th scope="row">Montana’s grade 8 math scores fell less than the nation’s since 2019.</th><td><span class="verdict v-yes">Supported</span></td><td>Since 2019, Montana’s grade 8 math score fell by less than the nation’s.</td></tr><tr><th scope="row">The early literacy law is raising reading scores.</th><td><span class="verdict v-cant">NAEP cannot say</span></td><td>It is too early for NAEP to show anything about the program. The first results that could are from 2026.</td></tr><tr><th scope="row">The gap between American Indian and White students is closing.</th><td><span class="verdict v-no">Not supported</span></td><td>The gap was 27 to 40 points in 2024 and has not changed significantly since 2019.</td></tr><tr><th scope="row">Most Montana students are not reading at grade level.</th><td><span class="verdict v-cant">NAEP cannot say</span></td><td>32% of Montana’s grade 4 students scored at or above NAEP Proficient in reading in 2024.</td></tr><tr><th scope="row">Montana’s own test shows more students proficient than NAEP does, so the state test is too easy.</th><td><span class="verdict v-nc">Not comparable</span></td><td>MAST and NAEP set proficient differently, so their percentages are not comparable. NCES has not yet placed MAST’s standard on the NAEP scale.</td></tr><tr><th scope="row">Montana’s proficiency rates changed when the state switched tests.</th><td><span class="verdict v-nc">Not comparable</span></td><td>MAST results start a new baseline in 2024-25. The first change that can be read is 2024-25 to 2025-26, on MAST alone.</td></tr><tr><th scope="row">Our district did better than the state on NAEP.</th><td><span class="verdict v-cant">NAEP cannot say</span></td><td>NAEP reports Montana as a whole. District and school results come from the state’s own test, MAST.</td></tr></tbody></table></div></details>
+<p class="usefor"><strong>Use this for</strong> checking a sentence before it goes into a speech, a hearing or a release. <strong>Not for</strong> settling an argument about why scores moved.</p></section>
+<section class="part" id="part-4" aria-labelledby="part-4-h"><div class="topo" data-seed="13" aria-hidden="true"></div><div class="part-in"><p class="part-k">Part 4</p><h2 class="part-h" id="part-4-h">What comes next</h2><ol class="part-list"><li><a href="#next"><span class="n" aria-hidden="true">11</span><span>What comes next?</span></a></li><li><a href="#questions"><span class="n" aria-hidden="true">12</span><span>Three questions the board could ask</span></a></li></ol></div></section>
+<section class="ch plain" id="next"><header class="ch-head"><p class="ch-n" aria-hidden="true">11</p><div class="ch-t"><p class="kicker">Next</p><h2>What comes next?</h2><p class="lead">The 2026 results become public on February 25, 2027, at 12:01 AM ET, at nationsreportcard.gov.</p></div></header><p>The release covers math and reading in grades 4 and 8, for the nation, the states and selected urban districts.</p>
+<ol class="stretches"><li><span class="when">The month before</span><strong>Get ready</strong><span>Name one spokesperson and one data lead. Draft every piece with blanks for the numbers. Brief the chief on the new frameworks and on the state test rules.</span></li><li><span class="when">The embargo window</span><strong>Fill in and check</strong><span>Fill the blanks from the embargoed results. The data lead signs off every number and every “higher” or “lower” on the technical tables. Brief the chief and board the day before.</span></li><li><span class="when">February 25</span><strong>Release day</strong><span>Post the web page and send the release in the morning. Send the district note the same morning. The spokesperson takes calls with the hard questions in hand.</span></li><li><span class="when">The two weeks after</span><strong>Follow through</strong><span>Correct misreadings in coverage quickly and politely. Hold one session for district leaders.</span></li></ol>
+<p class="small">Dates before release day are proposals.</p>
+<div class="callout"><h3>Be careful with the trend in 2026.</h3><p>The 2026 math and reading assessments were the first given under new frameworks. NCES is running a study to confirm that changes in scores reflect what students know and can do. We follow NCES’s guidance on how the 2026 results compare with earlier years.</p></div>
+<ul><li>All results are embargoed until the NCES commissioner releases the national data.</li><li>A state may release its own reports of its NAEP results at the same time as the official release or after it, not before.</li></ul><p class="src">Sources: <a href="https://www.nagb.gov/news-and-events/news-releases/2026/the-2026-nation-s-report-card-to-be-released-on-february-25--202.html" target="_blank" rel="noopener">Governing Board release, Dec. 15, 2026</a> · <a href="https://nces.ed.gov/learn/blog/whats-horizon-2026-nations-report-card" target="_blank" rel="noopener">NCES blog, Jan. 21, 2026</a> · <a href="https://nces.ed.gov/nationsreportcard/subject/participating/pdfs/2026_naep_state_guide.pdf" target="_blank" rel="noopener">2026 State Guide to NAEP Participation (NCES)</a> · <a href="https://www.nagb.gov/content/dam/nagb/en/documents/policies/reporting-release-dissemination-of-NAEP-results-policy-statement.pdf" target="_blank" rel="noopener">Governing Board release policy, 2017</a></p></section>
+<section class="ch dark qs-ch" id="questions"><div class="topo" data-seed="11" aria-hidden="true"></div><header class="ch-head"><p class="ch-n" aria-hidden="true">12</p><div class="ch-t"><p class="kicker">Questions</p><h2>Three questions the board could ask</h2></div></header><p class="small qnote">Drafted for discussion. Each rests on what the charts are for.</p>
+<ol class="qs"><li><div class="qb"><p class="q">What does the state’s own data show for the students NAEP points to: lower-scoring students, and the groups NCES’s tests flag?</p><p class="use"><strong>Use this for</strong> deciding where to look first in the state’s own data, which covers every student. <strong>Not for</strong> allocating resources on NAEP alone.</p></div></li><li><div class="qb"><p class="q">What will be collected before the first classes each program reached are tested?</p><p class="use"><strong>Use this for</strong> deciding when to look, and what to collect before then: participation counts, screening results and the state’s own results for the children served. <strong>Not for</strong> a verdict on any program.</p></div></li><li><div class="qb"><p class="q">If the board sets a target, which comparison is it written against, and is it large enough for NAEP to confirm?</p><p class="use"><strong>Use this for</strong> choosing which comparison a target should be written against, and how large it must be to be confirmable. <strong>Not for</strong> setting the number itself.</p><p class="use">Size matters for any target. With margins of error like 2024’s, NAEP needs a change of roughly 3 to 4 points in grade 4 math before it can call the change significant. A smaller target could be met without NAEP being able to confirm it. This is a rule of thumb from the standard errors. NCES’s own test decides.</p></div></li></ol></section>
+<section class="ch plain" id="sources"><header class="ch-head"><p class="ch-n" aria-hidden="true">13</p><div class="ch-t"><p class="kicker">Sources</p><h2>Sources and how to check a number</h2></div></header>
+<h3>Three layers, one set of results</h3><div class="trio layers"><div><p class="kicker">Layer 1</p><h4>The sentences</h4><p>Three sentences, written once from NCES’s own tests.</p></div><div><p class="kicker">Layer 2</p><h4>Charts and numbers</h4><p>Charts and tables with the scores and margins of error behind each sentence.</p></div><div><p class="kicker">Layer 3</p><h4>Technical tables</h4><p>The technical tables give every estimate with its standard error and NCES’s test, so each sentence can be signed off before it is used.</p></div></div>
+<p>A deeper layer never says something the layer above it does not. It shows why the sentence is true. <a href="https://ndadey.github.io/naep_example_state_microsite/montana/">The full Montana example, with the technical tables</a>.</p>
+<h3>Where every figure comes from</h3><ul class="srcs"><li><a href="https://www.nationsreportcard.gov/api_documentation.aspx" target="_blank" rel="noopener">NAEP Data Service, NCES</a><span>Every NAEP score, percentage, standard error and significance test.</span></li><li><a href="https://nces.ed.gov/nationsreportcard/about/achieve.aspx" target="_blank" rel="noopener">NAEP achievement levels, NCES</a><span>Cut scores for NAEP Basic, Proficient and Advanced, and what NAEP Proficient does and does not mean.</span></li><li><a href="https://archive.legmt.gov/content/Committees/Interim/2025-2026/EDIC/Nov-2026/OPI-assessment-overview.pdf" target="_blank" rel="noopener">Montana OPI, 2024-2025 Statewide Assessment Data Overview</a><span>MAST’s first full statewide administration in 2024-25, which OPI calls a new baseline, and how the test is given.</span></li><li><a href="https://content.govdelivery.com/accounts/MTOPI/bulletins/432634e" target="_blank" rel="noopener">Montana OPI news release, November 12, 2026</a><span>Statewide MAST proficiency for 2024-25 and 2025-26, stated together.</span></li><li><a href="https://mca.legmt.gov/bills/mca/title_0200/chapter_0070/part_0040/section_0690/0200-0070-0040-0690.html" target="_blank" rel="noopener">Montana Code Annotated 20-7-469 (SB 140, 2019)</a><span>Dyslexia screening and intervention requirements.</span></li><li><a href="https://mca.legmt.gov/bills/mca/title_0200/chapter_0070/part_0180/section_0030/0200-0070-0180-0030.html" target="_blank" rel="noopener">Montana Code Annotated 20-7-1803 (HB 352, 2023)</a><span>Early literacy targeted intervention programs and who is eligible.</span></li><li><a href="https://opi.mt.gov/Academic-Outcomes/Early-Learning/Early-Targeted-Interventions" target="_blank" rel="noopener">Montana OPI, Early Targeted Interventions</a><span>The 2025 addition of early numeracy (HB 338).</span></li><li><a href="https://www.nagb.gov/naep/assessment-schedule.html" target="_blank" rel="noopener">NAEP Assessment Schedule, National Assessment Governing Board</a><span>Which years produce state results, and when the 2026 results are expected.</span></li><li><a href="https://www.nagb.gov/news-and-events/news-releases/2026/the-2026-nation-s-report-card-to-be-released-on-february-25--202.html" target="_blank" rel="noopener">National Assessment Governing Board news release, December 15, 2026, on the release of the 2026 Nation’s Report Card</a><span>The day and time the 2026 results become public, and what they cover.</span></li><li><a href="https://nces.ed.gov/nationsreportcard/subject/participating/pdfs/2026_naep_state_guide.pdf" target="_blank" rel="noopener">2026 State Guide to NAEP Participation, NCES</a><span>How students are sampled, the embargo on results, and what a NAEP State Coordinator receives before a release.</span></li><li><a href="https://nces.ed.gov/learn/blog/whats-horizon-2026-nations-report-card" target="_blank" rel="noopener">NCES blog post on the 2026 Nation’s Report Card, January 21, 2026</a><span>The new frameworks for the 2026 assessments, and NCES’s study of how 2026 scores compare with earlier years.</span></li><li><a href="https://www.nagb.gov/content/dam/nagb/en/documents/policies/reporting-release-dissemination-of-NAEP-results-policy-statement.pdf" target="_blank" rel="noopener">National Assessment Governing Board policy statement on reporting, release and dissemination of NAEP results, March 4, 2017</a><span>Who sets the embargo rules for a release.</span></li></ul>
+<p class="small">NAEP figures pulled from the NAEP Data Service on December 16, 2026.</p></section>
+</main>
+<footer><p><span class="pill">Mock-up</span> A concept prototype for discussion. Not an official publication of NCES, the National Assessment Governing Board or the Montana Office of Public Instruction. Figures come from public NCES and Montana OPI sources. Not written, reviewed or issued by the Montana Office of Public Instruction or any state board. Shown on the 2024 results as a worked example.</p></footer>
+<div id="tip" hidden></div>
+<script>/* Board report figures. One geometry for the web page (SVG) and the slides (native shapes).
+   Every function takes the story data D and a width in px and returns { w, h, items, desc }.
+   Items: line, rect, dot, dia, path, text (y is the vertical middle; bg = a ground of that colour behind the words, web only),
+   hit (web only). g = group for focus. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.BoardFigures = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const C = { ink: '#16213A', muted: '#566180', grid: '#E8ECF2', axis: '#B9C1CF', st: '#257de0', np: '#4B556B',
+    gold: '#f2a600', goldTint: '#FCF1D6', hi: '#257de0', lo: '#ec4647', nd: '#8791A5', paper: '#F5F6F8', white: '#FFFFFF', closed: '#DDE2EA' };
+  const MINUS = '\u2212';
+  const sgn = (v) => (v > 0 ? '+' + v : v < 0 ? MINUS + Math.abs(v) : '0');
+  const tw = (s, z, f) => String(s).length * z * (f === 'm' ? 0.61 : 0.55);
+  const mk = () => {
+    const items = { push(it) { if (A.cur && it.g === undefined) it.g = A.cur; this.list.push(it); }, list: [] };
+    const A = {
+      cur: null,
+      get items() { return items.list; },
+      line: (x1, y1, x2, y2, c, w, o) => items.push(Object.assign({ k: 'line', x1, y1, x2, y2, c: c || C.axis, w: w || 1 }, o)),
+      rect: (x, y, w, h, f, o) => items.push(Object.assign({ k: 'rect', x, y, w, h, f }, o)),
+      dot: (x, y, r, f, s, o) => items.push(Object.assign({ k: 'dot', x, y, r, f, s, sw: s ? 2 : 0 }, o)),
+      dia: (x, y, r, f, s, o) => items.push(Object.assign({ k: 'dia', x, y, r, f, s, sw: s ? 1.5 : 0 }, o)),
+      path: (pts, c, w, o) => items.push(Object.assign({ k: 'path', pts, c, w: w || 2 }, o)),
+      text: (x, y, s, o) => items.push(Object.assign({ k: 'text', x, y, s: String(s), z: 12, c: C.ink, a: 's', f: 'b' }, o)),
+      hit: (x, y, w, h, tip, o) => items.push(Object.assign({ k: 'hit', x, y, w, h, tip }, o)),
+    };
+    return A;
+  };
+  const scale = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
+  const sig = (code) => code === 'H' || code === 'L';
+  // filled dot = NCES finds a difference, ring = it does not (the site's convention)
+  const mark = (A, x, y, code, o) => (sig(code) ? A.dot(x, y, 5, C.ink, C.white, o) : A.dot(x, y, 4.5, C.white, C.ink, o));
+
+  /* 1. Difference from the nation, from 2022 and from 2019, with approximate 95% intervals. */
+  function forest(D, W, opt) {
+    opt = opt || {};
+    const A = mk(), rows = D.readings, L = D.labels.forest;
+    const panels = [['nation', L.nation], ['prior', L.prior], ['pre', L.pre]];
+    let m = 5;
+    rows.forEach((r) => panels.forEach(([k]) => { m = Math.max(m, Math.abs(r[k].lo), Math.abs(r[k].hi)); }));
+    m = Math.ceil(m / 5) * 5;
+    const ticks = [-m, -m / 2, 0, m / 2, m];
+    const wide = W >= 680, rh = opt.rowH || (wide ? 48 : 36), head = 40, foot = 42, valW = 40;
+    const labW = wide ? Math.min(210, Math.max(178, W * 0.2)) : 112;
+    const gap = wide ? 22 : 0;
+    const pw = wide ? (W - labW - gap * 2) / 3 : W - labW;
+    const blockH = head + rows.length * rh + foot;
+    const rowLabels = (y0, small) => rows.forEach((r, i) => {
+      const y = y0 + head + i * rh + rh / 2, c = D.cells[i];
+      A.text(0, y - (small ? 0 : 8), c.label, { z: small ? 12 : 13.5, b: true });
+      if (!small) A.text(0, y + 9, L.scores(r), { z: 11.5, c: C.muted, f: 'm' });
+    });
+    const panel = (pi, x0, y0) => {
+      const [key, title] = panels[pi], g = key;
+      const x = scale(-m, m, x0 + 8, x0 + pw - valW);
+      A.text(x0 + 8, y0 + 12, title, { z: 13, b: true, g });
+      rows.forEach((r, i) => { if (i % 2 === 0) A.rect(x0, y0 + head + i * rh, pw, rh, C.paper, { g, r: 4 }); });
+      ticks.forEach((t) => {
+        if (t !== 0) A.line(x(t), y0 + head, x(t), y0 + head + rows.length * rh, C.grid, 1, { g });
+        if (t === 0 || Math.abs(t) === m || pw > 230) A.text(x(t), y0 + head + rows.length * rh + 12, sgn(t), { z: 11, c: C.muted, a: 'm', f: 'm', g });
+      });
+      A.line(x(0), y0 + head - 4, x(0), y0 + head + rows.length * rh + 2, C.muted, 1.5, { dash: true, g });
+      if (pi === 0 || !wide) A.text(x0 + 8, y0 + blockH - 9, L.axis, { z: 11, c: C.muted, g });
+      rows.forEach((r, i) => {
+        const q = r[key], y = y0 + head + i * rh + rh / 2;
+        A.line(x(q.lo), y, x(q.hi), y, C.np, 2, { g });
+        mark(A, x(q.d), y, q.code, { g });
+        A.text(x0 + pw - 6, y, q.sg, { z: 12.5, b: sig(q.code), a: 'e', f: 'm', g });
+        A.hit(x0, y - rh / 2, pw, rh, [D.cells[i].label + ', ' + title.charAt(0).toLowerCase() + title.slice(1), L.tip(q), D.word[q.code]], { g });
+      });
+    };
+    if (wide) { rowLabels(0, false); panels.forEach((p, i) => panel(i, labW + i * (pw + gap), 0)); }
+    else panels.forEach((p, i) => { rowLabels(i * (blockH + 10), true); panel(i, labW, i * (blockH + 10)); });
+    return { w: W, h: wide ? blockH : panels.length * (blockH + 10) - 10, items: A.items, desc: L.desc };
+  }
+
+  /* 2. Change since 2019 at five points of the score distribution, one panel per test. */
+  function pctl(D, W, opt) {
+    opt = opt || {};
+    const A = mk(), P = D.attention.pctl, L = D.labels.pctl;
+    let lo = 0, hi = 0;
+    P.forEach((c) => c.p.forEach((q) => { lo = Math.min(lo, q.lo); hi = Math.max(hi, q.hi); }));
+    lo = Math.floor(lo / 10) * 10; hi = Math.ceil(hi / 10) * 10;
+    const cols = W >= 660 ? 4 : 2, nr = P.length / cols, axW = 34, gap = 16, head = 26, foot = 24;
+    const pw = (W - axW - gap * (cols - 1)) / cols, ph = opt.plotH || (cols === 4 ? 230 : 150), bh = head + ph + foot;
+    P.forEach((c, ci) => {
+      const col = ci % cols, row = Math.floor(ci / cols), x0 = axW + col * (pw + gap), y0 = row * (bh + 14);
+      const y = scale(lo, hi, y0 + head + ph - 6, y0 + head + 6), cell = D.cells.find((z) => z.k === c.k);
+      A.cur = c.k;
+      A.rect(x0, y0 + head, pw, ph, C.paper, { r: 4 });
+      A.text(x0 + 2, y0 + 11, cell.label, { z: 13, b: true });
+      for (let t = lo; t <= hi; t += 10) {
+        if (t !== 0) A.line(x0, y(t), x0 + pw, y(t), C.white, 1);
+        if (col === 0) A.text(x0 - 6, y(t), sgn(t), { z: 11, c: C.muted, a: 'e', f: 'm' });
+      }
+      A.line(x0, y(0), x0 + pw, y(0), C.muted, 1.5, { dash: true });
+      c.p.forEach((q, i) => {
+        const x = x0 + (pw / c.p.length) * (i + 0.5);
+        A.line(x, y(q.lo), x, y(q.hi), C.np, 2);
+        mark(A, x, y(q.d), q.code);
+        if (sig(q.code)) A.text(x, y(q.lo) + 10, q.sg, { z: 11.5, b: true, a: 'm', f: 'm' });
+        A.text(x, y0 + head + ph + 12, q.pl, { z: pw / c.p.length < 26 ? 9.5 : 10.5, c: C.muted, a: 'm' });
+        A.hit(x - pw / c.p.length / 2, y0 + head, pw / c.p.length, ph, [cell.label + ', ' + q.pl + ' ' + L.percentile, L.tip(q), D.word[q.code]]);
+      });
+      A.cur = null;
+    });
+    return { w: W, h: nr * bh + (nr - 1) * 14, items: A.items, desc: L.desc };
+  }
+
+  /* 3. Average scores over time, Montana and the nation, one panel per test, same span of points in each. */
+  function trendDomain(D) {
+    let span = 0; const mid = {};
+    D.cells.forEach((c) => {
+      const t = D.standing[c.k].trend, v = [];
+      t.forEach((p) => { v.push(p.st, p.np); });
+      const a = Math.min.apply(null, v), b = Math.max.apply(null, v);
+      span = Math.max(span, b - a); mid[c.k] = (a + b) / 2;
+    });
+    span = Math.ceil((span + 8) / 10) * 10;
+    const dom = {};
+    D.cells.forEach((c) => { const lo = Math.round((mid[c.k] - span / 2) / 5) * 5; dom[c.k] = [lo, lo + span]; });
+    return dom;
+  }
+  function trend(D, W, opt) {
+    opt = opt || {};
+    const A = mk(), L = D.labels.trend, dom = trendDomain(D);
+    let y0y = 3000, y1y = 0;
+    D.cells.forEach((c) => D.standing[c.k].trend.forEach((p) => { y0y = Math.min(y0y, p.y); y1y = Math.max(y1y, p.y); }));
+    const cols = W >= 660 ? 4 : 2, nr = D.cells.length / cols, axW = 0, gap = 14, head = 44, foot = 22;
+    const pw = (W - axW - gap * (cols - 1)) / cols, ph = opt.plotH || (cols === 4 ? 230 : 150), bh = head + ph + foot;
+    D.cells.forEach((c, ci) => {
+      const col = ci % cols, row = Math.floor(ci / cols), x0 = axW + col * (pw + gap), yTop = row * (bh + 14);
+      const T = D.standing[c.k].trend, d = dom[c.k], base = D.readings[ci].base;
+      const x = scale(y0y, y1y, x0 + 36, x0 + pw - 30), y = scale(d[0], d[1], yTop + head + ph - 10, yTop + head + 10);
+      A.cur = c.k;
+      A.text(x0 + 2, yTop + 11, c.label, { z: 13, b: true });
+      A.text(x0 + 2, yTop + 29, base.since + ': ' + D.word[base.code], { z: 11.5, c: C.muted });
+      A.rect(x0, yTop + head, pw, ph, C.paper, { r: 4 });
+      for (let t = Math.ceil(d[0] / 10) * 10; t <= d[1]; t += 10) {
+        A.line(x0 + 30, y(t), x0 + pw, y(t), C.white, 1);
+        A.text(x0 + 26, y(t), t, { z: 10.5, c: C.muted, a: 'e', f: 'm' });
+      }
+      [y0y, 2010, y1y].forEach((yr) => A.text(x(yr), yTop + head + ph + 11, yr, { z: 10.5, c: C.muted, a: 'm', f: 'm' }));
+      A.path(T.map((p) => [x(p.y), y(p.np)]), C.np, 2);
+      A.path(T.map((p) => [x(p.y), y(p.st)]), C.st, 2);
+      T.forEach((p, i) => {
+        const last = i === T.length - 1;
+        A.dot(x(p.y), y(p.np), last ? 4 : 2.5, C.np, last ? C.paper : null);
+        A.dot(x(p.y), y(p.st), last ? 4 : 2.5, C.st, last ? C.paper : null);
+        const xa = i ? (x(p.y) + x(T[i - 1].y)) / 2 : x0, xb = last ? x0 + pw : (x(p.y) + x(T[i + 1].y)) / 2;
+        A.hit(xa, yTop + head, xb - xa, ph, [c.label + ', ' + p.y, L.tip(p), p.code ? L.against(p) : L.latest]);
+      });
+      const e = T[T.length - 1], up = e.st >= e.np ? -1 : 1;
+      A.text(x(e.y) + 8, y(e.st) + up * 2, e.stLab, { z: 12, b: true, f: 'm' });
+      A.text(x(e.y) + 8, Math.abs(y(e.np) - y(e.st)) < 13 ? y(e.st) - up * 13 : y(e.np), e.npLab, { z: 12, c: C.muted, f: 'm' });
+      A.cur = null;
+    });
+    return { w: W, h: nr * bh + (nr - 1) * 14, items: A.items, desc: L.desc, dom };
+  }
+
+  /* 4. How many states and jurisdictions Montana scored higher than, could not be told apart from, lower than. */
+  function counts(D, W) {
+    const A = mk(), L = D.labels.counts, wide = W >= 520;
+    const labW = wide ? 128 : 0, rh = wide ? 54 : 70, bw = W - labW, bh = 22;
+    const order = [['H', C.hi], ['E', C.nd], ['L', C.lo]];
+    D.cells.forEach((c, i) => {
+      const n = D.states[c.k].counts, tot = n.H + n.L + n.E, yc = i * rh + (wide ? 16 : 34);
+      A.text(0, wide ? yc : i * rh + 10, c.label, { z: 13, b: true });
+      let x = labW;
+      order.forEach(([k, col], j) => {
+        const w = (bw - 4) * (n[k] / tot);
+        A.rect(x, yc - bh / 2, Math.max(w, 3), bh, col, { r: 4, g: k });
+        A.text(x + Math.max(w, 3) / 2, yc + bh / 2 + 11, n[k], { z: 12.5, b: true, a: 'm', f: 'm', g: k });
+        A.hit(x, yc - bh / 2 - 4, Math.max(w, 24), bh + 26, [c.label, L.seg[k](n[k])], { g: k });
+        x += w + 2;
+      });
+    });
+    return { w: W, h: D.cells.length * rh - 8, items: A.items, desc: L.desc, order };
+  }
+
+  /* 5. When each test has a result. A calendar, not a chart of levels: every number is a label. */
+  function calendar(D, W, opt) {
+    opt = opt || {};
+    const A = mk(), O = D.ownTest, L = D.labels.calendar, wide = W >= 600;
+    const labW = wide ? 236 : 0, rh = opt.rowH || (wide ? 62 : 80), top = 30, y0 = 2018.55, y1 = 2027.45;
+    const x = scale(y0, y1, labW, W), brk = O.breakYear - 0.42;
+    const yrs = []; for (let v = 2019; v <= 2027; v++) yrs.push(v);
+    yrs.forEach((v) => {
+      A.line(x(v - 0.5), top, x(v - 0.5), top + 3 * rh, C.grid, 1);
+      if (wide || v % 2 === 1) A.text(x(v), 12, v, { z: 11, c: C.muted, a: 'm', f: 'm' });
+    });
+    const rowY = (i) => top + i * rh + rh / 2;
+    const lab = (i, a, b, g) => {
+      if (wide) { A.text(0, rowY(i) - 8, a, { z: 13, b: true, g }); A.text(0, rowY(i) + 9, b, { z: 11, c: C.muted, g }); }
+      else A.text(2, top + i * rh + 9, a, { z: 11.5, b: true, g });
+    };
+    const off = wide ? 0 : 12;
+    // NAEP row: years with results, no values
+    lab(0, L.naep, L.naepSub, 'naep');
+    A.line(x(y0), rowY(0) + off, x(y1), rowY(0) + off, C.axis, 1.5, { g: 'naep' });
+    O.naepYears.forEach((v) => {
+      A.dot(x(v + 0.15), rowY(0) + off, 6, C.ink, C.white, { g: 'naep' });
+      A.text(x(v + 0.15), rowY(0) + off + 17, v, { z: 11.5, b: true, a: 'm', f: 'm', g: 'naep' });
+      A.hit(x(v + 0.15) - 16, rowY(0) + off - 16, 32, 42, [L.naepTip(v)], { g: 'naep' });
+    });
+    A.dot(x(O.pending + 0.15), rowY(0) + off, 5.5, C.white, C.ink, { g: 'naep' });
+    A.text(x(O.pending + 0.15), rowY(0) + off + 17, O.pending, { z: 11.5, a: 'm', f: 'm', g: 'naep' });
+    A.text(x(O.pending + 0.15), rowY(0) + off - 17, L.pending, { z: 10.5, c: C.muted, a: 'm', g: 'naep' });
+    A.hit(x(O.pending + 0.15) - 16, rowY(0) + off - 26, 32, 52, [L.pendingTip], { g: 'naep' });
+    // state test rows: the earlier test is a closed band, the current test starts at the break
+    // Each label is centred on its own mark. Where the marks sit too close for that, the labels are set side by side
+    // around the middle of the marks, so that two labels never run together.
+    const pts = O.statewide.map((s) => x(s.y + 0.4));
+    const spread = (labels, z) => {
+      const gap = 8, wd = labels.map((t) => tw(t, z, 'm'));
+      let tight = false;
+      for (let k = 1; k < pts.length; k++) if (pts[k] - pts[k - 1] < (wd[k - 1] + wd[k]) / 2 + gap) tight = true;
+      if (!tight) return pts.slice();
+      const total = wd.reduce((a, b) => a + b, 0) + gap * (wd.length - 1);
+      let left = Math.min((pts[0] + pts[pts.length - 1]) / 2 - total / 2, W - 1 - total);
+      return wd.map((w) => { const cx = left + w / 2; left += w + gap; return cx; });
+    };
+    [['math', O.subjects.math.label], ['ela', O.subjects.reading.label]].forEach(([key, label], j) => {
+      const i = j + 1, yc = rowY(i) + off, g = 'own';
+      lab(i, O.short + ', ' + label, O.metricShort, g);
+      A.rect(x(y0), yc - 13, x(brk) - x(y0) - 3, 26, C.closed, { r: 4, g });
+      A.text((x(y0) + x(brk)) / 2, yc, wide ? L.closed(O.old.name) : O.old.name, { z: 11, c: C.muted, a: 'm', g });
+      A.rect(x(brk) + 3, yc - 13, x(y1) - x(brk) - 3, 26, C.goldTint, { r: 4, g });
+      const vx = spread(O.statewide.map((s) => s[key]), 12.5), sx = spread(O.statewide.map((s) => s.schoolYear), 10.5);
+      O.statewide.forEach((s, si) => {
+        const xs = pts[si];
+        A.dia(xs, yc, 7, C.gold, C.ink, { g });
+        A.text(vx[si], yc - 22, s[key], { z: 12.5, b: true, a: 'm', f: 'm', g });
+        A.text(sx[si], yc + 22, s.schoolYear, { z: 10.5, c: C.muted, a: 'm', f: 'm', g });
+        A.hit(xs - 22, yc - 30, 44, 60, [O.short + ', ' + label + ', ' + s.schoolYear, s[key] + ' ' + L.metricTip], { g });
+      });
+    });
+    A.line(x(brk), top + rh + 8, x(brk), top + 3 * rh + 6, C.ink, 1.5, { dash: true, g: 'own' });
+    A.text(x(brk), top + 3 * rh + 16, L.brk, { z: 11, b: true, a: 'm', g: 'own' });
+    return { w: W, h: top + 3 * rh + 26, items: A.items, desc: L.desc };
+  }
+
+  /* 6. When a program can first show up in NAEP results: arithmetic from start year and grades served. */
+  function programs(D, W, opt) {
+    opt = opt || {};
+    const A = mk(), P = D.programs, L = D.labels.programs, items = P.items, wide = W >= 640;
+    const split = !wide && items.some((it) => tw(it.verdict + ' \u00b7 ' + it.cite, 10.5) > W); // too long for one line on a small phone
+    const labW = wide ? Math.min(250, W * 0.3) : 0, rh = opt.rowH || (wide ? 64 : split ? 110 : 96), top = 44, y0 = 2018.4, y1 = 2033.2;
+    const x = scale(y0, y1, labW, W);
+    A.text(labW, 10, L.calendar, { z: 11, c: C.muted });
+    P.schedule.forEach((v) => {
+      const past = v <= P.latest;
+      A.line(x(v + 0.15), top - 6, x(v + 0.15), top + items.length * rh, past ? C.axis : C.grid, 1);
+      A.text(x(v + 0.15), 29, v, { z: 11.5, b: past, c: past ? C.ink : C.muted, a: 'm', f: 'm' });
+    });
+    const late = []; // on a narrow chart the labels sit over the calendar: they are drawn last, on a white ground (bg), so no line runs through them
+    const over = (y, t, z, o) => A.text(0, y, t, Object.assign({ z, bg: C.white }, o));
+    items.forEach((it, i) => {
+      const yTop = top + i * rh, yc = yTop + (wide ? rh / 2 : rh - 22);
+      A.cur = it.id;
+      if (wide) {
+        A.text(0, yc - 16, it.name, { z: 12.5, b: true });
+        A.text(0, yc + 1, it.cite, { z: 10.5, c: C.muted });
+        A.text(0, yc + 17, it.verdict, { z: 11, b: true, c: C.ink });
+      } else late.push(() => {
+        A.cur = it.id;
+        over(yTop + 12, it.name, 12.5, { b: true });
+        if (split) { over(yTop + 28, it.verdict, 10.5, { c: C.muted }); over(yTop + 42, it.cite, 10.5, { c: C.muted }); }
+        else over(yTop + 28, it.verdict + ' \u00b7 ' + it.cite, 10.5, { c: C.muted });
+        A.cur = null;
+      });
+      const xs = x(it.firstFall + 0.7);
+      A.rect(xs, yc - 9, W - xs, 18, it.vk === 'part' ? '#DCE9FB' : C.paper, { r: 4 });
+      const st = L.start(it), stW = tw(st, 10.5), runsOff = xs + 6 + stW > W - 2; // a start label that would run off the edge is set against it
+      const tick = () => A.line(xs, yc - 13, xs, yc + 13, C.ink, 2);
+      const startLabel = (o) => A.text(runsOff ? W - 2 : xs + 6, yc - 19, st, Object.assign({ z: 10.5, c: C.muted, i: !!it.assumed, a: runsOff ? 'e' : 's' }, o));
+      if (wide && !opt.grounds) { tick(); startLabel(); } // the web page asks for grounds: the label then sits clear of the dashed line
+      else late.push(() => { A.cur = it.id; startLabel({ bg: C.white }); tick(); A.cur = null; });
+      if (it.partial) { A.dot(x(it.partial + 0.15), yc, 5.5, C.white, C.ink); A.hit(x(it.partial + 0.15) - 14, yc - 14, 28, 28, [it.name, L.partialTip(it)]); }
+      if (it.full) { A.dot(x(it.full + 0.15), yc, 6, C.ink, C.white); A.hit(x(it.full + 0.15) - 14, yc - 14, 28, 28, [it.name, L.fullTip(it)]); }
+      A.cur = null;
+    });
+    const xl = x(P.latest + 0.15);
+    A.line(xl, top - 6, xl, top + items.length * rh, C.ink, 1.5, { dash: true });
+    A.text(xl + 5, top + items.length * rh + 10, L.latest, { z: 10.5, c: C.muted });
+    late.forEach((f) => f());
+    return { w: W, h: top + items.length * rh + 20, items: A.items, desc: L.desc };
+  }
+
+  return { C, forest, pctl, trend, trendDomain, counts, calendar, programs, sgn, tw };
+});
+</script>
+<script>/* Words inside the figures. Built from the story data, so no state, test or year is typed here.
+   Shared by the web page and the slide builder. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.BoardLabels = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  return function attach(D) {
+    const M = D.meta, st = M.state, O = D.ownTest, iv = (q) => ' (approximate 95% interval ' + q.range + ')';
+    D.labels = {
+      forest: {
+        nation: 'Against the nation', prior: 'Against ' + M.prior, pre: 'Against ' + M.pre,
+        axis: 'Difference in score points',
+        scores: (r) => st + ' ' + r.st + ' \u00b7 nation ' + r.np,
+        tip: (q) => 'Difference: ' + q.dpts + iv(q),
+        desc: 'For each of the four tests, the difference between ' + st + '\u2019s ' + M.latest + ' average and the nation\u2019s, its own ' + M.prior + ' average and its own ' + M.pre + ' average, in score points with approximate 95% intervals. The table below gives every value.',
+      },
+      pctl: {
+        percentile: 'percentile',
+        tip: (q) => M.latest + ': ' + q.aLab + ' \u00b7 ' + M.pre + ': ' + q.bLab + ' \u00b7 change ' + q.dpts + iv(q),
+        desc: 'Change in score since ' + M.pre + ' at the 10th, 25th, 50th, 75th and 90th percentiles, one panel for each test, with approximate 95% intervals. The table below gives every value.',
+      },
+      trend: {
+        tip: (p) => st + ' ' + p.stLab + ' (' + p.moe + ') \u00b7 nation ' + p.npLab,
+        against: (p) => M.latest + ' against ' + p.y + ': ' + D.word[p.code] + ', ' + p.dpts,
+        latest: 'The latest results',
+        desc: 'Average scores for ' + st + ' and the nation in every year tested, one panel for each test. Every panel spans the same number of score points. The table below gives every value.',
+      },
+      counts: {
+        seg: {
+          H: (n) => 'Higher than ' + n + ' states and jurisdictions',
+          E: (n) => 'Not significantly different from ' + n,
+          L: (n) => 'Lower than ' + n,
+        },
+        legend: { H: 'Higher than', E: 'Not significantly different from', L: 'Lower than' },
+        desc: 'For each of the four tests, the number of states and jurisdictions ' + st + ' scored higher than, not significantly different from, and lower than. The table below gives every count.',
+      },
+      calendar: {
+        naep: 'NAEP', naepSub: 'grades 4 and 8, average score',
+        naepTip: (v) => 'NAEP has ' + v + ' results for ' + st,
+        pending: 'results due', pendingTip: 'The ' + O.pending + ' results become public on ' + M.releaseDay,
+        closed: (name) => name + ': earlier test, closed', brk: 'Test changed',
+        metricTip: O.metric.charAt(0).toLowerCase() + O.metric.slice(1),
+        desc: 'A calendar of when each test has a result. NAEP has results for ' + O.naepYears.join(', ') + ', with ' + O.pending + ' results due. ' + O.short + ' has statewide results for ' + O.statewide.map((s) => s.schoolYear).join(' and ') + '. No score from one test is placed on the other\u2019s scale.',
+      },
+      programs: {
+        calendar: 'NAEP years',
+        start: (it) => (it.assumed ? 'Start year assumed: fall ' : 'Started fall ') + it.firstFall,
+        partialTip: (it) => 'First tested class with some exposure: NAEP ' + it.partial,
+        fullTip: (it) => 'First tested class with full exposure: NAEP ' + it.full,
+        latest: 'Latest results: ' + D.programs.latest,
+        desc: 'For each program, the fall it reached schools and the first NAEP years whose tested class had some exposure and full exposure. The list below gives every date.',
+      },
+    };
+    return D;
+  };
+});
+</script>
+<script>var FD={"meta":{"state":"Montana","test":"MAST","latest":"2024","prior":"2022","pre":"2019","releaseDay":"February 25, 2027"},"cells":[{"k":"G4M","label":"Grade 4 math","lc":"grade 4 math","grade":4,"subject":"math"},{"k":"G8M","label":"Grade 8 math","lc":"grade 8 math","grade":8,"subject":"math"},{"k":"G4R","label":"Grade 4 reading","lc":"grade 4 reading","grade":4,"subject":"reading"},{"k":"G8R","label":"Grade 8 reading","lc":"grade 8 reading","grade":8,"subject":"reading"}],"word":{"H":"Higher","L":"Lower","E":"Not significantly different"},"readings":[{"k":"G4M","st":"238","np":"237","stRaw":238.47,"stSe":1.24,"npRaw":237.3,"npSe":0.29,"moe":"±2.4","nation":{"code":"E","word":"Not significantly different","d":1.1699999999999875,"lo":-1.3259813140326315,"hi":3.6659813140326065,"dpts":"+1 point","sg":"+1","range":"−1 to 4","a":238.47,"aSe":1.24,"b":237.3,"bSe":0.29},"prior":{"code":"E","word":"Not significantly different","d":-0.05,"lo":-3.0879999999999996,"hi":2.988,"dpts":"0 points","sg":"0","range":"−3 to 3","a":238.47,"aSe":1.24,"b":238.52,"bSe":0.93},"pre":{"code":"E","word":"Not significantly different","d":-2.65,"lo":-5.563749474474427,"hi":0.2637494744744271,"dpts":"−3 points","sg":"−3","range":"−6 to 0","a":238.47,"aSe":1.24,"b":241.11,"bSe":0.82},"base":{"code":"H","word":"Higher","d":9.99,"lo":5.818145640125965,"hi":14.161854359874035,"dpts":"+10 points","sg":"+10","range":"6 to 14","a":238.47,"aSe":1.24,"b":228.47,"bSe":1.73,"year":"2000","since":"+10 since 2000"}},{"k":"G8M","st":"279","np":"272","stRaw":279.08,"stSe":1.29,"npRaw":272.23,"npSe":0.38,"moe":"±2.5","nation":{"code":"H","word":"Higher","d":6.849999999999966,"lo":4.21418255563854,"hi":9.485817444361391,"dpts":"+7 points","sg":"+7","range":"4 to 9","a":279.08,"aSe":1.29,"b":272.23,"bSe":0.38},"prior":{"code":"E","word":"Not significantly different","d":1.65,"lo":-1.7898977194096921,"hi":5.0898977194096915,"dpts":"+2 points","sg":"+2","range":"−2 to 5","a":279.08,"aSe":1.29,"b":277.43,"bSe":1.19},"pre":{"code":"L","word":"Lower","d":-4.88,"lo":-7.855135385154766,"hi":-1.9048646148452337,"dpts":"−5 points","sg":"−5","range":"−8 to −2","a":279.08,"aSe":1.29,"b":283.96,"bSe":0.8},"base":{"code":"L","word":"Lower","d":-6.15,"lo":-9.838238820900838,"hi":-2.4617611790991627,"dpts":"−6 points","sg":"−6","range":"−10 to −2","a":279.08,"aSe":1.29,"b":285.23,"bSe":1.37,"year":"2000","since":"−6 since 2000"}},{"k":"G4R","st":"217","np":"214","stRaw":217.21,"stSe":1.26,"npRaw":214.27,"npSe":0.36,"moe":"±2.5","nation":{"code":"H","word":"Higher","d":2.9399999999999977,"lo":0.3715772310618308,"hi":5.508422768938164,"dpts":"+3 points","sg":"+3","range":"0 to 6","a":217.21,"aSe":1.26,"b":214.27,"bSe":0.36},"prior":{"code":"E","word":"Not significantly different","d":-1.52,"lo":-5.211674438517026,"hi":2.171674438517026,"dpts":"−2 points","sg":"−2","range":"−5 to 2","a":217.21,"aSe":1.26,"b":218.73,"bSe":1.4},"pre":{"code":"L","word":"Lower","d":-4.47,"lo":-7.647377031452201,"hi":-1.2926229685477986,"dpts":"−4 points","sg":"−4","range":"−8 to −1","a":217.21,"aSe":1.26,"b":221.68,"bSe":1.02},"base":{"code":"L","word":"Lower","d":-7.58,"lo":-11.464807022234181,"hi":-3.6951929777658195,"dpts":"−8 points","sg":"−8","range":"−11 to −4","a":217.21,"aSe":1.26,"b":224.79,"bSe":1.53,"year":"1998","since":"−8 since 1998"}},{"k":"G8R","st":"261","np":"257","stRaw":260.53,"stSe":1.16,"npRaw":256.66,"npSe":0.36,"moe":"±2.3","nation":{"code":"H","word":"Higher","d":3.8699999999999477,"lo":1.4894268925319163,"hi":6.250573107467979,"dpts":"+4 points","sg":"+4","range":"1 to 6","a":260.53,"aSe":1.16,"b":256.66,"bSe":0.36},"prior":{"code":"E","word":"Not significantly different","d":-0.65,"lo":-3.8377578829013976,"hi":2.537757882901398,"dpts":"−1 point","sg":"−1","range":"−4 to 3","a":260.53,"aSe":1.16,"b":261.18,"bSe":1.14},"pre":{"code":"L","word":"Lower","d":-4.3,"lo":-7.018117937102803,"hi":-1.5818820628971966,"dpts":"−4 points","sg":"−4","range":"−7 to −2","a":260.53,"aSe":1.16,"b":264.83,"bSe":0.76},"base":{"code":"L","word":"Lower","d":-10.39,"lo":-13.834250397401444,"hi":-6.945749602598557,"dpts":"−10 points","sg":"−10","range":"−14 to −7","a":260.53,"aSe":1.16,"b":270.92,"bSe":1.32,"year":"1998","since":"−10 since 1998"}}],"standing":{"G4M":{"trend":[{"y":2000,"st":228.47,"np":224.21,"stLab":"228","npLab":"224","moe":"±3.4","code":"H","dpts":"+10 points"},{"y":2003,"st":235.75,"np":233.95,"stLab":"236","npLab":"234","moe":"±1.6","code":"E","dpts":"+3 points"},{"y":2005,"st":240.58,"np":237.1,"stLab":"241","npLab":"237","moe":"±1.6","code":"E","dpts":"−2 points"},{"y":2007,"st":243.62,"np":239.06,"stLab":"244","npLab":"239","moe":"±1.5","code":"L","dpts":"−5 points"},{"y":2009,"st":244.4,"np":239.09,"stLab":"244","npLab":"239","moe":"±1.4","code":"L","dpts":"−6 points"},{"y":2011,"st":243.8,"np":240.11,"stLab":"244","npLab":"240","moe":"±1.2","code":"L","dpts":"−5 points"},{"y":2013,"st":243.7,"np":241.18,"stLab":"244","npLab":"241","moe":"±1.2","code":"L","dpts":"−5 points"},{"y":2015,"st":241.29,"np":239.85,"stLab":"241","npLab":"240","moe":"±1.3","code":"E","dpts":"−3 points"},{"y":2017,"st":240.72,"np":239.16,"stLab":"241","npLab":"239","moe":"±1.5","code":"E","dpts":"−2 points"},{"y":2019,"st":241.11,"np":240,"stLab":"241","npLab":"240","moe":"±1.6","code":"E","dpts":"−3 points"},{"y":2022,"st":238.52,"np":234.86,"stLab":"239","npLab":"235","moe":"±1.8","code":"E","dpts":"0 points"},{"y":2024,"st":238.47,"np":237.3,"stLab":"238","npLab":"237","moe":"±2.4","code":null,"dpts":null}]},"G8M":{"trend":[{"y":2000,"st":285.23,"np":271.83,"stLab":"285","npLab":"272","moe":"±2.7","code":"L","dpts":"−6 points"},{"y":2003,"st":285.93,"np":276.12,"stLab":"286","npLab":"276","moe":"±1.5","code":"L","dpts":"−7 points"},{"y":2005,"st":286.43,"np":277.52,"stLab":"286","npLab":"278","moe":"±1.4","code":"L","dpts":"−7 points"},{"y":2007,"st":287.08,"np":280.17,"stLab":"287","npLab":"280","moe":"±1.4","code":"L","dpts":"−8 points"},{"y":2009,"st":291.54,"np":281.67,"stLab":"292","npLab":"282","moe":"±1.7","code":"L","dpts":"−12 points"},{"y":2011,"st":292.91,"np":282.73,"stLab":"293","npLab":"283","moe":"±1.3","code":"L","dpts":"−14 points"},{"y":2013,"st":289.23,"np":283.62,"stLab":"289","npLab":"284","moe":"±1.7","code":"L","dpts":"−10 points"},{"y":2015,"st":287.46,"np":281.28,"stLab":"287","npLab":"281","moe":"±1.7","code":"L","dpts":"−8 points"},{"y":2017,"st":285.6,"np":281.96,"stLab":"286","npLab":"282","moe":"±1.6","code":"L","dpts":"−7 points"},{"y":2019,"st":283.96,"np":280.99,"stLab":"284","npLab":"281","moe":"±1.6","code":"L","dpts":"−5 points"},{"y":2022,"st":277.43,"np":273.13,"stLab":"277","npLab":"273","moe":"±2.3","code":"E","dpts":"+2 points"},{"y":2024,"st":279.08,"np":272.23,"stLab":"279","npLab":"272","moe":"±2.5","code":null,"dpts":null}]},"G4R":{"trend":[{"y":1998,"st":224.79,"np":212.82,"stLab":"225","npLab":"213","moe":"±3.0","code":"L","dpts":"−8 points"},{"y":2002,"st":224.16,"np":216.8,"stLab":"224","npLab":"217","moe":"±3.6","code":"L","dpts":"−7 points"},{"y":2003,"st":222.75,"np":216.46,"stLab":"223","npLab":"216","moe":"±2.4","code":"L","dpts":"−6 points"},{"y":2005,"st":224.55,"np":217.3,"stLab":"225","npLab":"217","moe":"±2.2","code":"L","dpts":"−7 points"},{"y":2007,"st":226.67,"np":219.66,"stLab":"227","npLab":"220","moe":"±1.9","code":"L","dpts":"−9 points"},{"y":2009,"st":224.65,"np":219.6,"stLab":"225","npLab":"220","moe":"±1.6","code":"L","dpts":"−7 points"},{"y":2011,"st":225.14,"np":220.03,"stLab":"225","npLab":"220","moe":"±1.3","code":"L","dpts":"−8 points"},{"y":2013,"st":222.98,"np":220.67,"stLab":"223","npLab":"221","moe":"±1.6","code":"L","dpts":"−6 points"},{"y":2015,"st":224.76,"np":221.36,"stLab":"225","npLab":"221","moe":"±1.6","code":"L","dpts":"−8 points"},{"y":2017,"st":222.33,"np":220.81,"stLab":"222","npLab":"221","moe":"±1.8","code":"L","dpts":"−5 points"},{"y":2019,"st":221.68,"np":219.44,"stLab":"222","npLab":"219","moe":"±2.0","code":"L","dpts":"−4 points"},{"y":2022,"st":218.73,"np":216.11,"stLab":"219","npLab":"216","moe":"±2.7","code":"E","dpts":"−2 points"},{"y":2024,"st":217.21,"np":214.27,"stLab":"217","npLab":"214","moe":"±2.5","code":null,"dpts":null}]},"G8R":{"trend":[{"y":1998,"st":270.92,"np":260.66,"stLab":"271","npLab":"261","moe":"±2.6","code":"L","dpts":"−10 points"},{"y":2002,"st":270.17,"np":262.75,"stLab":"270","npLab":"263","moe":"±1.9","code":"L","dpts":"−10 points"},{"y":2003,"st":269.83,"np":261.33,"stLab":"270","npLab":"261","moe":"±2.0","code":"L","dpts":"−9 points"},{"y":2005,"st":269.22,"np":260.4,"stLab":"269","npLab":"260","moe":"±1.5","code":"L","dpts":"−9 points"},{"y":2007,"st":270.94,"np":261.01,"stLab":"271","npLab":"261","moe":"±1.5","code":"L","dpts":"−10 points"},{"y":2009,"st":270.39,"np":262.29,"stLab":"270","npLab":"262","moe":"±1.3","code":"L","dpts":"−10 points"},{"y":2011,"st":272.87,"np":263.59,"stLab":"273","npLab":"264","moe":"±1.2","code":"L","dpts":"−12 points"},{"y":2013,"st":271.77,"np":266.02,"stLab":"272","npLab":"266","moe":"±1.6","code":"L","dpts":"−11 points"},{"y":2015,"st":269.96,"np":263.99,"stLab":"270","npLab":"264","moe":"±1.6","code":"L","dpts":"−9 points"},{"y":2017,"st":267.21,"np":265.33,"stLab":"267","npLab":"265","moe":"±1.5","code":"L","dpts":"−7 points"},{"y":2019,"st":264.83,"np":262,"stLab":"265","npLab":"262","moe":"±1.5","code":"L","dpts":"−4 points"},{"y":2022,"st":261.18,"np":259.11,"stLab":"261","npLab":"259","moe":"±2.2","code":"E","dpts":"−1 point"},{"y":2024,"st":260.53,"np":256.66,"stLab":"261","npLab":"257","moe":"±2.3","code":null,"dpts":null}]}},"attention":{"pctl":[{"k":"G4M","p":[{"code":"E","word":"Not significantly different","d":-7.65,"lo":-17.86131784638986,"hi":2.5613178463898585,"dpts":"−8 points","sg":"−8","range":"−18 to 3","a":193.34,"aSe":3.99,"b":200.99,"bSe":3.35,"pl":"10th","aLab":"193","bLab":"201"},{"code":"L","word":"Lower","d":-5.16,"lo":-8.405620335159366,"hi":-1.9143796648406335,"dpts":"−5 points","sg":"−5","range":"−8 to −2","a":217.86,"aSe":1.39,"b":223.01,"bSe":0.9,"pl":"25th","aLab":"218","bLab":"223"},{"code":"E","word":"Not significantly different","d":-2.22,"lo":-5.360406903571574,"hi":0.9204069035715734,"dpts":"−2 points","sg":"−2","range":"−5 to 1","a":241.48,"aSe":1.46,"b":243.69,"bSe":0.66,"pl":"50th","aLab":"241","bLab":"244"},{"code":"E","word":"Not significantly different","d":-0.09,"lo":-3.7189123439399854,"hi":3.5389123439399857,"dpts":"0 points","sg":"0","range":"−4 to 4","a":261.58,"aSe":1.66,"b":261.67,"bSe":0.82,"pl":"75th","aLab":"262","bLab":"262"},{"code":"E","word":"Not significantly different","d":2.02,"lo":-2.8780396078431214,"hi":6.918039607843122,"dpts":"+2 points","sg":"+2","range":"−3 to 7","a":279.11,"aSe":1.37,"b":277.1,"bSe":2.09,"pl":"90th","aLab":"279","bLab":"277"}]},{"k":"G8M","p":[{"code":"E","word":"Not significantly different","d":-8.59,"lo":-17.82567723125922,"hi":0.6456772312592207,"dpts":"−9 points","sg":"−9","range":"−18 to 1","a":225.76,"aSe":2.34,"b":234.36,"bSe":4.09,"pl":"10th","aLab":"226","bLab":"234"},{"code":"L","word":"Lower","d":-5.79,"lo":-9.090723799411276,"hi":-2.4892762005887255,"dpts":"−6 points","sg":"−6","range":"−9 to −2","a":253.69,"aSe":1.34,"b":259.48,"bSe":1.02,"pl":"25th","aLab":"254","bLab":"259"},{"code":"L","word":"Lower","d":-4.03,"lo":-7.162874692674446,"hi":-0.8971253073255547,"dpts":"−4 points","sg":"−4","range":"−7 to −1","a":281.06,"aSe":1.3,"b":285.09,"bSe":0.93,"pl":"50th","aLab":"281","bLab":"285"},{"code":"E","word":"Not significantly different","d":-3.28,"lo":-7.109581199034693,"hi":0.5495811990346935,"dpts":"−3 points","sg":"−3","range":"−7 to 1","a":306.92,"aSe":1.8,"b":310.2,"bSe":0.76,"pl":"75th","aLab":"307","bLab":"310"},{"code":"E","word":"Not significantly different","d":-3.47,"lo":-9.601166975380789,"hi":2.661166975380788,"dpts":"−3 points","sg":"−3","range":"−10 to 3","a":327.98,"aSe":2.38,"b":331.44,"bSe":2.03,"pl":"90th","aLab":"328","bLab":"331"}]},{"k":"G4R","p":[{"code":"E","word":"Not significantly different","d":-4.41,"lo":-12.95636418601501,"hi":4.13636418601501,"dpts":"−4 points","sg":"−4","range":"−13 to 4","a":165.09,"aSe":3.91,"b":169.49,"bSe":1.93,"pl":"10th","aLab":"165","bLab":"169"},{"code":"L","word":"Lower","d":-7.35,"lo":-12.75196054780114,"hi":-1.9480394521988584,"dpts":"−7 points","sg":"−7","range":"−13 to −2","a":192.75,"aSe":1.44,"b":200.1,"bSe":2.35,"pl":"25th","aLab":"193","bLab":"200"},{"code":"L","word":"Lower","d":-6.56,"lo":-11.295945692256193,"hi":-1.8240543077438058,"dpts":"−7 points","sg":"−7","range":"−11 to −2","a":220.15,"aSe":1.91,"b":226.7,"bSe":1.48,"pl":"50th","aLab":"220","bLab":"227"},{"code":"E","word":"Not significantly different","d":-2.99,"lo":-9.23981890297631,"hi":3.259818902976309,"dpts":"−3 points","sg":"−3","range":"−9 to 3","a":244.79,"aSe":1.86,"b":247.78,"bSe":2.59,"pl":"75th","aLab":"245","bLab":"248"},{"code":"E","word":"Not significantly different","d":-1.44,"lo":-5.201617375544727,"hi":2.3216173755447267,"dpts":"−1 point","sg":"−1","range":"−5 to 2","a":263.38,"aSe":1.43,"b":264.82,"bSe":1.28,"pl":"90th","aLab":"263","bLab":"265"}]},{"k":"G8R","p":[{"code":"E","word":"Not significantly different","d":-7.3,"lo":-14.806825587423756,"hi":0.20682558742375523,"dpts":"−7 points","sg":"−7","range":"−15 to 0","a":210.76,"aSe":2.29,"b":218.06,"bSe":3.07,"pl":"10th","aLab":"211","bLab":"218"},{"code":"L","word":"Lower","d":-7.47,"lo":-11.679211232523262,"hi":-3.260788767476737,"dpts":"−7 points","sg":"−7","range":"−12 to −3","a":236.62,"aSe":1.82,"b":244.09,"bSe":1.14,"pl":"25th","aLab":"237","bLab":"244"},{"code":"L","word":"Lower","d":-4.6,"lo":-7.852655284532931,"hi":-1.3473447154670688,"dpts":"−5 points","sg":"−5","range":"−8 to −1","a":263.58,"aSe":1.26,"b":268.18,"bSe":1.08,"pl":"50th","aLab":"264","bLab":"268"},{"code":"E","word":"Not significantly different","d":-2.4,"lo":-5.24679457636128,"hi":0.44679457636128017,"dpts":"−2 points","sg":"−2","range":"−5 to 0","a":286.97,"aSe":1.14,"b":289.37,"bSe":0.9,"pl":"75th","aLab":"287","bLab":"289"},{"code":"E","word":"Not significantly different","d":-0.69,"lo":-6.380248289837622,"hi":5.000248289837623,"dpts":"−1 point","sg":"−1","range":"−6 to 5","a":306.12,"aSe":2.67,"b":306.81,"bSe":1.14,"pl":"90th","aLab":"306","bLab":"307"}]}]},"states":{"G4M":{"counts":{"H":14,"L":4,"E":33}},"G8M":{"counts":{"H":29,"L":2,"E":20}},"G4R":{"counts":{"H":16,"L":4,"E":31}},"G8R":{"counts":{"H":23,"L":3,"E":25}}},"ownTest":{"short":"MAST","metric":"Percent of students at or above proficient, grades 3 to 8 combined","metricShort":"percent proficient, grades 3 to 8","subjects":{"reading":{"key":"ela","label":"English language arts"},"math":{"key":"math","label":"math"}},"statewide":[{"y":2025,"schoolYear":"2024-25","ela":"43.1%","math":"36.9%","elaRaw":43.1,"mathRaw":36.9},{"y":2026,"schoolYear":"2025-26","ela":"45.6%","math":"40.5%","elaRaw":45.6,"mathRaw":40.5}],"old":{"name":"Smarter Balanced"},"breakYear":2025,"naepYears":[2019,2022,2024],"pending":2026},"programs":{"schedule":[2019,2022,2024,2026,2028,2030,2032],"latest":2024,"items":[{"id":"sb140","name":"Dyslexia screening and intervention","cite":"SB 140 (2019), MCA 20-7-469","verdict":"Can be examined, with limits","vk":"part","onNaep":"On NAEP grade 4: some exposure first in NAEP 2022; full exposure first in NAEP 2024. It targets reading, so reading is the result to watch.","share":"It is aimed at students with dyslexia, a small share of all students, so a statewide average is a blunt instrument for it.","confound":"The first fully exposed grade 4 class (tested in 2024) was in kindergarten when schools closed in spring 2020.","assumed":true,"firstFall":2019,"partial":2022,"full":2024},{"id":"hb352","name":"Early literacy targeted interventions","cite":"HB 352 (2023), MCA 20-7-1803","verdict":"Cannot be judged yet","vk":"cant","onNaep":"On NAEP grade 4: some exposure first in NAEP 2026 (results expected on February 25, 2027); full exposure first in NAEP 2030. It targets reading, so reading is the result to watch.","share":"Only eligible children in participating districts take part, so even a program that works would move a statewide average very little at first.","confound":"","assumed":false,"firstFall":2024,"partial":2026,"full":2030},{"id":"hb338","name":"Early numeracy targeted interventions","cite":"HB 338 (2025), Ch. 439, L. 2025","verdict":"Cannot be judged yet","vk":"cant","onNaep":"On NAEP grade 4: some exposure first in NAEP 2028; full exposure first in NAEP 2032. It targets math, so math is the result to watch.","share":"Only eligible children in participating districts take part.","confound":"","assumed":true,"firstFall":2025,"partial":2028,"full":2032}]}};</script>
+<script>(function () {
+  var F = window.BoardFigures, D = window.BoardLabels(window.FD), NS = 'http://www.w3.org/2000/svg';
+  var FONT = { b: 'Inter, system-ui, sans-serif', m: '"IBM Plex Mono", ui-monospace, monospace' }, ANCHOR = { s: 'start', m: 'middle', e: 'end' };
+  var root = document.documentElement, reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO = 'IntersectionObserver' in window;
+  var tip = document.getElementById('tip'), mode = '';
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) if (a[k] !== undefined && a[k] !== null) e.setAttribute(k, a[k]); return e; }
+  function showTip(ev, lines) {
+    tip.textContent = '';
+    lines.forEach(function (t, i) { var n = document.createElement(i ? 'span' : 'b'); n.textContent = t; tip.appendChild(n); });
+    tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight, x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + w > window.innerWidth - 8) x = Math.max(8, ev.clientX - w - 14);
+    if (y + h > window.innerHeight - 8) y = Math.max(8, ev.clientY - h - 14);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function render(box, force) {
+    var W = Math.floor(box.clientWidth); if (!W || (!force && box._w === W)) return; box._w = W;
+    var name = box.getAttribute('data-fig');
+    var fig = F[name](D, W, mode === 'top' ? { plotH: 150, rowH: name === 'forest' ? 40 : undefined, grounds: true } : { grounds: true });
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + Math.ceil(fig.h), width: W, height: Math.ceil(fig.h), role: 'img', 'aria-label': fig.desc });
+    fig.items.forEach(function (it) {
+      var e;
+      if (it.k === 'line') e = el('line', { x1: it.x1, y1: it.y1, x2: it.x2, y2: it.y2, stroke: it.c, 'stroke-width': it.w, 'stroke-dasharray': it.dash ? '4 3' : null });
+      else if (it.k === 'rect') e = el('rect', { x: it.x, y: it.y, width: Math.max(0, it.w), height: it.h, rx: it.r || 0, fill: it.f });
+      else if (it.k === 'dot') e = el('circle', { cx: it.x, cy: it.y, r: it.r, fill: it.f, stroke: it.s || 'none', 'stroke-width': it.s ? it.sw : 0 });
+      else if (it.k === 'dia') e = el('path', { d: 'M' + it.x + ' ' + (it.y - it.r) + 'L' + (it.x + it.r) + ' ' + it.y + 'L' + it.x + ' ' + (it.y + it.r) + 'L' + (it.x - it.r) + ' ' + it.y + 'Z', fill: it.f, stroke: it.s || 'none', 'stroke-width': it.sw });
+      else if (it.k === 'path') e = el('polyline', { points: it.pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), fill: 'none', stroke: it.c, 'stroke-width': it.w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+      else if (it.k === 'text') { e = el('text', { x: it.x, y: it.y, 'font-size': it.z, 'font-weight': it.b ? 600 : 400, 'font-style': it.i ? 'italic' : null, fill: it.c, 'text-anchor': ANCHOR[it.a], 'dominant-baseline': 'central', 'font-family': FONT[it.f] }); e.textContent = it.s; }
+      else if (it.k === 'hit') {
+        e = el('rect', { x: it.x, y: it.y, width: Math.max(0, it.w), height: it.h, fill: 'transparent', 'aria-hidden': 'true' });
+        e.addEventListener('pointermove', function (ev) { showTip(ev, it.tip); });
+        e.addEventListener('pointerleave', function () { tip.hidden = true; });
+      }
+      if (!e) return;
+      if (it.g) e.setAttribute('data-g', it.g);
+      if (it.bg) e.setAttribute('data-bg', it.bg);
+      svg.appendChild(e);
+    });
+    box.textContent = ''; box.appendChild(svg);
+    /* a label that sits over lines gets a ground the size of its words, so that no line runs through it */
+    [].slice.call(svg.querySelectorAll('text[data-bg]')).forEach(function (t) {
+      var b = t.getBBox(); if (!b.width) return;
+      t.parentNode.insertBefore(el('rect', { x: b.x - 3, y: b.y - 1, width: b.width + 6, height: b.height + 2, fill: t.getAttribute('data-bg'), 'data-ground': '1' }), t);
+    });
+    focus(box, box._focus);
+    if (box._playAt && Date.now() - box._playAt < 1600) animate(svg); /* drawn again while it was coming in: start again */
+  }
+  function focus(box, g) {
+    box._focus = g || '';
+    box.querySelectorAll('[data-g]').forEach(function (n) { n.style.opacity = g && n.getAttribute('data-g') !== g ? 0.16 : 1; });
+  }
+  /* a chart's first showing: lines draw in, marks grow in place, bars and bands from their left end, words fade in */
+  function animate(svg) {
+    if (reduce || !svg) return;
+    var W = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) || 800, parts = [].slice.call(svg.children);
+    var lag = function (x, a, b) { return Math.round(a + Math.max(0, Math.min(1, x / W)) * b) + 'ms'; };
+    parts.forEach(function (n) {
+      var tag = n.tagName.toLowerCase(), x;
+      n._anim = '';
+      if (tag === 'polyline') {
+        var len = n.getTotalLength ? n.getTotalLength() : 0; if (!len) return;
+        n.style.strokeDasharray = len + ' ' + len; n.style.strokeDashoffset = len;
+        n._anim = 'stroke-dashoffset 1.5s cubic-bezier(.35,.6,.2,1) .15s'; n._end = function () { n.style.strokeDashoffset = '0'; };
+      } else if (tag === 'circle' || tag === 'path') {
+        x = tag === 'circle' ? +n.getAttribute('cx') : n.getBBox().x;
+        n.style.transformBox = 'fill-box'; n.style.transformOrigin = '50% 50%'; n.style.transform = 'scale(0)';
+        n._anim = 'transform .6s cubic-bezier(.3,1.35,.5,1) ' + lag(x, 260, 800); n._end = function () { n.style.transform = ''; };
+      } else if (tag === 'rect' && n.getAttribute('fill') !== 'transparent' && !n.getAttribute('data-ground')) {
+        x = +n.getAttribute('x');
+        n.style.transformBox = 'fill-box'; n.style.transformOrigin = '0 50%'; n.style.transform = 'scaleX(0)';
+        n._anim = 'transform .9s cubic-bezier(.2,.7,.2,1) ' + lag(x, 60, 420); n._end = function () { n.style.transform = ''; };
+      } else if (tag === 'text') {
+        x = +n.getAttribute('x');
+        n.style.fillOpacity = '0';
+        n._anim = 'fill-opacity .7s ease ' + lag(x, 300, 700); n._end = function () { n.style.fillOpacity = ''; };
+      }
+    });
+    svg.getBoundingClientRect(); /* settle the starting look before the change */
+    requestAnimationFrame(function () {
+      parts.forEach(function (n) { if (n._anim) { n.style.transition = n._anim + ', opacity .45s'; n._end(); } });
+    });
+  }
+  function play(box) { if (box._played) return; box._played = true; box._playAt = Date.now(); animate(box.querySelector('svg')); }
+
+  var figs = [].slice.call(document.querySelectorAll('.fig[data-fig]'));
+  function drawAll(force) { figs.forEach(function (b) { render(b, force); }); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { render(e.target); }); }); figs.forEach(function (b) { ro.observe(b); }); }
+  else window.addEventListener('resize', function () { drawAll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawAll(true); });
+  if (hasIO) {
+    var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= 0.25) { play(e.target); fio.unobserve(e.target); } }); }, { threshold: [0, 0.25, 0.5] });
+    figs.forEach(function (b) { fio.observe(b); });
+  }
+
+  /* contour texture behind the dark openers: drawn from a seeded smooth field, decoration only */
+  function topo(seed) {
+    var W = 1600, H = 1000, nx = 72, ny = 45, st = (seed * 7919) % 2147483647 || 1, i, j, k;
+    var rnd = function () { st = (st * 16807) % 2147483647; return (st - 1) / 2147483646; };
+    var B = []; for (k = 0; k < 10; k++) B.push([rnd() * 1.3 - 0.15, rnd() * 1.3 - 0.15, (rnd() < 0.35 ? -1 : 1) * (0.35 + rnd() * 0.9), 0.012 + rnd() * 0.05]);
+    var ph = rnd() * 6.283, g = new Float64Array((nx + 1) * (ny + 1)), mn = Infinity, mx = -Infinity;
+    for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) {
+      var x = i / nx, y = j / ny, v = 0.16 * Math.sin(x * 5.1 + ph) * Math.cos(y * 3.7 - ph) + 0.05 * Math.sin((x + y) * 11 + ph);
+      for (k = 0; k < B.length; k++) { var b = B[k], dx = x - b[0], dy = (y - b[1]) * 0.625; v += b[2] * Math.exp(-(dx * dx + dy * dy) / b[3]); }
+      g[j * (nx + 1) + i] = v; if (v < mn) mn = v; if (v > mx) mx = v;
+    }
+    var sx = W / nx, sy = H / ny, f1 = function (p) { return (p[0] * sx).toFixed(1) + ' ' + (p[1] * sy).toFixed(1); };
+    var smooth = function (pts) { var s = 'M' + f1(pts[0]); for (var q = 1; q < pts.length - 1; q++) s += 'Q' + f1(pts[q]) + ' ' + f1([(pts[q][0] + pts[q + 1][0]) / 2, (pts[q][1] + pts[q + 1][1]) / 2]); return s + 'L' + f1(pts[pts.length - 1]); };
+    /* marching squares; edges 0 top, 1 right, 2 bottom, 3 left; null = a saddle, settled by the cell's middle */
+    var CASES = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], null, [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], null, [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'xMidYMid slice', focusable: 'false' }), LV = 16;
+    for (var l = 1; l < LV; l++) {
+      var t = mn + (mx - mn) * l / LV, segs = [], ends = {};
+      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+        var a = g[j * (nx + 1) + i], bb = g[j * (nx + 1) + i + 1], c = g[(j + 1) * (nx + 1) + i + 1], d = g[(j + 1) * (nx + 1) + i];
+        var idx = (a > t ? 8 : 0) | (bb > t ? 4 : 0) | (c > t ? 2 : 0) | (d > t ? 1 : 0), pairs = CASES[idx];
+        if (pairs === null) { var mid = (a + bb + c + d) / 4 > t; pairs = idx === 5 ? (mid ? [[3, 0], [2, 1]] : [[0, 1], [3, 2]]) : (mid ? [[0, 1], [3, 2]] : [[3, 0], [2, 1]]); }
+        for (var p = 0; p < pairs.length; p++) {
+          var pt = pairs[p].map(function (e) {
+            if (e === 0) return { k: 'h' + i + '_' + j, p: [i + (t - a) / (bb - a), j] };
+            if (e === 1) return { k: 'v' + (i + 1) + '_' + j, p: [i + 1, j + (t - bb) / (c - bb)] };
+            if (e === 2) return { k: 'h' + i + '_' + (j + 1), p: [i + (t - d) / (c - d), j + 1] };
+            return { k: 'v' + i + '_' + j, p: [i, j + (t - a) / (d - a)] };
+          });
+          var n = segs.length; segs.push(pt);
+          (ends[pt[0].k] = ends[pt[0].k] || []).push(n); (ends[pt[1].k] = ends[pt[1].k] || []).push(n);
+        }
+      }
+      var used = new Uint8Array(segs.length), dstr = '';
+      var grow = function (chain, key, atEnd) {
+        for (;;) {
+          var list = ends[key] || [], next = -1;
+          for (var q = 0; q < list.length; q++) if (!used[list[q]]) { next = list[q]; break; }
+          if (next < 0) return;
+          used[next] = 1; var sg = segs[next], o = sg[0].k === key ? sg[1] : sg[0];
+          if (atEnd) chain.push(o.p); else chain.unshift(o.p);
+          key = o.k;
+        }
+      };
+      for (var s0 = 0; s0 < segs.length; s0++) {
+        if (used[s0]) continue; used[s0] = 1;
+        var chain = [segs[s0][0].p, segs[s0][1].p];
+        grow(chain, segs[s0][1].k, true); grow(chain, segs[s0][0].k, false);
+        if (chain.length > 3) dstr += smooth(chain);
+      }
+      if (!dstr) continue;
+      var major = l % 4 === 0, gold = l === 10;
+      svg.appendChild(el('path', { d: dstr, fill: 'none', 'vector-effect': 'non-scaling-stroke', 'stroke-width': major || gold ? 1.3 : 1,
+        stroke: gold ? 'rgba(219,160,43,.45)' : major ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.085)' }));
+    }
+    return svg;
+  }
+  var topos = [].slice.call(document.querySelectorAll('.topo'));
+  topos.forEach(function (t) { try { t.appendChild(topo(+t.getAttribute('data-seed') || 1)); } catch (e) { /* decoration only */ } });
+  if (hasIO) {
+    var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('vis', e.isIntersecting); }); });
+    topos.forEach(function (t) { tio.observe(t); });
+  }
+
+  /* blocks rise into place as they come into the window, a little after the one before them */
+  var rvs = [].slice.call(document.querySelectorAll('.ch-head, .part-in > *, .ch.core > .part-k, .duo > *, .claims > .claim, .stretches > li, .ladder > li, .trio > *, .callout, .flags-wrap, .split > div, .srcs > li, .qnote'));
+  if (hasIO && !reduce) {
+    rvs.forEach(function (n) { var i = [].indexOf.call(n.parentNode.children, n); n.classList.add('rv'); n.style.transitionDelay = Math.min(i, 6) * 70 + 'ms'; });
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    rvs.forEach(function (n) { rio.observe(n); });
+  }
+
+  /* scrollytelling: move each figure into a sticky stage on a wide, tall window; put it back otherwise */
+  /* side: figure beside the text on a wide window. top: figure pinned above the text on a mid-width window. */
+  var mqSide = window.matchMedia('(min-width: 1120px) and (min-height: 600px)'), mqTop = window.matchMedia('(min-width: 740px) and (min-height: 640px)');
+  function wanted() { return mqSide.matches ? 'side' : mqTop.matches ? 'top' : ''; }
+  var scrollies = [].slice.call(document.querySelectorAll('.scrolly'));
+  function enhance(want) {
+    if (want === mode) return; mode = want; var on = !!mode;
+    document.body.classList.toggle('enh', mode === 'side'); document.body.classList.toggle('enh-top', mode === 'top');
+    scrollies.forEach(function (s) {
+      var stage = s.querySelector('.stage');
+      [].slice.call(s.querySelectorAll('.pane')).forEach(function (p) {
+        if (on) { if (!p._home) p._home = p.parentNode; stage.appendChild(p); }
+        else if (p._home) { p._home.appendChild(p); p.classList.remove('on'); }
+      });
+      if (!on) [].slice.call(s.querySelectorAll('.fig')).forEach(function (b) { focus(b, ''); });
+      s.querySelectorAll('.step').forEach(function (st) { st.classList.remove('on'); });
+    });
+    drawAll(true); if (on) update();
+  }
+
+  /* header, chapters menu and reading progress */
+  var top = document.querySelector('.top'), chap = top && top.querySelector('.chap'), list = chap && chap.querySelector('.chap-list');
+  var prog = top && top.querySelector('.prog'), cover = document.querySelector('.cover'), coverIn = cover && cover.querySelector('.cover-in'), cue = cover && cover.querySelector('.cue');
+  var mock = document.querySelector('.mock'), lastCur = -2;
+  function setMock() { if (mock) root.style.setProperty('--mockh', mock.offsetHeight + 'px'); }
+  var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function fitMenu() { if (chap && chap.open) list.style.maxHeight = Math.max(160, Math.floor(window.innerHeight - top.getBoundingClientRect().bottom)) + 'px'; }
+  if (chap) {
+    chap.addEventListener('toggle', fitMenu);
+    chap.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('a')) chap.open = false; });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && chap.open) { chap.open = false; chap.querySelector('summary').focus(); } });
+    document.addEventListener('pointerdown', function (ev) { if (chap.open && !chap.contains(ev.target)) chap.open = false; });
+  }
+  /* links within the page glide to their place (or jump, where the reader asks for less motion) */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    ev.preventDefault(); if (chap) chap.open = false;
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  });
+  /* the three sentences and the three questions: the one nearest the middle of the window is lit */
+  var lit = [].slice.call(document.querySelectorAll('.stmts, .qs')).map(function (g) { return [].slice.call(g.children); });
+
+  function update() {
+    var vh = window.innerHeight, cur = -1, y = window.scrollY || window.pageYOffset;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < vh * 0.45) cur = i; });
+    if (cur !== lastCur) { lastCur = cur; links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+    if (top) {
+      var hb = top.getBoundingClientRect().bottom;
+      top.classList.toggle('over', !!cover && cover.getBoundingClientRect().bottom > hb + 2);
+      var max = root.scrollHeight - vh; if (prog) prog.style.setProperty('--p', max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : '0');
+    }
+    if (cover && !reduce) {
+      var cr = cover.getBoundingClientRect(), q = Math.min(1, Math.max(0, -cr.top / Math.max(1, cr.height)));
+      if (coverIn) { coverIn.style.opacity = String(Math.max(0, 1 - q * 1.35)); coverIn.style.transform = q ? 'translate3d(0,' + (-q * 90).toFixed(1) + 'px,0)' : ''; }
+      if (cue) cue.style.opacity = String(Math.max(0, 0.86 - q * 4));
+    }
+    if (!reduce) topos.forEach(function (t) {
+      var r = t.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) t.style.transform = 'translate3d(0,' + (-r.top * 0.15).toFixed(1) + 'px,0)';
+    });
+    lit.forEach(function (items) {
+      var best = -1, bd = Infinity;
+      items.forEach(function (li, i) { var r = li.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) { var d = Math.abs((r.top + r.bottom) / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } } });
+      items.forEach(function (li, i) { li.classList.toggle('on', i === best); });
+    });
+    if (!mode) return;
+    scrollies.forEach(function (s) {
+      var steps = [].slice.call(s.querySelectorAll('.step')), best = 0, line = vh * 0.62;
+      if (mode === 'top') { var sb = s.querySelector('.stage').getBoundingClientRect().bottom; line = sb + (vh - sb) * 0.45; }
+      steps.forEach(function (st, i) { if (st.getBoundingClientRect().top < line) best = i; });
+      steps.forEach(function (st, i) { st.classList.toggle('on', i === best); });
+      var a = steps[best], name = a.getAttribute('data-pane');
+      [].slice.call(s.querySelectorAll('.pane')).forEach(function (p) {
+        var show = p.getAttribute('data-pane') === name; p.classList.toggle('on', show);
+        if (show) { var b = p.querySelector('.fig'); if (b) { render(b); focus(b, a.getAttribute('data-focus') || ''); } }
+      });
+    });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; update(); }); } }, { passive: true });
+  window.addEventListener('resize', function () { setMock(); fitMenu(); enhance(wanted()); update(); });
+  window.addEventListener('beforeprint', function () { rvs.forEach(function (n) { n.classList.add('in'); }); enhance(''); });
+  window.addEventListener('afterprint', function () { enhance(wanted()); });
+  setMock(); enhance(wanted()); drawAll(); update();
+})();
+</script>
+</body>
+</html>

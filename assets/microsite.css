@@ -1,0 +1,208 @@
+/* The pages at the top of the microsite (the front page, the framework, deploy for your state, the internal part and
+   the Proficient explainer). They sit above the Montana example and borrow its stylesheet, montana/assets/site.css,
+   so that the live examples look exactly as they do on the Montana pages. Only what these pages add is styled here. */
+html { color-scheme: light; }
+#mockup-banner { background: #DBA02B; color: #16213A; font: 500 13.5px/1.45 var(--body); margin: 0; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#mockup-banner .mb-in { max-width: var(--wrap); margin: 0 auto; padding: 9px 20px 10px; }
+#mockup-banner b { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; background: #16213A; color: #fff; border-radius: 4px; padding: 5px 7px 4px; margin-right: 6px; vertical-align: 1px; }
+
+.rs-mast { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); padding: 22px 0 34px; }
+.rs-mast a { color: #fff; }
+.rs-up { font: 500 12.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; margin: 0 0 26px; }
+.rs-up a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
+.rs-up a:hover { border-bottom-color: #fff; }
+.rs-mast .eyebrow { color: #C9D2E3; }
+.rs-mast h1 { font-size: clamp(32px, 5vw, 50px); max-width: 18ch; }
+.rs-mast .lede { font-size: 18.5px; line-height: 1.55; color: #E3E8F2; max-width: 64ch; margin: 16px 0 0; }
+
+.rs-sec { margin: 46px 0 0; }
+.rs-sec > h2 { font-size: clamp(23px, 3vw, 30px); margin: 0 0 8px; }
+.rs-sec > p { max-width: 72ch; color: var(--ink2); }
+.rs-sec > p.rs-lead { font-size: 17.5px; color: var(--ink); }
+
+/* The picture: results flow one way, from the evidence to the core to the packets. */
+.rs-flow { margin: 18px 0 6px; }
+.rs-flow-row { display: grid; grid-template-columns: minmax(0, .82fr) 40px minmax(0, 1.5fr) 40px minmax(0, 1fr); align-items: stretch; }
+.rs-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 16px 18px 14px; }
+.rs-box h3 { font: 600 16px/1.3 var(--body); letter-spacing: 0; margin: 0 0 4px; }
+.rs-box p { font-size: 14.5px; color: var(--ink2); margin: 0; }
+.rs-box p.frame-tag { margin: 0 0 8px; line-height: 1.3; }
+.rs-box.src { align-self: center; }
+.rs-core { border: 2px solid var(--navy); }
+.rs-layer { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; align-items: start; border-top: 1px solid var(--grid); padding: 11px 0 9px; }
+.rs-layer:first-of-type { border-top: 0; padding-top: 4px; }
+.rs-layer .n { font: 600 13px/1 var(--mono); color: #fff; background: var(--navy); border-radius: 999px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.rs-layer:nth-of-type(2) { margin-left: 14px; } .rs-layer:nth-of-type(3) { margin-left: 28px; }
+.rs-pack ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rs-pack li { font-size: 13.5px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
+.rs-pack p { margin-top: 10px; }
+.rs-arrow { position: relative; align-self: center; height: 2px; background: var(--navy); margin: 0 9px 0 7px; }
+.rs-arrow::after { content: ""; position: absolute; right: -7px; top: -5px; border-left: 9px solid var(--navy); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.rs-flow figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 80ch; }
+figure.rs-flow { margin-left: 0; margin-right: 0; }
+
+.rs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.rs-two .mini h3 { font-size: 16px; }
+.rs-two .mini ul { margin: 6px 0 2px; padding-left: 18px; }
+.rs-two .mini li { font-size: 14.5px; color: var(--ink2); margin-bottom: 6px; }
+.rs-two .mini li b { color: var(--ink); font-weight: 600; }
+.rs-two .mini.no { border-top: 3px solid var(--navy); } .rs-two .mini.yes { border-top: 3px solid var(--axis); }
+.rs-test { border-left: 4px solid var(--gold); background: var(--card); border-radius: 0 8px 8px 0; padding: 12px 16px; margin-top: 14px; max-width: 80ch; }
+.rs-test p { margin: 0; color: var(--ink); }
+
+/* The live example: three cards, one for each layer, each set a little further in than the one above. */
+.rs-live .view { margin: 14px 0; padding: 22px 26px 18px; }
+.rs-live .view.l2 { margin-left: 18px; } .rs-live .view.l3 { margin-left: 36px; }
+.rs-live .frame-tag b { color: var(--ink); }
+.rs-live .view > h3 { font-size: 21px; margin: 0 0 10px; }
+.rs-live .view .lede-two { font-size: 18px; }
+/* The numbers table has a little less room here than on the Montana results page, so a result chip may wrap. */
+.rs-live table.readings .chip { white-space: normal; border-radius: 12px; text-align: left; }
+.rs-live .note-line { font-size: 14px; color: var(--muted); max-width: 78ch; margin: 12px 0 0; }
+.rs-go { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.rs-go a { font: 600 14.5px/1.2 var(--body); text-decoration: none; padding: 11px 16px; border-radius: 8px; border: 1.5px solid var(--navy); color: var(--navy); background: var(--card); }
+.rs-go a.main { background: var(--navy); color: #fff; }
+.rs-go a:hover { text-decoration: underline; }
+.rs-mast .rs-go { margin-top: 24px; }
+.rs-mast .rs-go a { border-color: rgba(255,255,255,.75); color: #fff; background: transparent; }
+.rs-mast .rs-go a.main { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+
+table.rs-aud td, table.rs-aud th { font-size: 14px; }
+table.rs-aud td:nth-child(2) { font-style: italic; color: var(--ink2); min-width: 13em; }
+table.rs-aud td:nth-child(3) { min-width: 16em; }
+table.rs-aud .st { font: 600 11.5px/1.2 var(--body); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; padding: 4px 8px; border-radius: 5px; border: 1.5px solid var(--ink); display: inline-block; }
+table.rs-aud .st.built { background: var(--ink); color: #fff; }
+table.rs-aud .st.tpl { background: #FFF4D6; border-color: #B98512; }
+table.rs-aud .st.part { border-style: dashed; }
+table.rs-aud .st + .st { margin-top: 4px; }
+
+.rs-why > h3 { font: 600 17px/1.3 var(--body); letter-spacing: 0; margin: 20px 0 4px; }
+.rs-why > p { max-width: 74ch; color: var(--ink2); }
+.rs-ties { margin: 10px 0 0; padding-left: 18px; max-width: 76ch; } .rs-ties li { margin-bottom: 7px; color: var(--ink2); } .rs-ties li b { color: var(--ink); font-weight: 600; }
+ol.rs-src { margin: 10px 0 0; padding-left: 22px; max-width: 86ch; font-size: 14.5px; color: var(--ink2); } ol.rs-src li { margin-bottom: 7px; overflow-wrap: anywhere; }
+.rs-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 22px 0 -20px; font: 500 14px/1.5 var(--body); }
+.rs-toc span { font: 600 11.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rs-sub { font: 600 17px/1.3 var(--body); letter-spacing: 0; margin: 28px 0 6px; }
+.rs-sub + p { margin-top: 0; }
+dl.rs-dl { display: grid; grid-template-columns: minmax(11em, 29%) minmax(0, 1fr); margin: 10px 0 0; border-top: 1px solid var(--axis); }
+dl.rs-dl dt, dl.rs-dl dd { margin: 0; padding: 9px 10px; border-bottom: 1px solid var(--grid); font-size: 14.5px; }
+dl.rs-dl dt { font-weight: 600; color: var(--ink); padding-left: 0; }
+dl.rs-dl dd { color: var(--ink2); padding-right: 0; }
+.rs-who { display: inline-block; font: 600 11.5px/1.2 var(--body); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; padding: 3px 7px; border-radius: 5px; border: 1.5px solid var(--ink); color: var(--ink); margin-left: 2px; }
+.rs-who.lock { background: var(--ink); color: #fff; }
+.rs-who.rel { border-style: dashed; }
+.rs-who.own { background: #FFF4D6; border-color: #B98512; }
+p.rs-key { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.rs-foot { border-top: 1px solid var(--line); margin-top: 56px; padding: 22px 0 40px; font-size: 13.5px; color: var(--muted); }
+.rs-foot p { max-width: 84ch; }
+
+@media (max-width: 860px) {
+  .rs-flow-row { grid-template-columns: 1fr; }
+  .rs-arrow { width: 2px; height: 26px; margin: 6px auto 8px; }
+  .rs-arrow::after { right: -5px; top: auto; bottom: -7px; border-top: 9px solid var(--navy); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 0; }
+  .rs-box.src { align-self: stretch; }
+  .rs-two { grid-template-columns: 1fr; }
+  .rs-live .view { padding: 18px 16px 14px; }
+  .rs-live .view.l2 { margin-left: 8px; } .rs-live .view.l3 { margin-left: 16px; }
+  .rs-layer:nth-of-type(2) { margin-left: 8px; } .rs-layer:nth-of-type(3) { margin-left: 16px; }
+}
+@media (max-width: 640px) {
+  dl.rs-dl { grid-template-columns: minmax(0, 1fr); }
+  dl.rs-dl dt { border-bottom: 0; padding: 10px 0 0; }
+  dl.rs-dl dd { padding: 3px 0 10px; }
+}
+@media print {
+  .rs-mast { background: none; color: #000; border-bottom: 1pt solid #000; padding: 8pt 0 12pt; }
+  .rs-mast a, .rs-mast .lede, .rs-mast .eyebrow { color: #000; }
+  .rs-up, .rs-go, .rs-toc { display: none; }
+  .rs-live .view.l2, .rs-live .view.l3 { margin-left: 0; }
+}
+
+/* ------------------------------------------------------------------ the front page and the internal part */
+.ms-sec { margin: 46px 0 0; }
+.ms-sec > h2 { font-size: clamp(23px, 3vw, 30px); margin: 0 0 8px; }
+.ms-sec > p { max-width: 74ch; color: var(--ink2); }
+.ms-sec > p.rs-lead { font-size: 17.5px; color: var(--ink); }
+.ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; margin: 16px 0 0; }
+.ms-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: var(--radius); padding: 15px 18px 13px; display: flex; flex-direction: column; min-width: 0; }
+.ms-card.int { border-top-color: #8A1C1C; }
+.ms-card.dep { border-top-color: var(--gold); }
+.ms-card .ms-kind { font: 600 11.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.ms-card h3 { font: 600 18px/1.3 var(--body); letter-spacing: 0; margin: 0 0 6px; }
+.ms-card h3 a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ms-card h3 a:hover { text-decoration-thickness: 2px; }
+.ms-card p { font-size: 14.5px; color: var(--ink2); margin: 0 0 10px; }
+.ms-card .ms-links { list-style: none; margin: auto 0 0; padding: 9px 0 0; border-top: 1px solid var(--grid); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.ms-card .ms-links li { margin: 0; }
+.ms-asks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 28px; border-top: 1px solid var(--axis); }
+.ms-asks li { border-bottom: 1px solid var(--grid); padding: 10px 0; font-size: 15px; color: var(--ink2); }
+.ms-asks li b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.ms-live .view { margin: 14px 0 0; padding: 22px 26px 18px; }
+.ms-live .note-line { font-size: 14px; color: var(--muted); max-width: 78ch; margin: 12px 0 0; }
+.ms-tag { display: inline-block; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 4px 7px 3px; border-radius: 4px; background: #8A1C1C; color: #fff; vertical-align: 3px; margin-left: 8px; white-space: nowrap; }
+.ms-note { border-left: 4px solid #8A1C1C; background: var(--card); border-radius: 0 8px 8px 0; padding: 11px 16px; margin: 14px 0 0; max-width: 80ch; font-size: 15px; color: var(--ink2); }
+.ms-note b { color: var(--ink); }
+/* The explainer: one page, so its table and its points read like a printed brief. */
+.wrap.px > * { max-width: 820px; }
+.px table.px-t { width: 100%; border-collapse: collapse; margin: 18px 0 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.px table.px-t th, .px table.px-t td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--grid); font-size: 15px; line-height: 1.5; }
+.px table.px-t thead th { font: 600 13px/1.3 var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--axis); }
+.px table.px-t tbody th { font-weight: 600; color: var(--ink); width: 21%; }
+.px table.px-t tr:last-child th, .px table.px-t tr:last-child td { border-bottom: 0; }
+.px .px-ex { border-left: 4px solid var(--gold); background: var(--card); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 18px 0 0; }
+.px .px-ex p { margin: 0; color: var(--ink); }
+.px ul.px-pts { margin: 16px 0 0; padding-left: 20px; }
+.px ul.px-pts li { margin-bottom: 9px; color: var(--ink2); }
+.px ul.px-pts li b { color: var(--ink); }
+.px .px-src { font-size: 14px; color: var(--muted); margin-top: 20px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .ms-live .view { padding: 18px 16px 14px; }
+  .px table.px-t, .px table.px-t thead, .px table.px-t tbody, .px table.px-t tr, .px table.px-t th, .px table.px-t td { display: block; width: auto; }
+  .px table.px-t thead { display: none; }
+  .px table.px-t tbody th { width: auto; padding-bottom: 2px; border-bottom: 0; }
+  .px table.px-t td { padding-top: 4px; }
+  .px table.px-t td::before { content: attr(data-col); display: block; font: 600 11.5px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+}
+@media print {
+  .ms-card { break-inside: avoid; }
+  .ms-card .ms-links { display: none; }
+}
+
+/* ------------------------------------------------------------------ the Overview, the handouts, printing */
+/* The front page opens the way the state kit's Overview did: the four-test figure, the three sentences, then the
+   four-test average over time. The two four-test boxes draw themselves and carry their own mock-up tag. */
+.ms-live .ms-ft, .ms-live .ms-core, .ms-live .ms-line { margin: 14px 0 0; }
+.ms-live .ms-core .view { margin: 0; }
+/* The legislator handouts: two pages in one card, each made to print on one page. */
+.ms-card .ms-hand { list-style: none; margin: 0; padding: 0; }
+.ms-card .ms-hand li { font-size: 14.5px; color: var(--ink2); padding: 9px 0; border-top: 1px solid var(--grid); }
+.ms-card .ms-hand li:first-child { border-top: 0; padding-top: 0; }
+.ms-card .ms-hand li a { display: block; font-weight: 600; font-size: 15.5px; color: var(--navy); margin-bottom: 2px; text-underline-offset: 3px; }
+/* A print button in a masthead looks like the links beside it. */
+.ms-print { font: 600 14.5px/1.2 var(--body); padding: 11px 16px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.75); color: #fff; background: transparent; cursor: pointer; }
+.ms-print:hover { text-decoration: underline; }
+.ms-print:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* The explainer prints on one page: the notice, the title, the table, the example, the three points, the note on how
+   it was checked and the sources. The masthead's links and the footer's links stay on screen. */
+@media print {
+  body.px-page { font-size: 10.5pt; }
+  body.px-page #mockup-banner { font-size: 8.6pt; line-height: 1.35; }
+  body.px-page #mockup-banner .mb-in { padding: 4pt 0; }
+  body.px-page .rs-mast { padding: 5pt 0 7pt; }
+  body.px-page .rs-mast .eyebrow { font-size: 8pt; margin: 0; }
+  body.px-page .rs-mast h1 { font-size: 22pt; line-height: 1.1; max-width: none; margin: 3pt 0 0; }
+  body.px-page .rs-mast .lede { font-size: 11pt; line-height: 1.42; max-width: none; margin-top: 5pt; }
+  body.px-page .wrap.px > * { max-width: none; }
+  body.px-page .px table.px-t { margin: 9pt 0 4pt; }
+  body.px-page .px table.px-t th, body.px-page .px table.px-t td { font-size: 10.2pt; line-height: 1.4; padding: 5pt 8pt; }
+  body.px-page .px table.px-t thead th { font-size: 8pt; }
+  body.px-page .px .px-ex { margin-top: 8pt; padding: 6pt 10pt; break-inside: avoid; }
+  body.px-page .px .px-ex p, body.px-page .px ul.px-pts li { font-size: 10.4pt; line-height: 1.42; }
+  body.px-page .px ul.px-pts { margin-top: 8pt; }
+  body.px-page .px ul.px-pts li { margin-bottom: 4pt; }
+  body.px-page .ms-note { font-size: 9.4pt; line-height: 1.38; padding: 5pt 10pt; margin-top: 8pt; max-width: none; }
+  body.px-page .px .px-src { font-size: 8.4pt; line-height: 1.38; margin-top: 7pt; }
+  body.px-page .rs-foot { margin-top: 8pt; padding: 5pt 0 0; font-size: 8.2pt; line-height: 1.35; }
+  body.px-page .rs-foot p { margin: 0; }
+  body.px-page .rs-foot p + p { display: none; }
+}

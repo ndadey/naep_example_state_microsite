@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State results on NAEP: technical tables (mock-up)</title>
+<meta name="description" content="Mock-up: a concept prototype for discussion, not an official publication. Every estimate behind the results, with standard errors and NCES significance tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="technical" data-title="{state} on NAEP: technical tables">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<div class="core" data-view="core" aria-label="The results, the same on every page"></div>
+<header class="hero">
+  <p class="eyebrow" data-fill="Technical tables · the deepest layer"></p>
+  <h1 data-fill="Every number behind the three sentences"></h1>
+  <p class="lede" data-fill="The deepest layer of the same results. Assessment staff use it to sign off each sentence before any packet goes out. Anyone can use it to check a number."></p>
+</header>
+</div>
+<div id="subnav"></div>
+<div class="wrap">
+  <section class="view" id="signoff" data-view="signoff" data-nav="Sign-off" data-q="Is every sentence correct?"></section>
+  <section class="view" id="tables" data-view="ttables" data-nav="Full tables" data-q="What are the full numbers?"></section>
+  <section class="view" id="uncertainty" data-view="uncertainty" data-nav="Uncertainty" data-q="How uncertain is each comparison?"></section>
+  <section class="view" id="scale" data-view="scalecheck" data-nav="State test rules" data-q="Is {test} kept on its own scale?"></section>
+  <section class="view" id="linking" data-view="linking" data-nav="State test link" data-q="Is there a link between {test} and NAEP?"></section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><p class="wrap">This site is a mock-up: a concept prototype for discussion, not an official publication. It draws every number from its data files with JavaScript, so that no figure is typed by hand. Please turn JavaScript on to read it.</p></noscript>
+<script src="data/naep-data.js"></script>
+<script src="data/state-config.js"></script>
+<script src="data/four-test-extra.js"></script>
+<script src="assets/four-test.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/views2.js"></script>
+<script src="assets/views3.js"></script>
+</body>
+</html>

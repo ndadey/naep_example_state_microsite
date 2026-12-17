@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy for your state: the state report suite for NAEP (mock-up)</title>
+<meta name="description" content="Mock-up: a concept prototype for discussion, not an official publication. What a state would deploy around a NAEP release, who owns each part, what the state file holds and the steps around a release. Montana is the worked example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="montana/assets/site.css">
+<link rel="stylesheet" href="assets/microsite.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="mockup-banner" role="note" aria-label="Mock-up notice"><div class="mb-in"><b>Mock-up</b> A concept prototype for discussion, not an official NCES or NAGB product. Montana is the worked example, and nothing here is a publication of the Montana Office of Public Instruction.</div></div>
+<header class="rs-mast">
+  <div class="wrap">
+    <p class="rs-up"><a href="index.html">← State microsite</a></p>
+    <p class="eyebrow">State microsite · deploy for your state</p>
+    <h1>Deploy it for your state</h1>
+    <p class="lede">The Montana report is meant to be copied. This page sets out what a state would put on its own site, who owns each part, what the state file holds, and the steps around a release.</p>
+    <p class="rs-go"><a class="main" href="montana/index.html">Open the Montana report</a><a href="framework.html">How this model is put together</a></p>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<nav class="rs-toc" aria-label="On this page"><span>On this page</span><a href="#model">What a state would deploy</a><a href="#statefile">The state file</a><a href="#reports-map">The nine standard reports</a><a href="#build">How a state would build it</a><a href="#tools">The pull script</a></nav>
+
+<section class="rs-sec" id="model">
+  <h2>What a state would deploy</h2>
+  <p class="rs-lead">The Montana example is a folder of static files. It has no build step, no database and no login, so an agency could host it on its own site. The only outside requests its pages make are for three web fonts, which an agency could host too.</p>
+  <p>For another state, the pages and the code are meant to stay as they are while three data files change. That has not been tried. Montana is the only state built so far.</p>
+
+  <h3 class="rs-sub">What is in the folder</h3>
+  <dl class="rs-dl">
+    <dt>Six shared pages</dt>
+    <dd><a href="montana/index.html">Results</a>, <a href="montana/charts.html">Charts and numbers</a>, <a href="montana/technical.html">Technical tables</a>, <a href="montana/explain.html">Explain the results</a>, <a href="montana/comms.html">Communications</a> and <a href="montana/methods.html">Methods</a>. Together they hold the core in its three layers, six checks to run before explaining a change, the wording to reuse and the trail behind every number. <span class="rs-who lock">Locked</span></dd>
+    <dt>Eight packets</dt>
+    <dd><a href="montana/state-leaders.html">State leaders</a>, <a href="montana/legislators.html">Legislators</a>, <a href="montana/press.html">Press</a>, <a href="montana/press-kit.html">Press kit</a>, <a href="montana/public.html">Public</a>, <a href="montana/districts.html">Districts</a>, <a href="montana/teachers.html">Teachers</a> and <a href="montana/researchers.html">Researchers</a>. Each opens with the same three sentences. <span class="rs-who lock">Locked</span></dd>
+    <dt>The data pack</dt>
+    <dd>NAEP results for the state and the nation, and for every other state in the latest year, each with its standard error and NCES’s significance test. It is pulled from the NAEP Data Service. <span class="rs-who rel">Replaced at each release</span></dd>
+    <dt>The four-test file</dt>
+    <dd>The extra NAEP results behind the one figure for all four tests. <span class="rs-who rel">Replaced at each release</span></dd>
+    <dt>The state file</dt>
+    <dd>What NAEP does not know about the state: its own test, its laws and programs, its comparison sets, the claims to check and the sources. <span class="rs-who own">Filled in by the state</span></dd>
+  </dl>
+  <p class="rs-key">Locked parts are the same for every state. The code that draws the pages is locked too, and holds no number and no state name.</p>
+  <p class="rs-key">Four of those pages are for agency staff and say “Internal” at the top: the Communications tab and the State leaders, Districts and Teachers packets. A state would keep them, with <a href="internal/index.html">the rest of the internal part</a>, off its public site.</p>
+
+  <h3 class="rs-sub">Who owns what</h3>
+  <div class="rs-two">
+    <div class="mini no">
+      <h3>Locked for every state</h3>
+      <ul>
+        <li><b>NAEP figures and NCES’s tests</b>, exactly as published.</li>
+        <li><b>The words for a result.</b> Higher, lower and not significantly different come only from NCES’s tests.</li>
+        <li><b>The three sentences</b> at the top of every page, and the rule that a packet may not reword them.</li>
+        <li><b>What is missing.</b> A result NAEP does not publish is shown as absent, with the reason.</li>
+        <li><b>The five rules for the state’s own test.</b> A score means something only on its own scale. <a href="montana/technical.html#scale">See the rules and their check</a>.</li>
+      </ul>
+    </div>
+    <div class="mini yes">
+      <h3>Owned by the state</h3>
+      <ul>
+        <li><b>Comparison sets</b>, such as neighboring states.</li>
+        <li><b>Its own test.</b> Which test is current, where each change of test falls, and its results, each with a source and a status.</li>
+        <li><b>Laws and programs</b>, with the first school year and the grades served.</li>
+        <li><b>Claims to check</b>, in the words people are likely to use.</li>
+        <li><b>The blanks in the templates.</b> Names, quotations and contacts. A draft of the state’s own can go through the <a href="montana/comms.html#check">draft checker</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="rs-sub">What the state file holds</h3>
+  <p>One labelled file. Each line names something the state fills in. Montana’s entry beside it is read from Montana’s file each time this page is drawn.</p>
+  <dl class="rs-dl" id="statefile">
+    <dt>The state and its agency</dt><dd data-sf="state"></dd>
+    <dt>Comparison sets</dt><dd data-sf="peers"></dd>
+    <dt>Its own test, and each change of test</dt><dd data-sf="tests"></dd>
+    <dt>Results on its own test, each with a source</dt><dd data-sf="results"></dd>
+    <dt>Laws and programs</dt><dd data-sf="programs"></dd>
+    <dt>Claims to check</dt><dd data-sf="claims"></dd>
+    <dt>The next release</dt><dd data-sf="release"></dd>
+    <dt>Published values to check the data pack against</dt><dd data-sf="reference"></dd>
+    <dt>Sources</dt><dd data-sf="sources"></dd>
+    <dt>Switches for this mock-up’s own checks</dt><dd data-sf="switches"></dd>
+  </dl>
+  <noscript><p>Montana’s entries need JavaScript, because they are read from the state file and none is typed by hand.</p></noscript>
+
+  <h3 class="rs-sub" id="reports-map">Where the nine standard reports live</h3>
+  <p>The <a href="https://ndadey.github.io/naep_design_sprint2/reporting-structure.html">recommended reporting structure</a> opens every edition with two headline reports and follows them with seven supporting reports. Reports 1 and 2 are the headline reports. This suite is one way to build the structure’s state edition, so each of the nine has a place in it.</p>
+  <dl class="rs-dl rs-map">
+    <dt>1. Where do we stand?</dt>
+    <dd>The first of the three sentences, on every page. Then the <a href="montana/charts.html#answer">answer card</a> for one grade and subject, and <a href="montana/charts.html#states">Among the states</a>.</dd>
+    <dt>2. Is it changing?</dt>
+    <dd>The second and third sentences. Then <a href="montana/charts.html#trends">Trends</a>.</dd>
+    <dt>3. What does the score mean?</dt>
+    <dd><a href="montana/public.html#proficient">What “proficient” means</a>, and the NAEP achievement levels over time under <a href="montana/charts.html#trends">Trends</a>. The suite has no item maps and no can-do descriptions.</dd>
+    <dt>4. How does our own test compare?</dt>
+    <dd><a href="montana/explain.html#statetest">The state test beside NAEP</a>, the <a href="montana/technical.html#scale">five rules that keep the two apart</a>, and <a href="montana/technical.html#linking">what NCES’s mapping study covers</a>.</dd>
+    <dt>5. Which students are furthest behind?</dt>
+    <dd><a href="montana/charts.html#groups">Student groups</a> and <a href="montana/charts.html#spread">Lower and higher scorers</a>.</dd>
+    <dt>6. Where is attention most needed?</dt>
+    <dd><a href="montana/state-leaders.html#attention">Where to look</a>, in the State leaders packet.</dd>
+    <dt>7. Compared to whom?</dt>
+    <dd>The nation in every sentence, and one comparison set the state chooses, under <a href="montana/charts.html#states">Among the states</a>.</dd>
+    <dt>8. Did what we did work?</dt>
+    <dd><a href="montana/explain.html">Explain the results</a>: six checks to run first. Then <a href="montana/legislators.html#law">Did the law work</a>, in the Legislators packet.</dd>
+    <dt>9. What can we say?</dt>
+    <dd>The <a href="montana/comms.html">wording kit</a> with its <a href="montana/comms.html#check">draft checker</a>, and the <a href="montana/legislators.html#claims">claim check</a>.</dd>
+  </dl>
+
+  <h3 class="rs-sub">What works today, and what is not built</h3>
+  <div class="rs-two">
+    <div class="mini yes">
+      <h3>Works today, for Montana</h3>
+      <ul>
+        <li>The data pack, for all four grade and subject combinations, pulled in a browser from the NAEP Data Service.</li>
+        <li>Fourteen pages drawn from the data pack and one state file. No number is typed into a page.</li>
+        <li>A <a href="montana/technical.html#signoff">sign-off</a> for each part of each sentence against NCES’s test, and a <a href="montana/methods.html#provenance">check of the headline values</a> against NCES’s published State Snapshot Reports.</li>
+        <li>The answer card, and the one figure for all four tests. The verdict on that figure is this mock-up’s own calculation.</li>
+        <li><a href="montana/explain.html">Six checks</a> for explaining a change. Three are this mock-up’s own arithmetic, and say so.</li>
+        <li>The Communications tab: every piece in one list with the plan behind it, and the wording kit, with templates and a draft checker.</li>
+        <li>The five rules for the state’s own test. Two are tested on the state file each time the page is drawn.</li>
+      </ul>
+    </div>
+    <div class="mini no">
+      <h3>Not built yet</h3>
+      <ul>
+        <li><b>A second state.</b> Until there is one, the swap of three files is untested. Three things in the code are known to be shaped like Montana. The state test sentences assume that NCES has not yet placed the state’s current test on the NAEP scale. Only the first change of test is read. And “the state as a whole and nothing smaller” is wrong for a state with a district in NAEP’s urban district assessment.</li>
+        <li><b>A pull for a second state.</b> The <a href="#tools">pull script</a> now makes the whole data file in one run, with no step by hand, and has remade Montana’s. It has not been run for another state.</li>
+        <li><b>A setup tool</b> that walks an agency through the steps: pick a state, pull, fill in, check, export.</li>
+        <li><b>Scripts for the state’s own data.</b> They would turn an agency’s student file into totals for the state file, so that only totals leave the agency. They are specified, and none is part of this build.</li>
+        <li><b>State test results by grade.</b> Montana’s are left out until a person has checked them against the state’s own reports. The checks on such a series are left out with them.</li>
+        <li><b>More checks.</b> Who was tested, from exclusion and participation rates by year. The same analysis by region on the state’s own test, with nothing about a single school.</li>
+        <li><b>The conformance check</b> that the reporting structure proposes, and a deployment guide.</li>
+      </ul>
+      <p style="margin:8px 0 0">The packets and formats that are missing are listed under <a href="framework.html#audiences">Nine audiences</a>.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">The steps, and when each one happens, come next.</p>
+</section>
+
+<section class="rs-sec" id="build">
+  <h2>How a state would build it</h2>
+  <p>The steps follow the four stretches of the communications plan. The first, second and fourth touch the folder described above.</p>
+  <div class="msgs">
+    <div class="msg"><span class="n">1</span><div class="b"><h3>The month before: set up</h3><p>Copy the folder and fill in the state file: the state’s own test, the laws and programs people will ask about, the claims to check, sources and contacts. Name one spokesperson and one data lead.</p></div></div>
+    <div class="msg"><span class="n">2</span><div class="b"><h3>The embargo window: fill in and sign off</h3><p>Put the new data pack in the folder. The three sentences and every table rewrite themselves. Assessment staff sign off each part of each sentence on the technical tables, check the headline values against the figures NCES gives the state, and read every page once.</p></div></div>
+    <div class="msg"><span class="n">3</span><div class="b"><h3>The day before: brief</h3><p>The briefing memo goes to the chief and the board. It opens with the same three sentences.</p></div></div>
+    <div class="msg"><span class="n">4</span><div class="b"><h3>Release day: say the same thing everywhere</h3><p>The public pages go onto the agency’s own site. The pages, the release, the talking points and the district note go out together, at the national release or after it.</p></div></div>
+    <div class="msg"><span class="n">5</span><div class="b"><h3>The two weeks after: follow through</h3><p>Correct misreadings in coverage. Hold one session for district leaders.</p></div></div>
+  </div>
+  <p>The <a href="https://ndadey.github.io/naep_design_sprint2/reporting-structure.html">recommended reporting structure</a> proposes a state edition that each state would receive already filled in, under embargo, with the NAEP figures and the headline statements locked. NCES would generate its reports and the Governing Board would approve them. That is a proposal. For this mock-up the data pack was pulled from NCES’s public data service after the results were out, and no pull has been run under embargo. So a state that builds its own data pack could publish these pages shortly after a release. Publishing at the moment of release would need the pack supplied under embargo, as the structure proposes.</p>
+  <h3 style="font:600 17px/1.3 var(--body);letter-spacing:0;margin:22px 0 2px">How it fits the other pieces</h3>
+  <ul class="rs-ties">
+    <li><b>The reporting structure.</b> This suite is one way to build its state edition. It was written to the eight reporting rules, with one stated exception: the verdict on the four-test figure is this mock-up’s own calculation, not an NCES test, and the figure has no scale score of its own. Three of the six checks for explaining a change are also this mock-up’s own arithmetic. They are labelled, and they use no verdict word. Its packets select from the nine standard reports, and <a href="#reports-map">the table above</a> shows where each one lives. The conformance check that the structure proposes does not exist yet, so the suite has not been through one. <a href="https://ndadey.github.io/naep_design_sprint2/reporting-structure.html">Read the structure</a>.</li>
+    <li><b>The word “core”.</b> The two pages use it differently. In the structure, the “evidence core” is a proposed frozen record of the data, and it sits where the Evidence box does in the picture above. The shared core on this page corresponds to the structure’s two headline reports, read in three layers. Its three sentences cover the first report and part of the second: change since the last assessment and since 2019.</li>
+    <li><b>The state’s own test.</b> A score means something only on its own scale. Five rules keep the state test and NAEP apart. The technical tables list them, and test two of them on the state file each time the page is drawn. <a href="montana/technical.html#scale">See the rules</a>.</li>
+    <li><b>The four-test summary.</b> One figure for all four tests opens the results page and sits one step below the three sentences on every other page. It is this mock-up’s own calculation. <a href="https://ndadey.github.io/naep_design_sprint2/four-test/">How it is built</a>.</li>
+    <li><b>The communications plan.</b> Its nine audiences, five messages, words to avoid, timeline and first six pieces are all in the <a href="montana/comms.html">wording kit</a>.</li>
+  </ul>
+</section>
+
+<section class="rs-sec" id="tools">
+  <h2>The pull script and the data layout</h2>
+  <p class="rs-lead"><a href="tools/naep-pull.js">tools/naep-pull.js</a> remakes the data file from NCES’s NAEP Data Service in one run, with no step by hand. <a href="DATA-SCHEMA.md">DATA-SCHEMA.md</a> sets out the layout of the file and how to run the script, in a browser or with Node.</p>
+  <p>On December 17, 2026 it pulled Montana again from the live service: 272 requests, none failed, and every one of the 4,863 numbers within 0.01 of the file the Montana report reads. Once the 2026 results are out it takes up the new year by itself. <a href="tools/naep-pull-test.js">tools/naep-pull-test.js</a> tests it offline, against a stand-in for the service.</p>
+</section>
+
+</div>
+</main>
+
+<footer class="rs-foot">
+  <div class="wrap">
+    <p><strong>Mock-up.</strong> A concept prototype for discussion, not an official NCES or NAGB product. Montana is the worked example, and nothing here is a publication of the Montana Office of Public Instruction. Montana’s entries in the state file are read from its own files: see its <a href="montana/methods.html">methods and sources</a>.</p>
+    <p><a href="index.html">State microsite</a> · <a href="montana/index.html">Montana report</a> · <a href="https://ndadey.github.io/naep_design_sprint2/">All prototypes</a> · <a href="https://ndadey.github.io/naep_design_sprint2/reporting-structure.html">Reporting structure</a></p>
+  </div>
+</footer>
+
+<script src="montana/data/naep-data.js"></script>
+<script src="montana/data/state-config.js"></script>
+<script src="montana/assets/site.js"></script>
+<script src="montana/assets/views.js"></script>
+<script src="montana/assets/views2.js"></script>
+<script src="montana/assets/views3.js"></script>
+<script>
+/* "What the state file holds": the right-hand column is read from the Montana state file, so no entry is typed on this page. */
+(function () {
+  var C = window.STATE_CONFIG, t = document.getElementById("statefile");
+  if (!C || !t || !window.NX) return;
+  var f = NX.f, esc = f.esc, T = C.stateTest || {}, P = T.programs || {}, cur = T.current;
+  function count(n, one, many) { return f.cap(f.words(n)) + " " + (n === 1 ? one : many); }
+  var tests = Object.keys(P).sort(function (a, b) { return (b === cur) - (a === cur); });
+  var breaks = T.regimes || [], sw = T.statewide || [], byGrade = Object.keys(T.series || {}).length;
+  var programs = C.initiatives || [], claims = C.statements || [], rel = C.release || {}, own = C.ownChecks || {};
+  var cell = {
+    state: esc(C.state.name) + ". " + esc(C.state.agency) + ".",
+    peers: (C.peers || []).map(function (p) { return esc(p.label) + ": " + esc(f.list(p.members.map(NX.jname))) + "."; }).join(" "),
+    tests: tests.map(function (k) { return esc(P[k].name) + ", " + esc(P[k].span || "") + (k === cur ? ", the current test." : P[k].closed ? ", closed." : "."); }).join(" ") +
+      (breaks.length ? " " + count(breaks.length, "change of test", "changes of test") + ", in " + esc(f.list(breaks.map(function (b) { return b.schoolYear; }))) + "." : ""),
+    results: count(sw.length, "statewide result", "statewide results") + (sw.length ? ", for " + esc(f.list(sw.map(function (r) { return r.schoolYear; }))) : "") + ": " + esc(T.metricShort || "") +
+      ". Status: " + esc(T.status || "") + ". " + (byGrade ? count(byGrade, "series by grade", "series by grade") + "." : "None by grade."),
+    programs: count(programs.length, "program", "programs") + ": " + programs.map(function (i) { return esc(i.name); }).join(" · "),
+    claims: count(claims.length, "claim", "claims") + ", each checked by a named rule." + (claims.length ? " The first: “" + esc(f.fill(claims[0].claim)) + "”" : ""),
+    release: rel.date ? esc(f.day(rel.date)) + (rel.time ? ", " + esc(rel.time) : "") + "." : esc((C.nextRelease || {}).when || ""),
+    reference: C.reference ? esc(C.reference.label) + ", one for each grade and subject." : "",
+    sources: Object.keys(C.sources || {}).length + ", each named by the facts that rest on it.",
+    switches: (NX.CHECKS || []).filter(function (k) { return own[k.id] !== undefined; }).map(function (k) { return esc(f.fill(k.q)) + " " + (own[k.id] === true ? "On." : "Off."); }).join("<br>")
+  };
+  Array.prototype.forEach.call(t.querySelectorAll("[data-sf]"), function (td) { var v = cell[td.getAttribute("data-sf")]; if (v) td.innerHTML = v; });
+})();
+</script>
+</body>
+</html>

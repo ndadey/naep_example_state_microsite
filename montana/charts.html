@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State results on NAEP: charts and numbers (mock-up)</title>
+<meta name="description" content="Mock-up: a concept prototype for discussion, not an official publication. One grade and subject at a time: the answer in words, the trend, student groups and the other states.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit.css">
+</head>
+<body data-page="charts" data-title="{state} on NAEP: charts and numbers">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+<div class="core" data-view="core" aria-label="The results, the same on every page"></div>
+<header class="hero">
+  <p class="eyebrow" data-fill="Charts and numbers · the middle layer"></p>
+  <h1 data-fill="One grade and subject at a time"></h1>
+  <p class="lede" data-fill="The middle layer of the same results. The three sentences above cover all four tests. Here you choose one grade and subject, read its answer in words, and then see the trend, the student groups and the other states behind it."></p>
+</header>
+</div>
+<div id="subnav"></div>
+<div class="wrap">
+  <section class="view" id="answer" data-view="answer" data-nav="Answer card" data-q="How are {state}’s students doing in one grade and subject?"></section>
+  <section class="view" id="trends" data-view="trends" data-nav="Trends" data-q="How has the score moved over time?"></section>
+  <section class="view" id="spread" data-view="spread" data-nav="Lower and higher scorers" data-q="Did lower- and higher-scoring students move together?"></section>
+  <section class="view" id="groups" data-view="groups" data-nav="Student groups" data-q="How did each group of students do?"></section>
+  <section class="view" id="states" data-view="benchmark" data-plain="1" data-nav="Among the states" data-q="How does {state} compare with other states?"></section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<noscript><p class="wrap">This site is a mock-up: a concept prototype for discussion, not an official publication. It draws every number from its data files with JavaScript, so that no figure is typed by hand. Please turn JavaScript on to read it.</p></noscript>
+<script src="data/naep-data.js"></script>
+<script src="data/state-config.js"></script>
+<script src="data/four-test-extra.js"></script>
+<script src="assets/four-test.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/views2.js"></script>
+<script src="assets/views3.js"></script>
+<script src="assets/views4.js"></script>
+</body>
+</html>

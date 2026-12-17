@@ -298,17 +298,40 @@ function trendTable(s) {
   s.years.forEach(function (y) { var a = combo(who, "ap", y), b = combo(who, "bb", y); h += "<tr><td>" + y + '</td><td class="num">' + r1(a.v) + " &plusmn;" + r1(a.m) + "</td>" + (vs ? '<td class="num">' + r1(combo("NP", "ap", y).v) + "</td>" : "") + '<td class="num">' + r1(b.v) + " &plusmn;" + r1(b.m) + "</td>" + (vs ? '<td class="num">' + r1(combo("NP", "bb", y).v) + "</td>" : "") + "</tr>"; });
   return h + "</tbody></table></div>";
 }
+/* legend, the two panels, the note and the table: shared by the trend view and the line view, so the two can never drift apart */
+function trendLegend(s) {
+  var sw = function (k) { return '<i class="ln" style="background:' + COLOR[k] + '"></i>'; };
+  return '<div class="legend"><span>' + sw("ap") + esc(s.place.line) + ", at or above NAEP Proficient</span><span>" + sw("bb") + esc(s.place.line) + ", below NAEP Basic</span>" + (s.place.vs ? '<span><i class="ln dash"></i>' + NATION_SHORT + "</span>" : "") + '<span><i class="wash"></i>Margin of error</span></div>';
+}
+function trendPanels(s) {
+  var dom = trendDomain(s);
+  return '<div class="panels"><div class="panel"><h3>At or above NAEP Proficient</h3>' + trendSvg(s, "ap", dom) + '</div><div class="panel"><h3>Below NAEP Basic</h3>' + trendSvg(s, "bb", dom) + "</div></div>";
+}
+function trendNote(s) {
+  return '<p class="small muted">Four-test averages, percent of students, on the same scale in both panels (the scale does not start at zero). ' + s.first + " is the first year in which every state took all four tests. No assessment was given in 2021, so " + PRE + " to " + PRIOR + " spans three years. A break in any one test would break this line.</p>";
+}
+function trendFold(s) { return "<details><summary>Show these numbers as a table</summary>" + trendTable(s) + "</details>"; }
 function trend(id) {
   var s = summary(id), f = s.frame(s.first); if (!f) return "";
-  var A = f.ap, B = f.bb, lead, dom = trendDomain(s);
+  var A = f.ap, B = f.bb, lead;
   var say = function (c, m) { var x = " (" + r0(c.b.v) + " percent then, " + r0(c.a.v) + " now)"; return c.v === "H" || c.v === "L" ? "the share " + m + " is " + (c.v === "H" ? "higher" : "lower") + " than in " + s.first + x : c.v === "E" ? "the share " + m + " is not measurably different from " + s.first + x : "the share " + m + " gets no verdict against " + s.first + x + ", because " + splitText(c); };
   lead = cap(say(A, "at or above NAEP Proficient")) + ". " + cap(say(B, "below NAEP Basic")) + ".";
-  var sw = function (k) { return '<i class="ln" style="background:' + COLOR[k] + '"></i>'; };
-  var legend = '<div class="legend"><span>' + sw("ap") + esc(s.place.line) + ", at or above NAEP Proficient</span><span>" + sw("bb") + esc(s.place.line) + ", below NAEP Basic</span>" + (s.place.vs ? '<span><i class="ln dash"></i>' + NATION_SHORT + "</span>" : "") + '<span><i class="wash"></i>Margin of error</span></div>';
-  return '<section class="card"><div class="fttop"><div class="eyebrow">' + esc(s.place.name) + " &middot; " + s.first + " to " + L + '</div><span class="mocktag">Mock-up</span></div><h2>The same summary over time</h2><p class="lede">' + esc(lead) + "</p>" + legend
-    + '<div class="panels"><div class="panel"><h3>At or above NAEP Proficient</h3>' + trendSvg(s, "ap", dom) + '</div><div class="panel"><h3>Below NAEP Basic</h3>' + trendSvg(s, "bb", dom) + "</div></div>"
-    + '<p class="small muted">Four-test averages, percent of students, on the same scale in both panels (the scale does not start at zero). ' + s.first + " is the first year in which every state took all four tests. No assessment was given in 2021, so " + PRE + " to " + PRIOR + " spans three years. A break in any one test would break this line.</p>"
-    + "<details><summary>Show these numbers as a table</summary>" + trendTable(s) + "</details></section>";
+  return '<section class="card"><div class="fttop"><div class="eyebrow">' + esc(s.place.name) + " &middot; " + s.first + " to " + L + '</div><span class="mocktag">Mock-up</span></div><h2>The same summary over time</h2><p class="lede">' + esc(lead) + "</p>" + trendLegend(s)
+    + trendPanels(s) + trendNote(s) + trendFold(s) + "</section>";
+}
+/* the line chart for a box of its own: the same legend, panels, note and table as the trend view, under a heading of its own and with no sentence of its own,
+   because the sentences on the page above it already say what changed. Drawn only when there are at least two years to join */
+function lineBlock(s) {
+  if (!s.years || s.years.length < 2) return "";
+  return '<div class="ftline"><h3>The four-test average, ' + s.first + " to " + L + "</h3>" + trendLegend(s) + trendPanels(s) + trendNote(s) + trendFold(s) + "</div>";
+}
+/* the line chart alone, in a box of its own: on the kit's Overview it sits right under the Answer card, the second box.
+   It carries its own mock-up label and calculation note, because it may be the only part of the piece a reader sees */
+function line(id) {
+  var s = summary(id); if (!s.ap || !s.bb) return "";
+  var b = lineBlock(s); if (!b) return "";
+  return '<section class="card ftalone" aria-label="' + esc(s.place.name) + ', four-test average over time"><div class="fttop"><div class="eyebrow">' + esc(s.place.name) + ' &middot; NAEP &middot; reading and math, grades 4 and 8</div><span class="mocktag">Mock-up</span></div>' + b
+    + '<p class="small muted">NAEP Proficient is not grade level, and it is not a state’s own standard. The four-test average and its margin of error are this mock-up’s calculation. NCES publishes no combined figure.</p></section>';
 }
 
 /* ---------- every number behind the summary ---------- */
@@ -415,16 +438,17 @@ function bind(root) {
 }
 
 window.FourTest = { CELLS: CELLS, NAME: NAME, L: L, PRIOR: PRIOR, PRE: PRE, STN: STN, val: val, combo: combo, compare: compare, verdict: verdict, summary: summary, answer: answer, frameSentence: frameSentence, stripText: stripText, scoreRoute: scoreRoute, yearCode: yearCode, nationCode: nationCode, changeCode: changeCode, splitText: splitText, countLong: countLong,
-  card: card, strip: strip, trend: trend, details: details, bind: bind, r0: r0, r1: r1, r2: r2, sg1: sg1, sg2: sg2, listAnd: listAnd, cap: cap, esc: esc };
+  card: card, strip: strip, trend: trend, line: line, details: details, bind: bind, r0: r0, r1: r1, r2: r2, sg1: sg1, sg2: sg2, listAnd: listAnd, cap: cap, esc: esc };
 return window.FourTest;
 }
 window.FourTestInit = init;
 init();
 })();
 
-/* <naep-four-test view="card|full|strip|trend|details|all" place="ST|NT" href="..."> draws the summary in a shadow tree, so the page's styles and its own never meet.
+/* <naep-four-test view="card|full|strip|line|trend|details|all" place="ST|NT" href="..."> draws the summary in a shadow tree, so the page's styles and its own never meet.
    card: the brief card for the top of a page (the four tests in view, the two long comparisons folded). full: the same card laid open. strip: the one-line version.
-   trend: the two charts since the first year. details: the reference tables. all: the full card, the charts and the tables.
+   line: the line chart since the first year in a box of its own, with its own mock-up label (on the kit's Overview, right under the Answer card).
+   trend: the same two charts under a sentence of their own. details: the reference tables. all: the full card, the charts and the tables.
    With no href it links to "four-test/" beside the page that STATE_CONFIG.site.home points to, and shows no link when there is no such page. href="none" turns the link off. */
 (function () {
 "use strict";
@@ -452,7 +476,7 @@ class NaepFourTest extends HTMLElement {
     var F = window.FourTestInit ? window.FourTestInit() : null;
     if (!F) return false;
     var view = (this.getAttribute("view") || "card").toLowerCase(), place = this.getAttribute("place") === "NT" ? "NT" : "ST", href = linkFor(this);
-    var html = view === "strip" ? F.strip(place, href) : view === "trend" ? F.trend(place) : view === "details" ? F.details(place) : view === "all" ? F.card(place, href) + F.trend(place) + F.details(place) : F.card(place, href, view !== "full");
+    var html = view === "strip" ? F.strip(place, href) : view === "trend" ? F.trend(place) : view === "line" ? F.line(place) : view === "details" ? F.details(place) : view === "all" ? F.card(place, href) + F.trend(place) + F.details(place) : F.card(place, href, view !== "full");
     var root = this.shadowRoot || this.attachShadow({ mode: "open" });
     if (!this._wrap) {
       var st = document.createElement("style"); st.textContent = CSS; root.appendChild(st);

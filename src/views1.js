@@ -64,10 +64,17 @@ K.overviewLead = function(){
       + (phone ? '<button type="button" class="ftmore" data-ft aria-controls="ft4" aria-expanded="' + (S.ftFull ? "true" : "false") + '">' + (S.ftFull ? K.FT_LABEL.less : K.FT_LABEL.more) + '</button>' : "") };
 };
 
+/* the four-test average over time, drawn by the same piece as the lead, in a box of its own right under the answer card, the second box on the page.
+   It is the same for every grade and subject. Empty when the piece or its data is missing */
+function ftLine(){
+  const on = (function(){ try { return !!(window.FourTestInit && window.FourTestInit()); } catch(e){ return false; } })();
+  return on ? '<naep-four-test view="line" role="region" aria-label="Four-test average over time"></naep-four-test>' : "";
+}
+
 V.overview = function(){
   const k = S.cell, f = facts(k), nr = C.nextRelease;
-  /* the page reads: one figure across the four tests (the lead, above the switch), then one test (the answer card), then the four tests (the tiles) */
-  let h = answerCard(k) + tiles();
+  /* the page reads: one figure across the four tests (the lead, above the switch), then one test (the answer card), then the four-test figure over time, then the four tests (the tiles) */
+  let h = answerCard(k) + ftLine() + tiles();
   h += '<div class="legend" style="margin:-6px 0 14px"><span><i style="width:18px;height:3px;background:' + BLUE + '"></i>' + ST + '</span><span><i style="width:18px;height:2px;background:' + GOLD + '"></i>Nation (public schools)</span><span>Average scores, 2003 to ' + f.L + '. Dark chips mark statistically significant changes. Select a tile to see its answer card.</span></div>';
   h += '<div class="card"><h2>Start from a question</h2><div class="qlist">'
     + '<a href="#trends">Did scores go up or down?<span>Trends since 2003, with the changes that are statistically significant</span></a>'

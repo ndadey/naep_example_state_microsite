@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State NAEP Microsite Kit: Montana mock-up</title>
+<meta name="claude:search" content="A design mock-up of a state microsite for National Assessment of Educational Progress (NAEP) results, with Montana as the worked example. It is not an official report. A reader switches grade and subject, then moves through an overview, trends, student groups, state comparisons, explanatory analyses, suggested wording and methods. Navy, gold and paper palette with serif headings and line and dot charts. Also called a state report card site or NAEP results dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F6F8;--card:#FFF;--ink:#16213A;--slate:#566180;--faint:#8A93A8;--line:#E4E8EF;--line-strong:#CFD6E2;--blue:#2E5EAA;--blue-deep:#1B2A4A;--gold:#DBA02B;--gold-deep:#B9780F;--blue-tint:#DCE6F4;--gold-tint:#FBF1DC;--brick:#C0562F;--brick-tint:#F7E6DE;
+--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.proto{background:var(--gold-tint);border-bottom:2px solid var(--gold);font-size:13px;line-height:1.5;color:#5B4310;padding:9px 0}
+.proto b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-right:8px;background:#5B4310;color:#fff;padding:2px 7px;border-radius:3px;white-space:nowrap}
+/* mock-up tag: stays on screen on every page and in every screenshot. Hidden only when the state file sets demo to false. */
+.mock{position:fixed;right:12px;bottom:12px;z-index:40;pointer-events:none;background:rgba(251,241,220,.95);color:#5B4310;border:1px solid #D9B25A;border-radius:4px;padding:5px 10px;font:600 11px/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 1px 4px rgba(22,33,58,.14)}
+.mock[hidden]{display:none}
+@media (max-width:560px){.mock{right:8px;bottom:8px;font-size:10px;padding:4px 8px}}
+.mast{background:var(--blue-deep);color:#fff;padding:26px 0 22px;border-bottom:4px solid var(--gold)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.mast .eyebrow{color:#C9D3E6}
+.mast h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.01em}
+.mast p{margin:0;color:#D5DCEB;max-width:760px}
+.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:13px 13px 11px;text-decoration:none;color:var(--slate);font-weight:600;font-size:13.5px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--gold)}
+/* the Overview's lead: the four-test summary covers all four tests, so it sits above the grade and subject switch */
+.lead{padding:18px 0 0}
+.lead[hidden]{display:none}
+.bar{background:var(--paper);padding:14px 0 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:7px 13px;font-size:13px;font-weight:600;color:var(--slate);border-right:1px solid var(--line-strong)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:focus-visible,.tabs a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.seglab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:6px}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 16px}
+.card h2{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.25;margin:2px 0 6px;letter-spacing:-.005em}
+.card h3{font-size:14.5px;font-weight:700;margin:18px 0 6px}
+.card p{margin:6px 0 10px}
+.lede{font-family:var(--display);font-size:19px;line-height:1.45;font-weight:500;margin:4px 0 12px}
+.muted{color:var(--slate)}.small{font-size:12.5px}.mono{font-family:var(--mono)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;text-align:left;display:block;width:100%}
+.tile:hover{border-color:var(--line-strong);box-shadow:0 2px 10px rgba(22,33,58,.06)}
+.tile.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile .big{font-family:var(--display);font-size:44px;font-weight:600;line-height:1;margin:8px 0 4px;letter-spacing:-.02em}
+.tile .rel{font-size:13px;font-weight:600;min-height:38px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--line-strong);color:var(--slate);background:#fff;white-space:nowrap}
+.chip.sig{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.warn{background:var(--gold-tint);border-color:#EBD9A8;color:#5B4310}
+.chip.ok{background:var(--blue-tint);border-color:#BFD0EA;color:var(--blue-deep)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:500;border-bottom:1px solid var(--line-strong)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--body);fill:var(--slate)}
+.chart .ax{font-size:11px;fill:var(--faint);font-family:var(--mono)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .lab{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--slate);margin:6px 0 4px;align-items:center}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.note{border-left:3px solid var(--gold);background:var(--gold-tint);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0}
+.note.blue{border-left-color:var(--blue);background:#EEF3FA}
+.note.brick{border-left-color:var(--brick);background:var(--brick-tint)}
+.qlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.qlist a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:600;background:#fff}
+.qlist a span{display:block;font-weight:400;color:var(--slate);font-size:12.5px;margin-top:2px}
+.qlist a:hover{border-color:var(--ink)}
+.stmt{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fff}
+.stmt .t{font-family:var(--display);font-size:17.5px;line-height:1.45}
+.stmt .ev{font-size:12px;color:var(--slate);margin-top:6px;font-family:var(--mono)}
+.stmt .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.btn{border:1px solid var(--line-strong);background:#fff;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--slate);flex:none}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.avoid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.avoid div{padding:11px 14px;font-size:13.5px}
+.avoid .no{background:var(--brick-tint)}.avoid .yes{background:#EEF3FA}
+.avoid .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;color:var(--slate)}
+.avoid .why{grid-column:1/3;border-top:1px solid var(--line);font-size:12.5px;color:var(--slate);background:#fff}
+textarea{width:100%;min-height:96px;border:1px solid var(--line-strong);border-radius:8px;padding:10px 12px;font:inherit;color:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.flag{border:1px solid #EBD9A8;background:var(--gold-tint);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13.5px}
+.flag b{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5B4310;margin-bottom:2px}
+.pass{border:1px solid #BFD0EA;background:#EEF3FA;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13.5px}
+.proc{display:grid;grid-template-columns:44px 1fr;gap:0 14px}
+.proc .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--gold-deep);line-height:1.1}
+.needs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.kv{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--slate)}.kv dd{margin:0}
+pre{background:#101828;color:#E6EBF5;border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.5;overflow-x:auto;margin:10px 0}
+code{font-family:var(--mono);font-size:.92em;background:#EEF1F6;padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:13px}
+.steps div:before{counter-increment:s;content:counter(s);display:block;font-family:var(--display);font-size:24px;font-weight:600;color:var(--gold-deep);line-height:1;margin-bottom:6px}
+.steps b{display:block;margin-bottom:3px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.brk{display:flex;align-items:center;gap:12px;margin:26px 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A3418}
+.brk:before,.brk:after{content:"";flex:1;border-top:2px dashed var(--brick)}
+.mast .home{display:inline-block;margin-bottom:12px;color:#C9D3E6;font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(201,211,230,.45)}
+.mast .home:hover{color:#fff;border-bottom-color:#fff}
+.tile,.grid2>*,.grid3>*,.kv dt,.kv dd,.proc>div{min-width:0}
+.kv dd,.mono{overflow-wrap:anywhere}
+.answer{border-top:4px solid var(--gold);padding-top:18px}
+.answer h2.q{font-size:31px;line-height:1.16;margin:6px 0 12px;letter-spacing:-.012em}
+.answer .ans{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.answer .ans .lede{font-size:20px;margin:0 0 8px;max-width:900px}
+.answer .among{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.answer .among p{margin:4px 0 0}
+details.built{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.built summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--slate)}
+details.built summary:hover{color:var(--ink)}
+details.built .grid3{margin-top:4px}
+details.built h3{margin-top:12px}
+.tier .eyebrow{color:var(--gold-deep)}
+.tier h3{margin:4px 0 4px;font-size:15.5px}
+.jl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.jl span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:#fff}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:270px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+/* four-test summary: on a phone the short strip shows first, and this button swaps in the full card */
+naep-four-test:focus:not(:focus-visible){outline:none}
+naep-four-test:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:14px}
+.ftmore{display:block;width:100%;min-height:44px;margin:-6px 0 16px;border:1px solid var(--line-strong);background:var(--card);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--blue-deep);text-align:center}
+.ftmore:hover{border-color:var(--blue)}
+.ftmore:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+naep-four-test[data-empty]+.ftmore{display:none}
+footer{border-top:1px solid var(--line);padding:18px 0 36px;font-size:12.5px;color:var(--slate)}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}.seg{flex-wrap:wrap;max-width:100%}.seg button{flex:1 0 auto;border-bottom:1px solid var(--line-strong);margin-bottom:-1px}.chip{white-space:normal}.card{padding:18px 16px}.proc{grid-template-columns:28px 1fr;gap:0 10px}.proc .n{font-size:24px}.steps{grid-template-columns:1fr}.answer h2.q{font-size:23px}.brk{letter-spacing:.04em}.bar .wrap{gap:8px 12px}}
+[data-tip]{cursor:default}
+@media (max-width:900px){.answer h2.q{font-size:25px}.answer .ans{flex-direction:column;gap:4px}.answer .ans .lede{font-size:18px}.tiles{grid-template-columns:1fr 1fr}.grid2,.grid3,.qlist{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.mast h1{font-size:27px}.kv{grid-template-columns:1fr}.avoid{grid-template-columns:1fr}.avoid .why{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="proto" role="note"><div class="wrap" id="proto"><b>Mock-up</b>Not an official report.</div></div>
+<header class="mast"><div class="wrap" id="mast"></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<div class="lead" hidden><div class="wrap" id="lead"></div></div>
+<div class="bar"><div class="wrap" id="bar"></div></div>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="mock" id="mocktag" aria-hidden="true">Mock-up &middot; not an official report</div>
+<div id="tip" role="status"></div>
+<!--CONFIG-->
+<!--DATA-->
+<!--APP-->
+</body>
+</html>
